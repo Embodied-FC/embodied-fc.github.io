@@ -1,0 +1,118 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>开始 · Embodied FC</title>
+  <meta name="description" content="打开浏览器免费踢一场，或根据手头的条件，从 Studio、Arena 和 League 开始。">
+  <meta name="theme-color" content="#0b1512">
+  <link rel="icon" href="../mark.svg">
+  <link rel="stylesheet" href="../home.css">
+  <link rel="stylesheet" href="start.css">
+</head>
+<body class="start-page">
+<a class="skip-link" href="#content">跳到正文</a>
+<header class="site-header">
+  <div class="wrap bar">
+    <a class="brand" href="../"><img src="../mark.svg" alt="" width="34" height="34"><span>Embodied FC</span></a>
+    <nav aria-label="主导航">
+      <a href="./" aria-current="page">开始</a>
+      <a href="../workshop/">创意工坊</a>
+      <a class="nav-docs" href="../wiki/">文档 <span aria-hidden="true">↗</span></a>
+    </nav>
+  </div>
+</header>
+
+<main id="content" tabindex="-1">
+  <section class="kickoff" aria-labelledby="kickoff-title">
+    <div class="wrap kickoff-layout">
+      <div class="kickoff-copy">
+        <p class="eyebrow">01 / 只需浏览器</p>
+        <h1 id="kickoff-title">先踢一场。</h1>
+        <p class="kickoff-lead">操控原创练习机，在俯视球场和内置 AI 踢一场 <span>60 秒</span>的 <span>1 对 1</span>。打开浏览器就能玩。</p>
+        <div class="kickoff-actions">
+          <a class="button button-primary" href="../practice/">免费开踢 <span aria-hidden="true">→</span></a>
+          <a class="button button-quiet" href="#paths">找其他入口 <span aria-hidden="true">↓</span></a>
+        </div>
+        <p class="kickoff-meta">免安装 · 无需 T2 资源 · 支持键盘和触屏</p>
+      </div>
+      <div class="kickoff-figure" aria-hidden="true">
+        <div class="pitch-panel-top"><span><i></i> EFC PRACTICE</span><span>1 V 1</span></div>
+        <svg viewBox="0 0 480 250" fill="none" focusable="false">
+          <defs>
+            <pattern id="turf" width="85" height="250" patternUnits="userSpaceOnUse">
+              <path fill="#243f30" d="M15 25h42.5v200H15z"/>
+            </pattern>
+            <marker id="shot-arrow" viewBox="0 0 8 8" refX="6.5" refY="4" markerWidth="6" markerHeight="6" orient="auto">
+              <path d="m1 1 5 3-5 3" stroke="#d6f570" stroke-linecap="round" stroke-linejoin="round"/>
+            </marker>
+          </defs>
+          <path fill="#1d352a" d="M27 25h426v200H27z"/>
+          <path fill="url(#turf)" d="M27 25h426v200H27z"/>
+          <g stroke="#698b76" stroke-width="1.1">
+            <rect x="27" y="25" width="426" height="200" rx="1"/>
+            <circle cx="240" cy="125" r="34"/>
+            <path d="M240 25v200M27 69h56v112H27m426-112h-56v112h56M27 99h24v52H27m426-52h-24v52h24M27 108H15v34h12m426-34h12v34h-12"/>
+          </g>
+          <circle cx="240" cy="125" r="2" fill="#698b76"/>
+          <path d="M166 159c53-37 102-65 168-66" stroke="#d6f570" stroke-width="1.6" stroke-linecap="round" stroke-dasharray="3 7" marker-end="url(#shot-arrow)"/>
+          <circle cx="153" cy="170" r="25" stroke="#a8dbea" stroke-opacity=".33"/>
+          <circle cx="153" cy="170" r="17" fill="#a8dbea"/>
+          <path d="m149 166 9-3-2 9" stroke="#213746" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+          <circle cx="179" cy="150" r="5.5" fill="#f3f8e9" stroke="#1d352a" stroke-width="1.5"/>
+          <circle cx="356" cy="137" r="25" stroke="#efad9c" stroke-opacity=".28"/>
+          <circle cx="356" cy="137" r="17" fill="#efad9c"/>
+          <path d="m360 142-10-3 6-8" stroke="#4a302e" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+        </svg>
+        <div class="pitch-panel-bottom"><span><i class="your-dot"></i> 你</span><span><i class="opponent-dot"></i> AI</span></div>
+      </div>
+    </div>
+  </section>
+
+  <section id="paths" class="start-paths" aria-labelledby="paths-title">
+    <div class="wrap">
+      <div class="paths-intro">
+        <h2 id="paths-title">想接着做什么？</h2>
+        <p>用手头已有的工具，选一条路线继续。</p>
+      </div>
+      <ul class="path-list">
+        <li id="studio" class="path">
+          <p class="eyebrow">02 / 有 VS CODE</p>
+          <h3>用 Studio 写策略</h3>
+          <p>安装 Studio 扩展，新建「Python 足球示例」。在 Offline 模式里修改射门距离，用同一个输入验证策略从追球变成射门。</p>
+          <p class="path-requirements">从源码打包需 Node.js、npm 和 Python 3.10+。Offline 不需要 T2；按 F5 跑物理比赛需配置 Arena 和获授权的 T2 资源。</p>
+          <a class="path-link" href="../wiki/quick-start/#_3">安装 Studio，写第一个策略 <span aria-hidden="true">↗</span></a>
+        </li>
+        <li id="arena" class="path">
+          <p class="eyebrow">03 / 有授权 T2 和运行环境</p>
+          <h3>在 Arena 操控机器人</h3>
+          <p>在本机启动 MuJoCo，打开 Arena 的浏览器界面。选「快速比赛」，控制蓝方 1 号踢一场 3 分钟的 2 对 2。</p>
+          <p class="path-requirements">需 Python 3.11+、Git LFS 和获授权的 T2 模型、网格、运控及匹配权重。公开源码不附带这些 T2 资源。</p>
+          <a class="path-link" href="../wiki/quick-start/#_2">配置 Arena，启动快速比赛 <span aria-hidden="true">↗</span></a>
+          <a class="path-link path-link-secondary" href="../replay/">没有资源？先看比赛回放 <span aria-hidden="true">↗</span></a>
+        </li>
+        <li id="league" class="path">
+          <p class="eyebrow">04 / 有受信比赛节点</p>
+          <h3>用 League 办联赛</h3>
+          <p>部署调度器并接入支持球队别名的受信节点。登记两队、安排比赛，完赛后下载回放并查看积分。</p>
+          <p class="path-requirements">没有节点时，在 Linux 或 macOS 上用 Python 3.9+ 启动本地调度器，即可登记球队和排赛。比赛会排队等候节点，无法结算。</p>
+          <a class="path-link" href="https://github.com/Embodied-FC/league#配置受信-worker">部署 League 比赛节点 <span aria-hidden="true">↗</span></a>
+          <a class="path-link path-link-secondary" href="https://github.com/Embodied-FC/league#独立运行调度器">在本机试排比赛 <span aria-hidden="true">↗</span></a>
+        </li>
+      </ul>
+    </div>
+  </section>
+</main>
+
+<footer class="site-footer">
+  <div class="wrap bar">
+    <a class="brand" href="../"><img src="../mark.svg" alt="" width="27" height="27"><span>Embodied FC</span></a>
+    <nav aria-label="页脚导航">
+      <a href="../practice/">浏览器练习</a>
+      <a href="../replay/">观看比赛</a>
+      <a href="../wiki/">工程文档</a>
+    </nav>
+  </div>
+</footer>
+</body>
+</html>

@@ -16,6 +16,8 @@ main{padding:22px 0 64px}
 h1,h2,h3,p{margin:0}
 h1{font-size:42px;letter-spacing:2px}
 .hero p{color:var(--light)}
+.practice-entry{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:12px;padding:16px clamp(16px,4vw,36px);background:#152a21;border-block:1px solid #34443b}
+.practice-entry .button{min-height:44px;display:inline-flex;align-items:center;gap:8px}
 .bar{background:linear-gradient(110deg,#23382d,#1d3027);gap:0;box-shadow:0 4px 15px #0003}
 button,input,.button{font:inherit;border:0;color:inherit;background:#23382d;cursor:pointer;padding:9px 16px;border-radius:2px}
 .bar button{background:none;padding:15px 24px}
