@@ -1,0 +1,9 @@
+:root, [data-md-color-primary=custom] {
+  --md-primary-fg-color:#152822;
+  --md-primary-fg-color--dark:#101d19;
+  --md-accent-fg-color:#227455;
+  --md-typeset-a-color:#126347;
+  --md-text-font:system-ui;
+}
+.md-header__topic:first-child {color:#c9f169}
+.md-typeset h1 {color:#152822;font-weight:750}

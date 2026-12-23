@@ -1,0 +1,2024 @@
+
+<!doctype html>
+<html lang="zh" class="no-js">
+  <head>
+    
+      <meta charset="utf-8">
+      <meta name="viewport" content="width=device-width,initial-scale=1">
+      
+        <meta name="description" content="EFC Arena 与 EFC Studio 工程手册">
+      
+      
+      
+        <link rel="canonical" href="https://embodied-fc.github.io/wiki/studio-guide/dsl/">
+      
+      
+        <link rel="prev" href="../training/">
+      
+      
+        <link rel="next" href="../gait/">
+      
+      
+        
+      
+      
+      <link rel="icon" href="../../../mark.svg">
+      <meta name="generator" content="mkdocs-1.6.1, mkdocs-material-9.8.3">
+    
+    
+      
+        <title>Lab 任务 DSL - Embodied FC</title>
+      
+    
+    
+      <link rel="stylesheet" href="../../../assets/stylesheets/main.57a0d79d.min.css">
+      
+        
+        <link rel="stylesheet" href="../../../assets/stylesheets/palette.fb2fffe2.min.css">
+      
+      
+
+
+    
+    
+      
+    
+    
+      
+    
+    
+      <link rel="stylesheet" href="../../../wiki.css">
+    
+    <script>__md_scope=new URL("../../..",location),__md_hash=e=>[...e].reduce((e,_)=>(e<<5)-e+_.charCodeAt(0),0),__md_get=(e,_=localStorage,t=__md_scope)=>JSON.parse(_.getItem(t.pathname+"."+e)),__md_set=(e,_,t=localStorage,a=__md_scope)=>{try{t.setItem(a.pathname+"."+e,JSON.stringify(_))}catch(e){}}</script>
+    
+      
+
+    
+    
+  </head>
+  
+  
+    
+    
+    
+    
+    
+    <body dir="ltr" data-md-color-scheme="default" data-md-color-primary="custom" data-md-color-accent="custom">
+  
+    
+    <input class="md-toggle" data-md-toggle="drawer" type="checkbox" id="__drawer" autocomplete="off">
+    <input class="md-toggle" data-md-toggle="search" type="checkbox" id="__search" autocomplete="off">
+    <label class="md-overlay" for="__drawer"></label>
+    <div data-md-component="skip">
+      
+        
+        <a href="#lab-dsl" class="md-skip">
+          跳转至
+        </a>
+      
+    </div>
+    <div data-md-component="announce">
+      
+    </div>
+    
+    
+      
+
+  
+
+<header class="md-header md-header--shadow" data-md-component="header">
+  <nav class="md-header__inner md-grid" aria-label="页眉">
+    <a href="/" title="Embodied FC" class="md-header__button md-logo" aria-label="Embodied FC" data-md-component="logo">
+      
+  <img src="../../../mark.svg" alt="logo">
+
+    </a>
+    <label class="md-header__button md-icon" for="__drawer">
+      
+      <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M3 6h18v2H3zm0 5h18v2H3zm0 5h18v2H3z"/></svg>
+    </label>
+    <div class="md-header__title" data-md-component="header-title">
+      <div class="md-header__ellipsis">
+        <div class="md-header__topic">
+          <span class="md-ellipsis">
+            Embodied FC
+          </span>
+        </div>
+        <div class="md-header__topic" data-md-component="header-topic">
+          <span class="md-ellipsis">
+            
+              Lab 任务 DSL
+            
+          </span>
+        </div>
+      </div>
+    </div>
+    
+      
+    
+    
+    
+    
+      
+      
+        <label class="md-header__button md-icon" for="__search">
+          
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M9.5 3A6.5 6.5 0 0 1 16 9.5c0 1.61-.59 3.09-1.56 4.23l.27.27h.79l5 5-1.5 1.5-5-5v-.79l-.27-.27A6.52 6.52 0 0 1 9.5 16 6.5 6.5 0 0 1 3 9.5 6.5 6.5 0 0 1 9.5 3m0 2C7 5 5 7 5 9.5S7 14 9.5 14 14 12 14 9.5 12 5 9.5 5"/></svg>
+        </label>
+        <div class="md-search" data-md-component="search" role="dialog">
+  <label class="md-search__overlay" for="__search"></label>
+  <div class="md-search__inner" role="search">
+    <form class="md-search__form" name="search">
+      <input type="text" class="md-search__input" name="query" aria-label="搜索" placeholder="搜索" autocapitalize="off" autocorrect="off" autocomplete="off" spellcheck="false" data-md-component="search-query" required>
+      <label class="md-search__icon md-icon" for="__search">
+        
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M9.5 3A6.5 6.5 0 0 1 16 9.5c0 1.61-.59 3.09-1.56 4.23l.27.27h.79l5 5-1.5 1.5-5-5v-.79l-.27-.27A6.52 6.52 0 0 1 9.5 16 6.5 6.5 0 0 1 3 9.5 6.5 6.5 0 0 1 9.5 3m0 2C7 5 5 7 5 9.5S7 14 9.5 14 14 12 14 9.5 12 5 9.5 5"/></svg>
+        
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M20 11v2H8l5.5 5.5-1.42 1.42L4.16 12l7.92-7.92L13.5 5.5 8 11z"/></svg>
+      </label>
+      <nav class="md-search__options" aria-label="查找">
+        
+        <button type="reset" class="md-search__icon md-icon" title="清空当前内容" aria-label="清空当前内容" tabindex="-1">
+          
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M19 6.41 17.59 5 12 10.59 6.41 5 5 6.41 10.59 12 5 17.59 6.41 19 12 13.41 17.59 19 19 17.59 13.41 12z"/></svg>
+        </button>
+      </nav>
+      
+        <div class="md-search__suggest" data-md-component="search-suggest"></div>
+      
+    </form>
+    <div class="md-search__output">
+      <div class="md-search__scrollwrap" tabindex="0" data-md-scrollfix>
+        <div class="md-search-result" data-md-component="search-result">
+          <div class="md-search-result__meta">
+            正在初始化搜索引擎
+          </div>
+          <ol class="md-search-result__list" role="presentation"></ol>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+      
+    
+    
+  </nav>
+  
+</header>
+    
+    <div class="md-container" data-md-component="container">
+      
+      
+        
+          
+        
+      
+      <main class="md-main" data-md-component="main">
+        <div class="md-main__inner md-grid">
+          
+            
+              
+              <div class="md-sidebar md-sidebar--primary" data-md-component="sidebar" data-md-type="navigation" >
+                <div class="md-sidebar__scrollwrap">
+                  <div class="md-sidebar__inner">
+                    
+
+
+
+<nav class="md-nav md-nav--primary" aria-label="导航栏" data-md-level="0">
+  <label class="md-nav__title" for="__drawer">
+    <a href="/" title="Embodied FC" class="md-nav__button md-logo" aria-label="Embodied FC" data-md-component="logo">
+      
+  <img src="../../../mark.svg" alt="logo">
+
+    </a>
+    Embodied FC
+  </label>
+  
+  <ul class="md-nav__list" data-md-scrollfix>
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    官网
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    总览
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../quick-start/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    快速开始
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../pipeline/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    系统管线
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    
+    
+    
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_5" >
+        
+          
+          <label class="md-nav__link" for="__nav_5" id="__nav_5_label" tabindex="0">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    EFC Arena
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_5_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_5">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    EFC Arena
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../arena/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    球场与比赛
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../arena-guide/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    手册导航
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../arena-guide/play/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    玩家操作
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../arena-guide/referee/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    裁判台与自动判罚
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../arena-guide/watch/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    观战、热图与录像
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../arena-guide/api/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    开放接口
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../arena-guide/hardware/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    虚拟硬件
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    
+    
+    
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_6" >
+        
+          
+          <label class="md-nav__link" for="__nav_6" id="__nav_6_label" tabindex="0">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    EFC Studio
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_6_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_6">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    EFC Studio
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../studio/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    球队开发
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    手册导航
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../graph/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    节点编辑器
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../brain/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Brain 语言
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../debug/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Playtest 调试
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../images/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    构建机器人镜像
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../robot-images/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    镜像兼容性
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+    
+  
+  
+  
+    
+    
+    
+    
+    
+    <li class="md-nav__item md-nav__item--active md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_7" checked>
+        
+          
+          <label class="md-nav__link" for="__nav_7" id="__nav_7_label" tabindex="0">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    训练与评估
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_7_label" aria-expanded="true">
+          <label class="md-nav__title" for="__nav_7">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    训练与评估
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../training/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    五层训练
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+    
+  
+  
+  
+    <li class="md-nav__item md-nav__item--active">
+      
+      <input class="md-nav__toggle md-toggle" type="checkbox" id="__toc">
+      
+      
+        
+      
+      
+        <label class="md-nav__link md-nav__link--active" for="__toc">
+          
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Lab 任务 DSL
+  
+
+    
+  </span>
+  
+  
+
+          <span class="md-nav__icon md-icon"></span>
+        </label>
+      
+      <a href="./" class="md-nav__link md-nav__link--active">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Lab 任务 DSL
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+      
+        
+
+<nav class="md-nav md-nav--secondary" aria-label="目录">
+  
+  
+  
+    
+  
+  
+    <label class="md-nav__title" for="__toc">
+      <span class="md-nav__icon md-icon"></span>
+      目录
+    </label>
+    <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
+      
+        <li class="md-nav__item">
+  <a href="#_1" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        快速验证一份配方
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#_2" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        语法与类型
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#_3" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        节点目录
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="节点目录">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#walkt2walk" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Walk：t2/walk
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#dribblet2dribble" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Dribble：t2/dribble
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#algorithmppo" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        共同算法：algorithm/ppo
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#_4" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        每步语义与运行快照
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#_5" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        源码蓝图与诊断
+      
+    </span>
+  </a>
+  
+</li>
+      
+    </ul>
+  
+</nav>
+      
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../gait/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    自定义步态
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../decision/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    决策模仿
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../team/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    团队协作
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../end-to-end/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    端到端控制
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    
+    
+    
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_8" >
+        
+          
+          <label class="md-nav__link" for="__nav_8" id="__nav_8_label" tabindex="0">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    工程与规划
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_8_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_8">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    工程与规划
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../competition/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    比赛与评测
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../benchmarks/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    性能基准
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../roadmap/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    待实现功能
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../contributing/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    贡献指南
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="/replay/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    射门回放
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+  </ul>
+</nav>
+                  </div>
+                </div>
+              </div>
+            
+            
+              
+              <div class="md-sidebar md-sidebar--secondary" data-md-component="sidebar" data-md-type="toc" >
+                <div class="md-sidebar__scrollwrap">
+                  <div class="md-sidebar__inner">
+                    
+
+<nav class="md-nav md-nav--secondary" aria-label="目录">
+  
+  
+  
+    
+  
+  
+    <label class="md-nav__title" for="__toc">
+      <span class="md-nav__icon md-icon"></span>
+      目录
+    </label>
+    <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
+      
+        <li class="md-nav__item">
+  <a href="#_1" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        快速验证一份配方
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#_2" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        语法与类型
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#_3" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        节点目录
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="节点目录">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#walkt2walk" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Walk：t2/walk
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#dribblet2dribble" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Dribble：t2/dribble
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#algorithmppo" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        共同算法：algorithm/ppo
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#_4" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        每步语义与运行快照
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#_5" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        源码蓝图与诊断
+      
+    </span>
+  </a>
+  
+</li>
+      
+    </ul>
+  
+</nav>
+                  </div>
+                </div>
+              </div>
+            
+          
+          
+            <div class="md-content" data-md-component="content">
+              
+              <article class="md-content__inner md-typeset">
+                
+                  
+
+
+
+<h1 id="lab-dsl">Lab 训练任务 DSL<a class="headerlink" href="#lab-dsl" title="Permanent link">&para;</a></h1>
+<p>Lab 用一份 <code>.py</code> 配方声明训练任务。配方选择已有的指令、观测、动作、奖励、终止和算法节点；Lab 静态读取 Python AST，校验并填入默认值，得到版本化的 <code>TaskSpec</code>。解析、训练和蓝图编辑均不导入或执行配方。蓝图显示的是同一份源码的投影。</p>
+<p>本文覆盖当前实现的 <code>schema_version: 1</code>。用于编排球队决策的 <a href="../brain/">Brain 源码图</a> 有独立的语法、节点和运行时。安装与实际训练流程见 <a href="https://github.com/embodied-fc/studio/blob/HEAD/docs/skill-training.md">Studio 训练中心</a> 和 <a href="https://github.com/embodied-fc/studio/blob/HEAD/lab/README.md">Lab 后端指南</a>。</p>
+<h2 id="_1">快速验证一份配方<a class="headerlink" href="#_1" title="Permanent link">&para;</a></h2>
+<p>将下面内容保存为 <code>/tmp/efc-time-only.py</code>。这个任务只保留每步常数奖励，便于检查声明、默认值和超时行为。</p>
+<div class="highlight"><pre><span></span><code><span class="sd">"""用固定每步奖励验证训练任务 DSL。"""</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">efc_lab.dsl</span><span class="w"> </span><span class="kn">import</span> <span class="n">action</span><span class="p">,</span> <span class="n">algorithm</span><span class="p">,</span> <span class="n">command</span><span class="p">,</span> <span class="n">observation</span><span class="p">,</span> <span class="n">reward</span><span class="p">,</span> <span class="n">task</span>
+
+<span class="n">TASK</span> <span class="o">=</span> <span class="n">task</span><span class="p">(</span>
+    <span class="s1">'t2/dribble'</span><span class="p">,</span>
+    <span class="n">name</span><span class="o">=</span><span class="s1">'每步两分'</span><span class="p">,</span>
+    <span class="n">command</span><span class="o">=</span><span class="n">command</span><span class="p">(</span><span class="s1">'goal'</span><span class="p">),</span>
+    <span class="n">observation</span><span class="o">=</span><span class="n">observation</span><span class="p">(</span><span class="s1">'dribble_v1'</span><span class="p">),</span>
+    <span class="n">action</span><span class="o">=</span><span class="n">action</span><span class="p">(</span><span class="s1">'default_pose'</span><span class="p">),</span>
+    <span class="n">rewards</span><span class="o">=</span><span class="p">[</span><span class="n">reward</span><span class="p">(</span><span class="s1">'time_cost'</span><span class="p">,</span> <span class="n">weight</span><span class="o">=</span><span class="mf">2.0</span><span class="p">)],</span>
+    <span class="n">terminations</span><span class="o">=</span><span class="p">[],</span>
+    <span class="n">algorithm</span><span class="o">=</span><span class="n">algorithm</span><span class="p">(</span><span class="s1">'ppo'</span><span class="p">,</span> <span class="n">n_steps</span><span class="o">=</span><span class="mi">4</span><span class="p">,</span> <span class="n">batch_size</span><span class="o">=</span><span class="mi">2</span><span class="p">),</span>
+<span class="p">)</span>
+</code></pre></div>
+<p>在 Studio 仓库根目录执行下列命令。设置 <code>PYTHONPATH</code> 只为了找到源码，静态编译不需要 MuJoCo、PPO、Arena 或机器人权重。已安装 Lab 的 Python 可以省略此环境变量。</p>
+<div class="highlight"><pre><span></span><code><span class="nv">PYTHONPATH</span><span class="o">=</span>lab<span class="w"> </span>python3<span class="w"> </span>-<span class="w"> </span><span class="s">&lt;&lt;'PY'</span>
+<span class="s">from efc_lab.dsl import TaskSpec, load_task</span>
+
+<span class="s">spec = load_task('/tmp/efc-time-only.py')</span>
+<span class="s">assert spec.task == 't2/dribble'</span>
+<span class="s">assert spec.command.params['half_length'] == 1.5</span>
+<span class="s">assert spec.rewards[0].params['weight'] == 2.0</span>
+<span class="s">assert spec.terminations == ()</span>
+<span class="s">assert TaskSpec.from_dict(spec.as_dict()) == spec</span>
+<span class="s">print('ok: t2/dribble, time_cost=2.0, no terminations')</span>
+<span class="s">PY</span>
+</code></pre></div>
+<p>准备好 <a href="https://github.com/embodied-fc/studio/blob/HEAD/lab/README.md#本机复现">Lab 运行环境</a>后，从同一个仓库根目录运行：</p>
+<div class="highlight"><pre><span></span><code>lab/.venv/bin/python<span class="w"> </span>-I<span class="w"> </span>-m<span class="w"> </span>efc_lab.cli<span class="w"> </span>lab<span class="w"> </span>bench<span class="w"> </span>/tmp/efc-time-only.py<span class="w"> </span><span class="se">\</span>
+<span class="w">  </span>--num-envs<span class="w"> </span><span class="m">2</span><span class="w"> </span>--workers<span class="w"> </span><span class="m">1</span><span class="w"> </span>--steps<span class="w"> </span><span class="m">3</span><span class="w"> </span>--horizon<span class="w"> </span><span class="m">1</span>
+</code></pre></div>
+<p><code>mean_reward_per_transition</code> 应是 <code>2.0</code>，<code>episode_endings</code> 应是 <code>{"timeout": 6}</code>：两个环境各采样三次，每次一步后超时。真实任务可从 <a href="https://github.com/embodied-fc/studio/blob/HEAD/lab/examples/t2_walk.py">Walk</a> 或 <a href="https://github.com/embodied-fc/studio/blob/HEAD/lab/examples/t2_dribble.py">Dribble</a> 模板起步。</p>
+<h2 id="_2">语法与类型<a class="headerlink" href="#_2" title="Permanent link">&para;</a></h2>
+<p>从 Python AST 看，模块由以下部分依次组成：</p>
+<ol>
+<li>可选的一条模块文档字符串。</li>
+<li>零条或多条 <code>from efc_lab.dsl import ...</code>。可导入的原名是 <code>task</code>、<code>command</code>、<code>observation</code>、<code>action</code>、<code>reward</code>、<code>termination</code>、<code>algorithm</code>。每个实际调用的名字都须显式导入，每个名字至多导入一次；可在一行或圆括号内列出多个名字。</li>
+<li>唯一的模块赋值 <code>TASK = task(...)</code>。<code>task</code> 有一个位置参数，即 <code>'t2/walk'</code> 或 <code>'t2/dribble'</code>，另有且仅有 <code>name</code>、<code>command</code>、<code>observation</code>、<code>action</code>、<code>rewards</code>、<code>terminations</code>、<code>algorithm</code> 七个具名参数，顺序不限。</li>
+</ol>
+<table>
+<thead>
+<tr>
+<th>项</th>
+<th>规则</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>name</code></td>
+<td>Python 字符串字面量；1–100 个字符，不能为空白，且所有字符均可打印。</td>
+</tr>
+<tr>
+<td>单节点</td>
+<td><code>command=command(...)</code>、<code>observation=observation(...)</code>、<code>action=action(...)</code>、<code>algorithm=algorithm(...)</code>，每类恰好一个对应工厂调用。</td>
+</tr>
+<tr>
+<td>节点列表</td>
+<td><code>rewards</code> 为 <code>reward(...)</code> 的列表或元组；<code>terminations</code> 为 <code>termination(...)</code> 的列表或元组。允许空集合，每组语法上最多 32 项，且组内 <code>kind</code> 不得重复。单项元组须写尾逗号。</td>
+</tr>
+<tr>
+<td>节点调用</td>
+<td>以对应工厂的名字直接调用。恰好一个位置参数，为区分大小写的 <code>kind</code> 字符串字面量；其余参数须按目录给出显式关键字，每个名字至多出现一次。</td>
+</tr>
+<tr>
+<td>节点参数</td>
+<td>只接受 <code>int</code> 或 <code>float</code> 字面量，可有一层 <code>+</code> 或 <code>-</code>。浮点参数接受整数字面量并转换成 <code>float</code>；整数参数要求 <code>int</code>，例如 <code>4</code>，<code>4.0</code> 不合法。<code>True</code>、<code>None</code>、字符串、复数和非有限浮点值都不合法。所有值受目录中闭区间限制。</td>
+</tr>
+<tr>
+<td>默认值</td>
+<td>已声明节点中省略的参数由目录填充。节点列表只包含源码显式写出的节点；<code>[]</code> 不会补入模板里的节点。</td>
+</tr>
+</tbody>
+</table>
+<p>可用普通 Python 注释、换行、括号、尾逗号和字面量写法，例如 <code>-0.25</code>、<code>1e-3</code>。源码上限为 256 KiB，文件入口读取 UTF-8 并接受 UTF-8 BOM。不支持导入别名、通配或相对导入、变量引用、用户函数、算术表达式、插值字符串、推导式、<code>*args</code> 或 <code>**kwargs</code>。不能用配方定义新的运行时节点；扩展目录还需要实现对应运行规则。</p>
+<h2 id="_3">节点目录<a class="headerlink" href="#_3" title="Permanent link">&para;</a></h2>
+<p>以下参数用 <code>默认值 [最小值, 最大值]</code> 表示；<code>π</code> 是 <code>math.pi</code>。所有奖励节点都有 <code>weight</code>，区间为 <code>[-1e6, 1e6]</code>。表中的奖励、终止顺序，也是内置模板的声明顺序；两个任务的 <code>upright</code> 均可选，模板默认不加入它。</p>
+<h3 id="walkt2walk">Walk：<code>t2/walk</code><a class="headerlink" href="#walkt2walk" title="Permanent link">&para;</a></h3>
+<table>
+<thead>
+<tr>
+<th>分区和 <code>kind</code></th>
+<th>参数</th>
+<th>作用</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>command/velocity</code></td>
+<td><code>forward</code>: 0.65 [-1.5, 3]；<code>lateral</code>: 0 [-1, 1]；<code>yaw_rate</code>: 0 [-2, 2]</td>
+<td>机体坐标系的前向、侧向速度 (m/s) 和偏航角速度 (rad/s)。已安装基础步态的可用指令范围还会在环境初始化时检查。</td>
+</tr>
+<tr>
+<td><code>observation/walk_v1</code></td>
+<td>无</td>
+<td>固定 77 维：相对高度、投影重力、机体线速度与角速度、关节角与速度、速度指令和世界航向的正弦与余弦。</td>
+</tr>
+<tr>
+<td><code>action/walk_residual</code></td>
+<td><code>scale</code>: 0.06 [1e-6, π]</td>
+<td>把裁剪到 <code>[-1, 1]</code> 的 31 维策略动作乘以 <code>scale</code>（rad），叠加到基础步态的关节目标。零动作保留基础步态。</td>
+</tr>
+</tbody>
+</table>
+<table>
+<thead>
+<tr>
+<th>奖励 <code>kind</code></th>
+<th style="text-align: right;">默认 <code>weight</code></th>
+<th>每步未加权值或附加参数</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>forward_progress</code></td>
+<td style="text-align: right;">3.0</td>
+<td>机器人世界坐标 <code>x</code> 的增量 (m)，后退时为负。</td>
+</tr>
+<tr>
+<td><code>velocity_tracking</code></td>
+<td style="text-align: right;">0.015</td>
+<td><code>exp(-e / variance)</code>，<code>e</code> 为机体系平面速度与指令的平方误差之和；<code>variance</code>: 0.25 [1e-6, 100]。</td>
+</tr>
+<tr>
+<td><code>action_effort</code></td>
+<td style="text-align: right;">-0.003</td>
+<td>裁剪后归一化动作的均方。</td>
+</tr>
+<tr>
+<td><code>fall</code></td>
+<td style="text-align: right;">-5.0</td>
+<td>本步选中的终止原因是 <code>fall</code> 时取 1，否则取 0。</td>
+</tr>
+<tr>
+<td><code>out_of_bounds</code></td>
+<td style="text-align: right;">-4.0</td>
+<td>本步选中的终止原因是 <code>out_of_bounds</code> 时取 1，否则取 0。</td>
+</tr>
+<tr>
+<td><code>finish</code></td>
+<td style="text-align: right;">5.0</td>
+<td>本步选中的终止原因是 <code>finish</code> 时取 1，否则取 0。</td>
+</tr>
+<tr>
+<td><code>upright</code>（可选）</td>
+<td style="text-align: right;">0.01</td>
+<td>躯干向上方向在世界 <code>z</code> 轴的分量。</td>
+</tr>
+</tbody>
+</table>
+<table>
+<thead>
+<tr>
+<th>终止 <code>kind</code></th>
+<th>参数</th>
+<th>何时命中</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>fall</code></td>
+<td><code>height_ratio</code>: 0.62 [0.01, 1]；<code>min_up_z</code>: 0.5 [-1, 1]</td>
+<td>基座高度低于 <code>height_ratio × 站立高度</code>，或躯干向上的 <code>z</code> 分量低于 <code>min_up_z</code>。</td>
+</tr>
+<tr>
+<td><code>out_of_bounds</code></td>
+<td><code>half_width</code>: 0.7 [0.01, 100]；<code>min_x</code>: -0.4 [-100, 100]</td>
+<td>机器人 <code>abs(y) &gt; half_width</code> 或 <code>x &lt; min_x</code>，单位为 m。</td>
+</tr>
+<tr>
+<td><code>finish</code></td>
+<td><code>x</code>: 1.5 [0.01, 100]</td>
+<td>机器人世界 <code>x</code> 达到阈值 (m)，记为成功。</td>
+</tr>
+</tbody>
+</table>
+<h3 id="dribblet2dribble">Dribble：<code>t2/dribble</code><a class="headerlink" href="#dribblet2dribble" title="Permanent link">&para;</a></h3>
+<table>
+<thead>
+<tr>
+<th>分区和 <code>kind</code></th>
+<th>参数</th>
+<th>作用</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>command/goal</code></td>
+<td><code>half_length</code>: 1.5 [0.1, 100]；<code>half_width</code>: 1.2 [0.1, 100]；<code>goal_half_width</code>: 0.6 [0.05, 100]；<code>goal_height</code>: 1.0 [0.05, 10]</td>
+<td>场地判定矩形和正 <code>x</code> 侧球门，单位为 m。<code>goal_half_width</code> 不得大于 <code>half_width</code>。</td>
+</tr>
+<tr>
+<td><code>observation/dribble_v1</code></td>
+<td>无</td>
+<td>固定布局：相对高度、基座四元数与速度、关节角与速度、球相对位置与速度、平面球门相对位置、触球标志。</td>
+</tr>
+<tr>
+<td><code>action/default_pose</code></td>
+<td><code>scale</code>: 0.45 [1e-6, π]</td>
+<td>把裁剪后的归一化动作乘以 <code>scale</code>（rad），叠加到 T2 默认关节姿态，无基础步态。</td>
+</tr>
+</tbody>
+</table>
+<table>
+<thead>
+<tr>
+<th>奖励 <code>kind</code></th>
+<th style="text-align: right;">默认 <code>weight</code></th>
+<th>每步未加权值或附加参数</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>ball_approach</code></td>
+<td style="text-align: right;">1.5</td>
+<td>球与机器人平面距离的减少量 (m)，前后距离分别用 <code>min_distance</code> 作下限；<code>min_distance</code>: 0.32 [0, 10]。</td>
+</tr>
+<tr>
+<td><code>ball_progress</code></td>
+<td style="text-align: right;">3.0</td>
+<td>球到目标的平面距离减少量 (m)。纵向差取 <code>max(0, half_length + 球半径 - 球 x)</code>，横向差取球 <code>y</code>，两者合成距离。</td>
+</tr>
+<tr>
+<td><code>time_cost</code></td>
+<td style="text-align: right;">-0.005</td>
+<td>每步取 1。</td>
+</tr>
+<tr>
+<td><code>action_effort</code></td>
+<td style="text-align: right;">-0.003</td>
+<td>裁剪后归一化动作的均方。</td>
+</tr>
+<tr>
+<td><code>goal</code></td>
+<td style="text-align: right;">10.0</td>
+<td>本步选中的终止原因是 <code>goal</code> 时取 1，否则取 0。</td>
+</tr>
+<tr>
+<td><code>out_of_bounds</code></td>
+<td style="text-align: right;">-6.5</td>
+<td>本步选中的终止原因是 <code>out_of_bounds</code> 时取 1，否则取 0。</td>
+</tr>
+<tr>
+<td><code>fall</code></td>
+<td style="text-align: right;">-5.0</td>
+<td>本步选中的终止原因是 <code>fall</code> 时取 1，否则取 0。</td>
+</tr>
+<tr>
+<td><code>upright</code>（可选）</td>
+<td style="text-align: right;">0.01</td>
+<td>躯干向上方向在世界 <code>z</code> 轴的分量。</td>
+</tr>
+</tbody>
+</table>
+<table>
+<thead>
+<tr>
+<th>终止 <code>kind</code></th>
+<th>参数</th>
+<th>何时命中</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>goal</code></td>
+<td>无</td>
+<td>球心从 <code>x &lt;= half_length + 球半径</code> 越过该平面；按前后两帧插值得到越线点，要求 <code>abs(y) + 球半径 &lt;= goal_half_width</code> 且 <code>z + 球半径 &lt;= goal_height</code>。记为成功。</td>
+</tr>
+<tr>
+<td><code>out_of_bounds</code></td>
+<td>无</td>
+<td>机器人基座越过场地边界，或球心越过计入球半径后的场地边界。</td>
+</tr>
+<tr>
+<td><code>fall</code></td>
+<td><code>height_ratio</code>: 0.62 [0.01, 1]；<code>min_up_z</code>: 0.5 [-1, 1]</td>
+<td>与 Walk 同条件。</td>
+</tr>
+</tbody>
+</table>
+<h3 id="algorithmppo">共同算法：<code>algorithm/ppo</code><a class="headerlink" href="#algorithmppo" title="Permanent link">&para;</a></h3>
+<p>使用 Lab 封装的 Stable Baselines3 PPO 和 <code>MlpPolicy</code>。仅公开这些字段：</p>
+<table>
+<thead>
+<tr>
+<th>参数</th>
+<th>类型</th>
+<th style="text-align: right;">默认值</th>
+<th>范围</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>learning_rate</code></td>
+<td>数值</td>
+<td style="text-align: right;">0.0003</td>
+<td>[1e-8, 1]</td>
+</tr>
+<tr>
+<td><code>gamma</code></td>
+<td>数值</td>
+<td style="text-align: right;">0.99</td>
+<td>[0, 1]</td>
+</tr>
+<tr>
+<td><code>gae_lambda</code></td>
+<td>数值</td>
+<td style="text-align: right;">0.95</td>
+<td>[0, 1]</td>
+</tr>
+<tr>
+<td><code>ent_coef</code></td>
+<td>数值</td>
+<td style="text-align: right;">0</td>
+<td>[0, 10]</td>
+</tr>
+<tr>
+<td><code>clip_range</code></td>
+<td>数值</td>
+<td style="text-align: right;">0.2</td>
+<td>[1e-6, 1]</td>
+</tr>
+<tr>
+<td><code>n_steps</code></td>
+<td>整数</td>
+<td style="text-align: right;">256</td>
+<td>[2, 65536]</td>
+</tr>
+<tr>
+<td><code>batch_size</code></td>
+<td>整数</td>
+<td style="text-align: right;">64</td>
+<td>[2, 65536]</td>
+</tr>
+</tbody>
+</table>
+<p><code>n_steps</code> 是每环境的 rollout 长度上限；训练用 <code>min(配置的 n_steps, max(2, ceil(请求步数 / 环境数)))</code>。缓冲区大小为实际 <code>n_steps × 环境数</code>。Lab 优先选不超过配置值的最大整除批大小（至少为 2）；如果不存在，配置值为 64 时回退为整缓冲区，否则用配置值和缓冲区大小的较小者。运行的实际设置见 <code>run.json</code> 中的 <code>ppo</code>。</p>
+<h2 id="_4">每步语义与运行快照<a class="headerlink" href="#_4" title="Permanent link">&para;</a></h2>
+<ol>
+<li>环境执行动作并取得新状态，按 <code>terminations</code> 的源码顺序检查终止条件。第一个命中决定唯一的 <code>reason</code>；全部未命中则为 <code>running</code>。例如 Dribble 模板先判进球，再判越界；反过来时，两个条件同时成立的那步会记为越界。</li>
+<li>环境顺序累加 <code>Σ(weight × 当步特征)</code>。事件奖励只对被选中的同名终止生效；保留奖励却删掉同名终止时，该奖励始终是 0。<code>finish</code> 与 <code>goal</code> 是成功，其他原因不是。</li>
+<li>若无 DSL 终止且达到运行参数 <code>--horizon</code>（默认 250），环境把该步记作 <code>timeout</code> 截断；超时不是可声明的终止节点。已结束的环境自动重置，并在 <code>terminal_observation</code> 保留重置前的观测。</li>
+</ol>
+<p>训练、基准接受 <code>t2/walk</code> 或 <code>walk</code>、<code>t2/dribble</code> 或 <code>dribble</code>、配方 <code>.py</code>，或冻结的 <code>.json</code>。<code>TaskSpec.as_dict()</code> 的顶层是 <code>schema_version</code>、<code>task</code>（任务 ID）、<code>name</code> 及六个分区字段。单个节点为 <code>{"kind": "...", "params": {...}}</code>，两个多节点分区写数组，保留源码顺序。<code>TaskSpec.from_dict()</code> 严格要求完整字段，冻结文件缺参数时不再从当前目录补默认值。</p>
+<p>训练写入 <code>task.json</code>；输入为 <code>.py</code> 时也把原始字节保存为 <code>task.py</code>。<code>run.json</code> 记录任务名称、源路径（若有）与快照的 SHA-256。评估和导出读取并核验运行目录的快照，因此修改原配方不会改变旧实验。续训要求同一解析后配方；有快照的运行还要求同一 <code>horizon</code>。可以把原运行的 <code>task.json</code> 传给续训命令。</p>
+<p>语言校验成功只说明配方可以解析并匹配节点目录。训练还需要实际环境满足指令与控制契约。部署到 Arena / Studio 技能包仅支持契约兼容的 Walk：指令为 <code>(0.65, 0.0, 0.0)</code>，残差尺度为 <code>0.06</code>，且需通过观测、关节及模型等契约检查。Dribble 可训练并在 Lab 内评估，当前不能导出为比赛技能。</p>
+<h2 id="_5">源码蓝图与诊断<a class="headerlink" href="#_5" title="Permanent link">&para;</a></h2>
+<p><code>inspect_source(text)</code> 返回 <code>task</code>、<code>name</code>、<code>nodes</code>、<code>edges</code> 和 <code>palette</code>。节点 ID 为 <code>分区/kind</code>，例如 <code>rewards/time_cost</code>。节点包含默认值填充后的 <code>params</code>，并为源码中显式写出的参数返回 <code>param_ranges</code>。位置为从零开始的行号和 UTF-16 列号，对应 VS Code。依赖边由任务及已存在的节点推导，源码没有自定义连线语法。</p>
+<p>Studio 使用 <code>python -m efc_lab.dsl_cli</code>，从标准输入读取一条 UTF-8 JSON 请求（最大 1 MiB），输出一行 JSON：</p>
+<table>
+<thead>
+<tr>
+<th>请求 <code>op</code></th>
+<th>参数</th>
+<th>行为</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>template</code></td>
+<td><code>task</code></td>
+<td>生成内置任务模板及其投影。</td>
+</tr>
+<tr>
+<td><code>inspect</code></td>
+<td><code>source</code></td>
+<td>校验并投影当前源码。</td>
+</tr>
+<tr>
+<td><code>edit</code></td>
+<td><code>source</code> 和 <code>edits</code>，或单个 <code>edit</code></td>
+<td>先校验旧配方，再按输入顺序处理 edits，最后校验并投影结果。一次最多 64 项有效操作。</td>
+</tr>
+</tbody>
+</table>
+<p>编辑操作形如 <code>{"op":"set","node":"rewards/time_cost","param":"weight","value":3.0}</code>、<code>{"op":"add","section":"rewards","kind":"upright","params":{"weight":0.02}}</code> 或 <code>{"op":"remove","node":"rewards/time_cost"}</code>。<code>set</code> 替换字面量或使默认值显式出现；<code>add</code> 和 <code>remove</code> 只适用于奖励、终止列表；新增项追加到末尾。编辑尽量只改必要的文本切片，成功时返回 <code>{"ok":true,"source":...,"graph":...}</code>，由调用方决定是否写回。非法操作不返回可保存的新源码。</p>
+<p>失败返回 <code>{"ok":false,"error":...}</code>，能定位时还会给出 <code>range</code>。Python API 则抛出 <code>DSLError</code>。下列改动可在快速验证配方中逐个复现（最后一项需同时显式导入 <code>termination</code>）：</p>
+<table>
+<thead>
+<tr>
+<th>改动</th>
+<th>诊断或结果</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>把 <code>weight=2.0</code> 改成 <code>weight=1+1</code></td>
+<td><code>expected a numeric literal</code>：表达式不会被求值。</td>
+</tr>
+<tr>
+<td>把 <code>n_steps=4</code> 改成 <code>n_steps=4.0</code></td>
+<td><code>ppo.n_steps must be an integer</code>。</td>
+</tr>
+<tr>
+<td>改成 <code>command('goal', half_width=0.2)</code></td>
+<td><code>goal.goal_half_width cannot exceed half_width</code>：默认半球门宽仍是 <code>0.6</code>。</td>
+</tr>
+<tr>
+<td>在同一列表再加一个 <code>reward('time_cost')</code></td>
+<td><code>duplicate rewards kind 'time_cost'</code>。</td>
+</tr>
+<tr>
+<td>写 <code>terminations=[termination('finish')]</code></td>
+<td><code>unsupported terminations kind 'finish' for t2/dribble</code>。</td>
+</tr>
+<tr>
+<td>在赋值后追加 <code>print(TASK)</code></td>
+<td><code>only one TASK = task(...) declaration is allowed</code>；追加的语句不会运行。</td>
+</tr>
+</tbody>
+</table>
+<p>实现入口：<a href="https://github.com/embodied-fc/studio/blob/HEAD/lab/efc_lab/dsl.py">语法与节点目录</a>、<a href="https://github.com/embodied-fc/studio/blob/HEAD/lab/efc_lab/dsl_cli.py">蓝图协议</a>、<a href="https://github.com/embodied-fc/studio/blob/HEAD/lab/efc_lab/runtime_dsl.py">快照与计分</a>。回归见 <a href="https://github.com/embodied-fc/studio/blob/HEAD/lab/tests/test_dsl.py">解析与编辑</a>、<a href="https://github.com/embodied-fc/studio/blob/HEAD/lab/tests/test_dsl_cli.py">蓝图协议</a>和<a href="https://github.com/embodied-fc/studio/blob/HEAD/lab/tests/test_dsl_runtime.py">仿真运行</a>。</p>
+
+
+
+
+
+
+
+
+
+
+
+
+                
+              </article>
+            </div>
+          
+          
+<script>var target=document.getElementById(location.hash.slice(1));target&&target.name&&(target.checked=target.name.startsWith("__tabbed_"))</script>
+        </div>
+        
+          <button type="button" class="md-top md-icon" data-md-component="top" hidden>
+  
+  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M13 20h-2V8l-5.5 5.5-1.42-1.42L12 4.16l7.92 7.92-1.42 1.42L13 8z"/></svg>
+  回到页面顶部
+</button>
+        
+      </main>
+      
+        <footer class="md-footer">
+  
+    
+      
+      <nav class="md-footer__inner md-grid" aria-label="页脚" >
+        
+          
+          <a href="../training/" class="md-footer__link md-footer__link--prev" aria-label="上一页: 五层训练">
+            <div class="md-footer__button md-icon">
+              
+              <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M20 11v2H8l5.5 5.5-1.42 1.42L4.16 12l7.92-7.92L13.5 5.5 8 11z"/></svg>
+            </div>
+            <div class="md-footer__title">
+              <span class="md-footer__direction">
+                上一页
+              </span>
+              <div class="md-ellipsis">
+                五层训练
+              </div>
+            </div>
+          </a>
+        
+        
+          
+          <a href="../gait/" class="md-footer__link md-footer__link--next" aria-label="下一页: 自定义步态">
+            <div class="md-footer__title">
+              <span class="md-footer__direction">
+                下一页
+              </span>
+              <div class="md-ellipsis">
+                自定义步态
+              </div>
+            </div>
+            <div class="md-footer__button md-icon">
+              
+              <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M4 11v2h12l-5.5 5.5 1.42 1.42L19.84 12l-7.92-7.92L10.5 5.5 16 11z"/></svg>
+            </div>
+          </a>
+        
+      </nav>
+    
+  
+  <div class="md-footer-meta md-typeset">
+    <div class="md-footer-meta__inner md-grid">
+      <div class="md-copyright">
+  
+  
+    Made with
+    <a href="https://squidfunk.github.io/mkdocs-material/" target="_blank" rel="noopener">
+      Material for MkDocs
+    </a>
+  
+</div>
+      
+    </div>
+  </div>
+</footer>
+      
+    </div>
+    <div class="md-dialog" data-md-component="dialog">
+      <div class="md-dialog__inner md-typeset"></div>
+    </div>
+    
+    
+    
+      
+      
+      <script id="__config" type="application/json">{"annotate": null, "base": "../../..", "features": ["navigation.top", "navigation.footer", "content.code.copy", "search.suggest"], "search": "../../../assets/javascripts/workers/search.a7633da7.min.js", "tags": null, "translations": {"clipboard.copied": "\u5df2\u590d\u5236", "clipboard.copy": "\u590d\u5236", "search.result.more.one": "\u5728\u8be5\u9875\u4e0a\u8fd8\u6709 1 \u4e2a\u7b26\u5408\u6761\u4ef6\u7684\u7ed3\u679c", "search.result.more.other": "\u5728\u8be5\u9875\u4e0a\u8fd8\u6709 # \u4e2a\u7b26\u5408\u6761\u4ef6\u7684\u7ed3\u679c", "search.result.none": "\u6ca1\u6709\u627e\u5230\u7b26\u5408\u6761\u4ef6\u7684\u7ed3\u679c", "search.result.one": "\u627e\u5230 1 \u4e2a\u7b26\u5408\u6761\u4ef6\u7684\u7ed3\u679c", "search.result.other": "# \u4e2a\u7b26\u5408\u6761\u4ef6\u7684\u7ed3\u679c", "search.result.placeholder": "\u952e\u5165\u4ee5\u5f00\u59cb\u641c\u7d22", "search.result.term.missing": "\u7f3a\u5c11", "select.version": "\u9009\u62e9\u5f53\u524d\u7248\u672c"}, "version": null}</script>
+    
+    
+  
+  
+      <script src="../../../assets/javascripts/bundle.a5f9d56c.min.js"></script>
+      
+    
+
+  </body>
+</html>

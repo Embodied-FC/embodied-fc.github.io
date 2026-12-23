@@ -1,0 +1,1872 @@
+
+<!doctype html>
+<html lang="zh" class="no-js">
+  <head>
+    
+      <meta charset="utf-8">
+      <meta name="viewport" content="width=device-width,initial-scale=1">
+      
+        <meta name="description" content="EFC Arena 与 EFC Studio 工程手册">
+      
+      
+      
+        <link rel="canonical" href="https://embodied-fc.github.io/wiki/arena-guide/api/">
+      
+      
+        <link rel="prev" href="../watch/">
+      
+      
+        <link rel="next" href="../hardware/">
+      
+      
+        
+      
+      
+      <link rel="icon" href="../../../mark.svg">
+      <meta name="generator" content="mkdocs-1.6.1, mkdocs-material-9.8.3">
+    
+    
+      
+        <title>开放接口 - Embodied FC</title>
+      
+    
+    
+      <link rel="stylesheet" href="../../../assets/stylesheets/main.57a0d79d.min.css">
+      
+        
+        <link rel="stylesheet" href="../../../assets/stylesheets/palette.fb2fffe2.min.css">
+      
+      
+
+
+    
+    
+      
+    
+    
+      
+    
+    
+      <link rel="stylesheet" href="../../../wiki.css">
+    
+    <script>__md_scope=new URL("../../..",location),__md_hash=e=>[...e].reduce((e,_)=>(e<<5)-e+_.charCodeAt(0),0),__md_get=(e,_=localStorage,t=__md_scope)=>JSON.parse(_.getItem(t.pathname+"."+e)),__md_set=(e,_,t=localStorage,a=__md_scope)=>{try{t.setItem(a.pathname+"."+e,JSON.stringify(_))}catch(e){}}</script>
+    
+      
+
+    
+    
+  </head>
+  
+  
+    
+    
+    
+    
+    
+    <body dir="ltr" data-md-color-scheme="default" data-md-color-primary="custom" data-md-color-accent="custom">
+  
+    
+    <input class="md-toggle" data-md-toggle="drawer" type="checkbox" id="__drawer" autocomplete="off">
+    <input class="md-toggle" data-md-toggle="search" type="checkbox" id="__search" autocomplete="off">
+    <label class="md-overlay" for="__drawer"></label>
+    <div data-md-component="skip">
+      
+        
+        <a href="#arena-http-websocket" class="md-skip">
+          跳转至
+        </a>
+      
+    </div>
+    <div data-md-component="announce">
+      
+    </div>
+    
+    
+      
+
+  
+
+<header class="md-header md-header--shadow" data-md-component="header">
+  <nav class="md-header__inner md-grid" aria-label="页眉">
+    <a href="/" title="Embodied FC" class="md-header__button md-logo" aria-label="Embodied FC" data-md-component="logo">
+      
+  <img src="../../../mark.svg" alt="logo">
+
+    </a>
+    <label class="md-header__button md-icon" for="__drawer">
+      
+      <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M3 6h18v2H3zm0 5h18v2H3zm0 5h18v2H3z"/></svg>
+    </label>
+    <div class="md-header__title" data-md-component="header-title">
+      <div class="md-header__ellipsis">
+        <div class="md-header__topic">
+          <span class="md-ellipsis">
+            Embodied FC
+          </span>
+        </div>
+        <div class="md-header__topic" data-md-component="header-topic">
+          <span class="md-ellipsis">
+            
+              开放接口
+            
+          </span>
+        </div>
+      </div>
+    </div>
+    
+      
+    
+    
+    
+    
+      
+      
+        <label class="md-header__button md-icon" for="__search">
+          
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M9.5 3A6.5 6.5 0 0 1 16 9.5c0 1.61-.59 3.09-1.56 4.23l.27.27h.79l5 5-1.5 1.5-5-5v-.79l-.27-.27A6.52 6.52 0 0 1 9.5 16 6.5 6.5 0 0 1 3 9.5 6.5 6.5 0 0 1 9.5 3m0 2C7 5 5 7 5 9.5S7 14 9.5 14 14 12 14 9.5 12 5 9.5 5"/></svg>
+        </label>
+        <div class="md-search" data-md-component="search" role="dialog">
+  <label class="md-search__overlay" for="__search"></label>
+  <div class="md-search__inner" role="search">
+    <form class="md-search__form" name="search">
+      <input type="text" class="md-search__input" name="query" aria-label="搜索" placeholder="搜索" autocapitalize="off" autocorrect="off" autocomplete="off" spellcheck="false" data-md-component="search-query" required>
+      <label class="md-search__icon md-icon" for="__search">
+        
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M9.5 3A6.5 6.5 0 0 1 16 9.5c0 1.61-.59 3.09-1.56 4.23l.27.27h.79l5 5-1.5 1.5-5-5v-.79l-.27-.27A6.52 6.52 0 0 1 9.5 16 6.5 6.5 0 0 1 3 9.5 6.5 6.5 0 0 1 9.5 3m0 2C7 5 5 7 5 9.5S7 14 9.5 14 14 12 14 9.5 12 5 9.5 5"/></svg>
+        
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M20 11v2H8l5.5 5.5-1.42 1.42L4.16 12l7.92-7.92L13.5 5.5 8 11z"/></svg>
+      </label>
+      <nav class="md-search__options" aria-label="查找">
+        
+        <button type="reset" class="md-search__icon md-icon" title="清空当前内容" aria-label="清空当前内容" tabindex="-1">
+          
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M19 6.41 17.59 5 12 10.59 6.41 5 5 6.41 10.59 12 5 17.59 6.41 19 12 13.41 17.59 19 19 17.59 13.41 12z"/></svg>
+        </button>
+      </nav>
+      
+        <div class="md-search__suggest" data-md-component="search-suggest"></div>
+      
+    </form>
+    <div class="md-search__output">
+      <div class="md-search__scrollwrap" tabindex="0" data-md-scrollfix>
+        <div class="md-search-result" data-md-component="search-result">
+          <div class="md-search-result__meta">
+            正在初始化搜索引擎
+          </div>
+          <ol class="md-search-result__list" role="presentation"></ol>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+      
+    
+    
+  </nav>
+  
+</header>
+    
+    <div class="md-container" data-md-component="container">
+      
+      
+        
+          
+        
+      
+      <main class="md-main" data-md-component="main">
+        <div class="md-main__inner md-grid">
+          
+            
+              
+              <div class="md-sidebar md-sidebar--primary" data-md-component="sidebar" data-md-type="navigation" >
+                <div class="md-sidebar__scrollwrap">
+                  <div class="md-sidebar__inner">
+                    
+
+
+
+<nav class="md-nav md-nav--primary" aria-label="导航栏" data-md-level="0">
+  <label class="md-nav__title" for="__drawer">
+    <a href="/" title="Embodied FC" class="md-nav__button md-logo" aria-label="Embodied FC" data-md-component="logo">
+      
+  <img src="../../../mark.svg" alt="logo">
+
+    </a>
+    Embodied FC
+  </label>
+  
+  <ul class="md-nav__list" data-md-scrollfix>
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    官网
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    总览
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../quick-start/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    快速开始
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../pipeline/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    系统管线
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+    
+  
+  
+  
+    
+    
+    
+    
+    
+    <li class="md-nav__item md-nav__item--active md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_5" checked>
+        
+          
+          <label class="md-nav__link" for="__nav_5" id="__nav_5_label" tabindex="0">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    EFC Arena
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_5_label" aria-expanded="true">
+          <label class="md-nav__title" for="__nav_5">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    EFC Arena
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../arena/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    球场与比赛
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    手册导航
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../play/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    玩家操作
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../referee/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    裁判台与自动判罚
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../watch/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    观战、热图与录像
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+    
+  
+  
+  
+    <li class="md-nav__item md-nav__item--active">
+      
+      <input class="md-nav__toggle md-toggle" type="checkbox" id="__toc">
+      
+      
+        
+      
+      
+        <label class="md-nav__link md-nav__link--active" for="__toc">
+          
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    开放接口
+  
+
+    
+  </span>
+  
+  
+
+          <span class="md-nav__icon md-icon"></span>
+        </label>
+      
+      <a href="./" class="md-nav__link md-nav__link--active">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    开放接口
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+      
+        
+
+<nav class="md-nav md-nav--secondary" aria-label="目录">
+  
+  
+  
+    
+  
+  
+    <label class="md-nav__title" for="__toc">
+      <span class="md-nav__icon md-icon"></span>
+      目录
+    </label>
+    <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
+      
+        <li class="md-nav__item">
+  <a href="#_1" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        地址、权限与响应
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#_2" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        对外观战：读状态和健康检查
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#_3" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        工作台内部：裁判与分析
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#websocket" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        工作台内部：浏览器玩家 WebSocket
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#quick-game-playtest" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        工作台内部：渲染、Quick Game 与 Playtest
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#academy" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        工作台内部：本地房间、社区与 Academy
+      
+    </span>
+  </a>
+  
+</li>
+      
+    </ul>
+  
+</nav>
+      
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../hardware/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    虚拟硬件
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    
+    
+    
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_6" >
+        
+          
+          <label class="md-nav__link" for="__nav_6" id="__nav_6_label" tabindex="0">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    EFC Studio
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_6_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_6">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    EFC Studio
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../studio/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    球队开发
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../studio-guide/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    手册导航
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../studio-guide/graph/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    节点编辑器
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../studio-guide/brain/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Brain 语言
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../studio-guide/debug/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Playtest 调试
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../studio-guide/images/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    构建机器人镜像
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../robot-images/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    镜像兼容性
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    
+    
+    
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_7" >
+        
+          
+          <label class="md-nav__link" for="__nav_7" id="__nav_7_label" tabindex="0">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    训练与评估
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_7_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_7">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    训练与评估
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../studio-guide/training/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    五层训练
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../studio-guide/dsl/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Lab 任务 DSL
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../studio-guide/gait/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    自定义步态
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../studio-guide/decision/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    决策模仿
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../studio-guide/team/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    团队协作
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../studio-guide/end-to-end/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    端到端控制
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    
+    
+    
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_8" >
+        
+          
+          <label class="md-nav__link" for="__nav_8" id="__nav_8_label" tabindex="0">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    工程与规划
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_8_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_8">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    工程与规划
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../competition/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    比赛与评测
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../benchmarks/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    性能基准
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../roadmap/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    待实现功能
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../contributing/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    贡献指南
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="/replay/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    射门回放
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+  </ul>
+</nav>
+                  </div>
+                </div>
+              </div>
+            
+            
+              
+              <div class="md-sidebar md-sidebar--secondary" data-md-component="sidebar" data-md-type="toc" >
+                <div class="md-sidebar__scrollwrap">
+                  <div class="md-sidebar__inner">
+                    
+
+<nav class="md-nav md-nav--secondary" aria-label="目录">
+  
+  
+  
+    
+  
+  
+    <label class="md-nav__title" for="__toc">
+      <span class="md-nav__icon md-icon"></span>
+      目录
+    </label>
+    <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
+      
+        <li class="md-nav__item">
+  <a href="#_1" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        地址、权限与响应
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#_2" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        对外观战：读状态和健康检查
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#_3" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        工作台内部：裁判与分析
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#websocket" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        工作台内部：浏览器玩家 WebSocket
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#quick-game-playtest" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        工作台内部：渲染、Quick Game 与 Playtest
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#academy" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        工作台内部：本地房间、社区与 Academy
+      
+    </span>
+  </a>
+  
+</li>
+      
+    </ul>
+  
+</nav>
+                  </div>
+                </div>
+              </div>
+            
+          
+          
+            <div class="md-content" data-md-component="content">
+              
+              <article class="md-content__inner md-typeset">
+                
+                  
+
+
+
+<h1 id="arena-http-websocket">Arena HTTP 与 WebSocket 参考<a class="headerlink" href="#arena-http-websocket" title="Permanent link">&para;</a></h1>
+<p>Arena 按运行模式开启不同的服务。外部工具可以读取比赛观测；机器人参赛走 RoboVerse 虚拟硬件接口。浏览器控制、裁判、训练挑战和本地房间等接口随工作台一起演进，不是旧 Pilot SDK 的替代品。</p>
+<table>
+<thead>
+<tr>
+<th>用途</th>
+<th>从哪里连接</th>
+<th>权限</th>
+<th>兼容性</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>软件比赛的自定义观战与监控</td>
+<td><code>scripts/pilot_console.py</code> 打印的 <code>spectator</code> 地址</td>
+<td>独立回环端口，无令牌，包含全场真值</td>
+<td>对外只读，按 <code>schema_version</code> 解析</td>
+</tr>
+<tr>
+<td>软件或虚拟硬件比赛的自定义观战</td>
+<td>工作台 HTTP 的 <code>/api/match/state</code></td>
+<td>软件工作台通常无需令牌；硬件比赛的只读页面需要观战令牌</td>
+<td>可读取公开快照；渲染与调试扩展字段随 UI 变化</td>
+</tr>
+<tr>
+<td>机器人参加虚拟硬件比赛</td>
+<td>本场 <code>hardware_endpoints.json</code></td>
+<td>每个席位独立的虚拟硬件端点</td>
+<td>RoboVerse v2；详见<a href="../hardware/">虚拟硬件与机器人接入</a>，不使用此页的 HTTP 或 WebSocket</td>
+</tr>
+<tr>
+<td>裁判、浏览器玩家、Playtest、房间和 Academy</td>
+<td>对应模式的工作台 HTTP；玩家 WebSocket 从 <code>/api/config</code> 获取</td>
+<td>依接口使用裁判、观战或本席令牌，部分接口还要求本机同源</td>
+<td>工作台内部协议，本页供调试，不承诺跨版本兼容</td>
+</tr>
+</tbody>
+</table>
+<p><code>--truth</code> 另开供 Studio 使用的私有全场真值服务；<code>spectator.json</code> 是该服务的连接描述，与下面的软件观战 HTTP 无关。旧 HTTP / WebSocket Pilot SDK 和 ROS 桥已退役；浏览器玩家用的是工作台自己的席位协议，正式机器人不依赖它。</p>
+<h2 id="_1">地址、权限与响应<a class="headerlink" href="#_1" title="Permanent link">&para;</a></h2>
+<ul>
+<li>工作台 HTTP 地址例如 <code>http://127.0.0.1:8798</code>，请使用该场实际打印的地址。独立观战 HTTP 和玩家 WebSocket 各用自己的端口。</li>
+<li><code>view.json</code> 中的硬件观战地址和裁判地址把令牌放在 URL 的 <code>#</code> 后。浏览器页面把令牌放入 <code>Authorization: Bearer …</code> 请求头。自定义工具也用此请求头；不要把令牌转成查询参数或写到日志、文档或截图里。观战令牌不授予裁判或球员权限；给观众只分发观战链接。</li>
+<li>要求「本机同源」的操作使用回环地址和本场端口。浏览器会为写操作带上对应 <code>Origin</code>，命令行复现则需显式提供。例如工作台地址为 <code>http://127.0.0.1:8798</code> 时，<code>Origin</code> 取同一个值；<code>localhost</code> 与 <code>127.0.0.1</code> 是不同的源。</li>
+<li>普通响应体是 JSON。有 JSON 请求体时使用 <code>Content-Type: application/json</code>。常见错误格式为 <code>{"error":"not_found"}</code>；<code>400</code> 表示请求不合法，<code>403</code> 表示权限或来源不符，<code>404</code> 可能是资源不存在或当前模式未提供该接口。部分写操作在 <code>409</code> 返回 <code>{reason,state}</code>，表示规则拒绝并附上最新状态。<code>503</code> 表示服务不可用或比赛线程没及时确认；重试写操作前先读取状态。</li>
+</ul>
+<h2 id="_2">对外观战：读状态和健康检查<a class="headerlink" href="#_2" title="Permanent link">&para;</a></h2>
+<table>
+<thead>
+<tr>
+<th>方法与路径</th>
+<th>服务</th>
+<th>结果与错误</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>GET /api/spectator/health</code></td>
+<td>独立观战 HTTP；软件模式启动且未禁用时可用</td>
+<td><code>200 {"ok":true}</code>，只说明 HTTP 正在响应，不表示已开赛或机器人就绪</td>
+</tr>
+<tr>
+<td><code>GET /api/spectator/state</code></td>
+<td>同一独立观战端口</td>
+<td><code>200</code>，全场最近一次发布的完整快照；默认最多附最近 5 条 <code>referee_calls</code></td>
+</tr>
+<tr>
+<td><code>GET /api/match/state</code></td>
+<td>工作台 HTTP；需要比赛视图</td>
+<td><code>200</code>，全场快照；硬件只读模式缺有效令牌返回 <code>403 not_spectator</code>。裁判令牌额外返回 <code>inspection</code> 和 <code>referee_controls</code>，分析可用时另有 <code>analysis_available</code></td>
+</tr>
+</tbody>
+</table>
+<p>独立观战 HTTP 是轮询快照，没有增量订阅。它默认由 <code>scripts/pilot_console.py</code> 启动，可用 <code>--no-spectator</code> 禁用。硬件比赛使用授权的 <code>/api/match/state</code>，没有独立观战 HTTP。快照含所有机器人和球的真值；在比赛集成中请将它与参赛球员的感知输入分开。</p>
+<div class="highlight"><pre><span></span><code><span class="c1"># 用终端 spectator 行给出的端口替换示例端口。</span>
+<span class="nv">SPECTATOR</span><span class="o">=</span>http://127.0.0.1:8765
+curl<span class="w"> </span>-fsS<span class="w"> </span><span class="s2">"</span><span class="nv">$SPECTATOR</span><span class="s2">/api/spectator/health"</span>
+curl<span class="w"> </span>-fsS<span class="w"> </span><span class="s2">"</span><span class="nv">$SPECTATOR</span><span class="s2">/api/spectator/state"</span>
+</code></pre></div>
+<p>硬件只读场次可在授权的主机上从 <code>view.json</code> 读观战地址。以下示例只打印比分，不打印令牌：</p>
+<div class="highlight"><pre><span></span><code>python3<span class="w"> </span>-<span class="w"> </span>/path/to/match/view.json<span class="w"> </span><span class="s">&lt;&lt;'PY'</span>
+<span class="s">import json</span>
+<span class="s">import sys</span>
+<span class="s">from urllib.parse import urljoin, urlsplit</span>
+<span class="s">from urllib.request import Request, urlopen</span>
+
+<span class="s">with open(sys.argv[1], encoding="utf-8") as file:</span>
+<span class="s">    watch = urlsplit(json.load(file)["watch_url"])</span>
+<span class="s">url = urljoin(watch._replace(fragment="").geturl(), "/api/match/state")</span>
+<span class="s">request = Request(url, headers={"Authorization": f"Bearer {watch.fragment}"})</span>
+<span class="s">with urlopen(request, timeout=3) as response:</span>
+<span class="s">    print(json.load(response)["score"])</span>
+<span class="s">PY</span>
+</code></pre></div>
+<p><code>schema_version: 1</code> 的公开快照可用字段：</p>
+<table>
+<thead>
+<tr>
+<th>字段</th>
+<th>含义</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>sim_time_s</code>, <code>clock_s</code></td>
+<td>仿真时间和比赛时钟，单位秒；暂停、重开或半场切换时二者不一定同步</td>
+</tr>
+<tr>
+<td><code>phase</code>, <code>paused</code>, <code>generation</code></td>
+<td>阶段为 <code>initial</code>、<code>ready</code>、<code>set</code>、<code>play</code>、<code>finished</code>；暂停由独立布尔值表示。<code>generation</code> 标记比赛状态代次，重开等操作可能使它推进</td>
+</tr>
+<tr>
+<td><code>score</code>, <code>half</code>, <code>blue_defends</code></td>
+<td><code>[蓝队进球, 红队进球]</code>、半场编号、蓝队防守方向（未提供时为 <code>null</code>）</td>
+</tr>
+<tr>
+<td><code>field</code>, <code>ball_radius</code>, <code>ball</code></td>
+<td>场地尺寸、球半径、球的全场 <code>[x,y,z]</code>（米，可为 <code>null</code>）</td>
+</tr>
+<tr>
+<td><code>robots</code>, <code>teams</code>, <code>player_numbers</code></td>
+<td>都以席位名为键；每台机器人有 <code>x</code>、<code>y</code>（米）、<code>yaw</code>（弧度）、<code>upright_cos</code>、<code>can_act</code>；另两个映射给出队号、球衣号码</td>
+</tr>
+<tr>
+<td><code>set_play</code>, <code>set_play_team</code>, <code>restrict_set_play</code>, <code>penalties</code></td>
+<td>当前重开球类型、归属和限制，以及罚停记录</td>
+</tr>
+<tr>
+<td><code>referee_calls</code>, <code>referee_notices</code>, <code>events</code></td>
+<td>裁判判罚、公开通知和比赛事件；为快照附带的记录，不保证能替代完整录像或事件日志</td>
+</tr>
+</tbody>
+</table>
+<p>例如 <code>{"schema_version":1,"generation":3,"phase":"play","paused":false,"score":[1,0],"sim_time_s":24.2,"clock_s":18.5}</code> 是有效快照的字段节选。用 <code>generation</code> 和时间字段识别新局、停表和重复快照；解析时容许新增字段。工作台可再返回 <code>game</code>、<code>stats</code>、<code>playtest_clock</code>、<code>quick_game_round</code>、<code>trial</code>、<code>match_only</code> 等模式扩展。</p>
+<h2 id="_3">工作台内部：裁判与分析<a class="headerlink" href="#_3" title="Permanent link">&para;</a></h2>
+<table>
+<thead>
+<tr>
+<th>方法与路径</th>
+<th>权限与可用模式</th>
+<th>请求和响应</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>GET /api/referee/access</code></td>
+<td>有比赛视图即可请求</td>
+<td><code>200 {"authorized":true}</code> 或 <code>false</code>；检查提供的裁判令牌，不签发新令牌</td>
+</tr>
+<tr>
+<td><code>POST /api/referee/action</code></td>
+<td>裁判令牌且允许工作台裁判操作</td>
+<td>JSON <code>{"action":"pause","generation":3}</code>；执行结果为 <code>200</code> 或 <code>409</code>，体为 <code>{reason,state}</code>。错误：<code>400 invalid_action</code>、<code>403 not_referee</code> / <code>referee_read_only</code>、<code>503 no_match_acknowledgment</code></td>
+</tr>
+<tr>
+<td><code>GET /api/referee/analysis</code></td>
+<td>裁判令牌且实例启用分析</td>
+<td><code>200</code>，JSON 回放分析；提供 <code>Accept-Encoding: gzip</code> 时可返回 gzip。无权限为 <code>403 not_referee</code>，未启用为 <code>404 analysis_unavailable</code></td>
+</tr>
+<tr>
+<td><code>GET /api/gc/state</code></td>
+<td>启用了官方 GameController；本机和裁判令牌，带 <code>Origin</code> 时必须同源</td>
+<td><code>200 {state,actions,events,automatic_calls,pending_out,ready_positions}</code></td>
+</tr>
+<tr>
+<td><code>POST /api/gc/action</code></td>
+<td>官方 GameController；本机、同源及裁判令牌</td>
+<td>发送 <code>{"action":"pause"}</code> 或带参数的动作；<code>200</code> 返回官方裁判状态。错误：<code>400 invalid_action</code>、<code>403 same_origin_required</code> / <code>not_referee</code>、<code>409 gc_rejected</code>（带 <code>message</code>）、<code>503 gc_unavailable</code></td>
+</tr>
+</tbody>
+</table>
+<p>工作台裁判动作是 <code>start</code>、<code>pause</code>、<code>resume</code>、<code>restart</code>、<code>new_match</code>、<code>penalize</code>、<code>unpenalize</code>。仅罚停与解除罚停传 <code>seat</code>，如 <code>{"action":"penalize","seat":"blue_1","generation":3}</code>。<code>generation</code> 可省略；界面应使用刚读到的值，避免比赛变化后误操作。启用官方 GameController 时，普通裁判动作只读，应改用 <code>/gc/</code> 页面。该页列出当前合法动作；<code>/api/gc/state</code> 的 <code>actions</code> 项以 <code>op</code> 表示动作名，提交时改成 <code>action</code> 并携带动作参数，例如 <code>{"action":"goal","team":1}</code>。是否接受由官方裁判的当前状态决定。</p>
+<p>官方裁判的操作流程见<a href="../referee/">官方裁判台操作指南</a>。</p>
+<p>裁判快照的 <code>inspection</code> 以席位为键，分开记录席位观测、请求命令、实际执行命令、步态和执行回执；硬件席位可能只有 <code>external_status</code>，没有工作台执行帧和 Pilot。分析响应是带 <code>version:1</code>、<code>field</code>、<code>teams</code>、<code>numbers</code>、<code>scene</code>、<code>frames</code> 的对象。每个分析样本含时间 <code>t</code>、代次、比分、球位置和逐席数据；密集姿态在 <code>motion</code> 中以 Base64 封装小端 <code>float32</code> 数据，<code>gait_updates</code> 记录样本之间的步态变化。热力图由浏览器计算，没有单独的热力图 API。详见<a href="../watch/">观战、回放与战术分析</a>和<a href="https://github.com/embodied-fc/arena/blob/HEAD/docs/BRAIN_BRIDGE.md">比赛录制与回放</a>。</p>
+<h2 id="websocket">工作台内部：浏览器玩家 WebSocket<a class="headerlink" href="#websocket" title="Permanent link">&para;</a></h2>
+<p>先 <code>GET /api/config</code>。主要字段有 <code>ws_url</code>、<code>watch_url</code>、<code>session_mode</code>、<code>field</code>、<code>teams</code>、<code>player_numbers</code>、<code>match_phase</code>、<code>player_3d</code>、<code>seats</code>；每席列出 <code>seat</code>、<code>robot_id</code>、技能名、当前 Pilot 和是否由默认程序驾驶。Quick Game 和房间会增加各自的配置字段。硬件只读模式不提供此接口，Playtest 的 <code>ws_url</code> 为 <code>null</code>。</p>
+<p>连接返回的完整 <code>ws_url</code>，不向 HTTP 端口发送 WebSocket 升级。用 JSON 文本帧；Quick Game 和房间用本机页面的 <code>Origin</code>，仅接受 <code>kind:"human"</code>。常规软件工作台还接受 <code>behavior_tree</code>、<code>llm_agent</code>、<code>rl_policy</code>、<code>scripted</code> 等 Pilot 类型。</p>
+<div class="highlight"><pre><span></span><code><span class="p">{</span><span class="nt">"type"</span><span class="p">:</span><span class="s2">"claim"</span><span class="p">,</span><span class="nt">"seat"</span><span class="p">:</span><span class="s2">"blue_1"</span><span class="p">,</span><span class="nt">"pilot_id"</span><span class="p">:</span><span class="s2">"human:web:example"</span><span class="p">,</span><span class="nt">"kind"</span><span class="p">:</span><span class="s2">"human"</span><span class="p">,</span><span class="nt">"force"</span><span class="p">:</span><span class="kc">false</span><span class="p">}</span>
+</code></pre></div>
+<p>第一帧必须在连接后的 10 秒内提交 <code>claim</code>，席位名以配置为准。可选 <code>display_name</code>；普通工作台中 <code>force:true</code> 请求接管已被控制的席位；房间不能用它踢掉另一位玩家，但允许玩家替换该席默认 AI。成功后收到 <code>hello</code>：包含 <code>token</code>、<code>seat</code>、<code>robot_id</code>、<code>pilot_id</code>、<code>capabilities</code> 和当前 <code>observation</code>（可能为 <code>null</code>）。<code>token</code> 供本席 HTTP 视图使用；同一连接后续消息不重复带令牌。旧连接断开、放弃或失去席位时，旧令牌失效；重连重新申请。</p>
+<table>
+<thead>
+<tr>
+<th>客户端消息</th>
+<th>服务端结果</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>{"type":"ping","id":1}</code></td>
+<td><code>{"type":"result","id":1,"data":{"alive":true}}</code>，其中 <code>alive</code> 是席位心跳结果</td>
+</tr>
+<tr>
+<td><code>{"type":"command","id":7,"command":{"skill":"hold","seq":1,"params":{}}}</code></td>
+<td><code>{"type":"result","id":7,"data":{"accepted":true,"seq":1,"skill":"hold"}}</code>，表示请求进入席位队列</td>
+</tr>
+<tr>
+<td><code>{"type":"release","id":8}</code></td>
+<td><code>{"type":"result","id":8,"data":{"released":true}}</code>，然后结束会话；可附 <code>reason</code></td>
+</tr>
+</tbody>
+</table>
+<p><code>id</code> 用来匹配请求和回复，可省略；<code>seq</code> 是会话内严格递增的非负整数，用来识别旧命令。技能与参数以 <code>hello.capabilities.skills</code> 为准；<code>command.params</code> 可省，<code>timeout_s</code> 可选。命令入队不代表技能开始、触球或得分。按 <code>skill</code> 和 <code>seq</code> 关联执行回执，并以比赛状态判断实际结果。</p>
+<p>服务端还会交错推送这些消息：</p>
+<ul>
+<li><code>observation</code>：<code>data</code> 包括 <code>api_version</code>、<code>seat</code>、<code>sim_time_s</code>、<code>generation</code>、<code>match</code>、<code>self</code>、<code>ball</code>、<code>players</code>、<code>team_radio</code>、<code>head_target</code>。球的 <code>x/y</code> 是相对机器人坐标，须结合 <code>visible</code>、<code>source</code>、<code>age_s</code> 判断可用性；<code>self</code> 中的世界位姿可能为空。接收频率默认目标 20 Hz，客户端要能处理重复或跳过的状态。</li>
+<li><code>receipt</code>：<code>data</code> 为 <code>{skill,seq,phase,reason,sim_time_s,metrics}</code>。<code>phase</code> 可能为 <code>idle</code>、<code>accepted</code>、<code>running</code>、<code>succeeded</code>、<code>failed</code>、<code>rejected</code>、<code>preempted</code>、<code>expired</code>；推送按技能、序号、阶段变化触发。例：<code>{"type":"receipt","data":{"skill":"hold","seq":1,"phase":"running","reason":"","sim_time_s":12.34,"metrics":{}}}</code>。</li>
+<li><code>error</code>：例如 <code>{"type":"error","id":7,"error":{"code":"stale_seq","message":"seq 1 is not newer than the accepted one"}}</code>。<code>claim_timeout</code>、<code>expected_claim</code>、<code>invalid_claim</code>、<code>unknown_seat</code>、<code>seat_controlled</code>、<code>human_only</code> 指示申请没有完成；<code>invalid_json</code> 指示消息不是有效 JSON 对象；<code>unknown_message_type</code>、<code>invalid_command</code>、<code>stale_seq</code>、<code>rate_limited</code> 是请求错误；<code>unauthorized</code> 或 <code>not_authority</code> 表示会话已失效或失去席位，应停止发送指令。连接级错误不一定有 <code>id</code>。</li>
+</ul>
+<h2 id="quick-game-playtest">工作台内部：渲染、Quick Game 与 Playtest<a class="headerlink" href="#quick-game-playtest" title="Permanent link">&para;</a></h2>
+<table>
+<thead>
+<tr>
+<th>方法与路径</th>
+<th>权限与可用模式</th>
+<th>内容</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>POST /api/player-ready</code></td>
+<td>有玩家渲染器且持有人类席位令牌</td>
+<td>通知 3D 首帧就绪，<code>200 {"ready":true}</code>；无席位权限为 <code>403 not_authority</code></td>
+</tr>
+<tr>
+<td><code>GET /api/game/player</code></td>
+<td>Three.js 玩家渲染且持有人类席位令牌</td>
+<td><code>application/x-ndjson</code> 流，每行一个该席的可见姿态样本；失去席位时流结束。无席位权限为 <code>403 not_authority</code></td>
+</tr>
+<tr>
+<td><code>GET /api/game/watch</code></td>
+<td>Three.js 观战渲染；本机软件模式开放</td>
+<td>同样是 NDJSON，全场姿态、时间和比分。在硬件只读模式使用授权的比赛快照</td>
+</tr>
+<tr>
+<td><code>GET /api/game/attract</code></td>
+<td>启用了本地 Hub 的工作台首页；本机访问，带 <code>Origin</code> 时要求同源</td>
+<td>首页演示对局的观战 NDJSON，允许空行保活。这场演示独立于玩家正在踢的比赛。错误：<code>403 same_origin_required</code>、<code>503 attract_unavailable</code></td>
+</tr>
+<tr>
+<td><code>GET /api/game/clip/{id}</code></td>
+<td>启用 Three.js 比赛渲染</td>
+<td>返回当前场次保存的进球或角球片段 <code>{id,kind,team,clock,score,frames}</code>；不存在或已清理为 <code>404 clip_unavailable</code></td>
+</tr>
+<tr>
+<td><code>GET /render/spectator/…</code>, <code>GET /render/player/{token}/…</code></td>
+<td>Filament 模式；观战和人类本席分别走对应路径</td>
+<td>渲染页面及资源；<code>state</code> / <code>ui</code> 属于内部 WebSocket 转发，供 Filament 使用。玩家路径内的 <code>token</code> 来自 <code>hello</code>，完整渲染 URL 也应当作凭据处理</td>
+</tr>
+<tr>
+<td><code>GET /api/obs/gamepad</code>, <code>POST /api/obs/gamepad</code></td>
+<td>本机 OBS 叠层，写入须同源</td>
+<td>GET 为 <code>text/event-stream</code>，<code>data:</code> 为手柄状态或 <code>null</code>；POST 接受 <code>null</code> 或 <code>{"axes":[0,0],"buttons":[{"pressed":false,"value":0}]}</code>，返回 <code>{"ok":true}</code>。状态约 1.5 秒无更新后过期；错误 <code>400 invalid_gamepad</code> 或 <code>403 not_same_origin</code></td>
+</tr>
+</tbody>
+</table>
+<p>Three.js 一行示例：<code>{"seq":42,"sim_time":2.54,"generation":1,"poses":{},"ball":null,"ground_polygon":[],"touches":0}</code>。<code>poses</code> 以席位为键，数组为 <code>xyz</code>、<code>wxyz</code> 四元数、骨架关节序列；<code>ball</code> 为球的位置与四元数或 <code>null</code>。观战增加 <code>clock</code>、<code>score</code>、<code>half</code>、<code>blue_defends</code>、<code>can_act</code>，Playtest 可增加 <code>recorded</code>。消费者应按换行解析并允许中间帧丢失；播放器或会话结束时会断开。集锦是当前场次内存资源；想保留片段可用本地社区功能或正式录像。</p>
+<p><strong>Quick Game</strong> 只接受本机同源请求且须带默认玩家席位的人类令牌。JSON <code>generation</code> 来自比赛快照，必须是非负整数。启动后轮询快照读进度：</p>
+<table>
+<thead>
+<tr>
+<th>方法与路径</th>
+<th>请求体</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>POST /api/game/play</code></td>
+<td><code>{"generation":3}</code>，开球或下一局</td>
+</tr>
+<tr>
+<td><code>POST /api/game/trial</code></td>
+<td><code>{"id":"shooting","generation":3}</code>；也支持 <code>dribbling</code>、<code>goalkeeping</code> 和 <code>custom_shooting</code></td>
+</tr>
+<tr>
+<td><code>POST /api/game/trial/exit</code></td>
+<td><code>{"generation":3}</code>，退出挑战</td>
+</tr>
+</tbody>
+</table>
+<p><code>custom_shooting</code> 须带 <code>setup</code>，包含 <code>robot_x</code>、<code>robot_y</code>、<code>robot_heading_deg</code>、<code>ball_x</code>、<code>ball_y</code>、<code>attempts</code>。数值范围从 <code>/api/config</code> 的 <code>trials</code> 项读取。写操作成功 <code>200 {reason,state}</code>；代次变化或当前状态不允许时为 <code>409 {reason,state}</code>（例如 <code>stale_generation</code>、<code>trial_in_progress</code>）；也可能为 <code>400 invalid_action</code>、<code>403 same_origin_required</code> / <code>not_authority</code> 或 <code>503 no_match_acknowledgment</code>。</p>
+<p><strong>Playtest</strong> 提供本机时钟控制，不启动浏览器玩家 WebSocket。<code>GET /api/playtest/clock</code> 读取快照，<code>POST /api/playtest/clock</code> 接受 <code>{"action":"pause"}</code>、<code>{"action":"resume"}</code> 或 <code>{"action":"step","unit":"decision"}</code>。请求须来自本机并携带该场裁判令牌。<code>physics</code>、<code>control</code>、<code>decision</code>、<code>event</code> 分别推进到物理、控制、决策或事件边界；只能在暂停时发单步。<code>200</code> 的单步响应只确认开始，随后读 <code>mode</code>（<code>running</code>、<code>stepping</code>、<code>paused</code>）和 <code>stop_reason</code> 等待结束。快照还含 <code>step_unit</code>、<code>sim_time_s</code>、<code>match_time_s</code>、各类计数、<code>last_event</code>、<code>recorded</code>。决策或事件超过搜索时间会停下，<code>recorded</code> 表示当前姿态已对应录像帧。错误包括 <code>400 invalid_clock_action</code>、<code>403 not_playtest_authority</code>、<code>404 not_found</code>、<code>409</code>（例如 <code>reason:"clock_not_paused"</code>）、<code>503 no_match_acknowledgment</code>。</p>
+<h2 id="academy">工作台内部：本地房间、社区与 Academy<a class="headerlink" href="#academy" title="Permanent link">&para;</a></h2>
+<p>下表只适用于提供相应功能的本机工作台。带 <code>Origin</code> 的读请求，以及所有写请求，都必须与本地页面同源。房间与社区写请求为 <code>application/json</code>；无需 Pilot 令牌。</p>
+<table>
+<thead>
+<tr>
+<th>方法与路径</th>
+<th>请求或响应</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>GET /api/rooms</code>, <code>GET /api/rooms/{id}</code></td>
+<td><code>200 {rooms:[…]}</code> 或 <code>{room:{…}}</code>。房间含 <code>id</code>、<code>name</code>、<code>state</code>、<code>url</code>、<code>watch_url</code>、<code>match</code> 和席位状态</td>
+</tr>
+<tr>
+<td><code>POST /api/rooms</code></td>
+<td><code>{"name":"练习场","match":{"players_per_team":2,"duration_s":120,"opening_team":1,"pitch":"stadium"}}</code>，成功 <code>201 {room:{…}}</code>，用 <code>room.url</code> 进入对应实例</td>
+</tr>
+<tr>
+<td><code>GET /api/community</code>, <code>GET /api/community/{id}</code></td>
+<td><code>200 {items:[…]}</code> 或 <code>{item:{…}}</code>；详情附 <code>data</code>，摘要含 <code>id</code>、<code>kind</code>、<code>name</code>、<code>created_at</code></td>
+</tr>
+<tr>
+<td><code>POST /api/community</code></td>
+<td>保存本机社区项目：<code>{"kind":"club","data":{"name":"练习队","crest":"shield","primary":"#3366ff","secondary":"#ffffff"}}</code> 或 <code>{"kind":"replay","clip_id":"42"}</code>；成功 <code>201 {item:{…}}</code>。录像引用须是当前场次已有集锦，服务器复制到本机社区存储</td>
+</tr>
+<tr>
+<td><code>GET /api/academy</code></td>
+<td><code>200</code>，返回 <code>available</code>、<code>message</code>、<code>project</code>、<code>studio</code>、<code>busy</code>、<code>active</code>、<code>last</code>、<code>run</code>、<code>history</code></td>
+</tr>
+<tr>
+<td><code>POST /api/academy/{action}</code></td>
+<td><code>Content-Type: application/json</code>，请求体只接受 <code>{}</code>。<code>action</code> 为 <code>train</code>、<code>evaluate</code>、<code>adopt</code>、<code>tryout</code> 或 <code>open-studio</code>；接受后 <code>202</code> 附最新快照，继续查询 <code>GET /api/academy</code>，用 <code>last.state</code> 查看成功或失败</td>
+</tr>
+</tbody>
+</table>
+<p>房间 <code>match</code> 可省略；<code>players_per_team</code> 接受 1–11，<code>duration_s</code> 接受 60–900 的整数秒，<code>opening_team</code> 是 1（蓝）或 2（红）。场地 <code>pitch</code> 可用 <code>compact</code>、<code>stadium</code>、<code>beijing2026</code>、<code>fifa</code>、<code>custom</code>。仅 <code>custom</code> 附 <code>field_length</code>（8–105 米）和 <code>field_width</code>（5–68 米）。房间摘要里的席位状态为 <code>open</code>、<code>human</code> 或 <code>ai</code>；房间状态为 <code>waiting</code>、<code>playing</code> 或 <code>finished</code>。社区项目只保存在本机，不向任何远端发布。</p>
+<p>房间和社区常见错误包括 <code>400 invalid_payload</code> / <code>invalid_room</code> / <code>invalid_match</code> / <code>invalid_item</code> / <code>invalid_club</code> / <code>invalid_clip</code>，<code>403 same_origin_required</code>，<code>404 room_not_found</code> / <code>item_not_found</code> / <code>clip_unavailable</code>，<code>409 rooms_full</code> / <code>community_full</code>，<code>413 clip_too_large</code> 和 <code>503 hub_unavailable</code>。Academy 的 <code>error</code> 是可直接展示的中文消息：<code>403</code> 为来源不满足要求，<code>404</code> 为未知操作，<code>422</code> 为请求体错误，<code>409</code> 为忙或不满足前置条件，<code>503</code> 为本地依赖或服务不可用。训练、评估、采用、试训是依次解锁的工作流；<code>open-studio</code> 是独立动作。</p>
+
+
+
+
+
+
+
+
+
+
+
+
+                
+              </article>
+            </div>
+          
+          
+<script>var target=document.getElementById(location.hash.slice(1));target&&target.name&&(target.checked=target.name.startsWith("__tabbed_"))</script>
+        </div>
+        
+          <button type="button" class="md-top md-icon" data-md-component="top" hidden>
+  
+  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M13 20h-2V8l-5.5 5.5-1.42-1.42L12 4.16l7.92 7.92-1.42 1.42L13 8z"/></svg>
+  回到页面顶部
+</button>
+        
+      </main>
+      
+        <footer class="md-footer">
+  
+    
+      
+      <nav class="md-footer__inner md-grid" aria-label="页脚" >
+        
+          
+          <a href="../watch/" class="md-footer__link md-footer__link--prev" aria-label="上一页: 观战、热图与录像">
+            <div class="md-footer__button md-icon">
+              
+              <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M20 11v2H8l5.5 5.5-1.42 1.42L4.16 12l7.92-7.92L13.5 5.5 8 11z"/></svg>
+            </div>
+            <div class="md-footer__title">
+              <span class="md-footer__direction">
+                上一页
+              </span>
+              <div class="md-ellipsis">
+                观战、热图与录像
+              </div>
+            </div>
+          </a>
+        
+        
+          
+          <a href="../hardware/" class="md-footer__link md-footer__link--next" aria-label="下一页: 虚拟硬件">
+            <div class="md-footer__title">
+              <span class="md-footer__direction">
+                下一页
+              </span>
+              <div class="md-ellipsis">
+                虚拟硬件
+              </div>
+            </div>
+            <div class="md-footer__button md-icon">
+              
+              <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M4 11v2h12l-5.5 5.5 1.42 1.42L19.84 12l-7.92-7.92L10.5 5.5 16 11z"/></svg>
+            </div>
+          </a>
+        
+      </nav>
+    
+  
+  <div class="md-footer-meta md-typeset">
+    <div class="md-footer-meta__inner md-grid">
+      <div class="md-copyright">
+  
+  
+    Made with
+    <a href="https://squidfunk.github.io/mkdocs-material/" target="_blank" rel="noopener">
+      Material for MkDocs
+    </a>
+  
+</div>
+      
+    </div>
+  </div>
+</footer>
+      
+    </div>
+    <div class="md-dialog" data-md-component="dialog">
+      <div class="md-dialog__inner md-typeset"></div>
+    </div>
+    
+    
+    
+      
+      
+      <script id="__config" type="application/json">{"annotate": null, "base": "../../..", "features": ["navigation.top", "navigation.footer", "content.code.copy", "search.suggest"], "search": "../../../assets/javascripts/workers/search.a7633da7.min.js", "tags": null, "translations": {"clipboard.copied": "\u5df2\u590d\u5236", "clipboard.copy": "\u590d\u5236", "search.result.more.one": "\u5728\u8be5\u9875\u4e0a\u8fd8\u6709 1 \u4e2a\u7b26\u5408\u6761\u4ef6\u7684\u7ed3\u679c", "search.result.more.other": "\u5728\u8be5\u9875\u4e0a\u8fd8\u6709 # \u4e2a\u7b26\u5408\u6761\u4ef6\u7684\u7ed3\u679c", "search.result.none": "\u6ca1\u6709\u627e\u5230\u7b26\u5408\u6761\u4ef6\u7684\u7ed3\u679c", "search.result.one": "\u627e\u5230 1 \u4e2a\u7b26\u5408\u6761\u4ef6\u7684\u7ed3\u679c", "search.result.other": "# \u4e2a\u7b26\u5408\u6761\u4ef6\u7684\u7ed3\u679c", "search.result.placeholder": "\u952e\u5165\u4ee5\u5f00\u59cb\u641c\u7d22", "search.result.term.missing": "\u7f3a\u5c11", "select.version": "\u9009\u62e9\u5f53\u524d\u7248\u672c"}, "version": null}</script>
+    
+    
+  
+  
+      <script src="../../../assets/javascripts/bundle.a5f9d56c.min.js"></script>
+      
+    
+
+  </body>
+</html>

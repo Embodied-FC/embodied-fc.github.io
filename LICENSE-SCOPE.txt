@@ -1,0 +1,1 @@
+MITNC-1.0 applies only to original website code and documentation that Embodied FC contributors have the right to license. Third-party software, generated theme assets, trademarks, logos, robot meshes, textures, match recordings and externally sourced content are excluded. See vendor notices and credits/booster-assets.txt. Workshop projects retain their own licenses.

@@ -1,0 +1,2017 @@
+
+<!doctype html>
+<html lang="zh" class="no-js">
+  <head>
+    
+      <meta charset="utf-8">
+      <meta name="viewport" content="width=device-width,initial-scale=1">
+      
+        <meta name="description" content="EFC Arena 与 EFC Studio 工程手册">
+      
+      
+      
+        <link rel="canonical" href="https://embodied-fc.github.io/wiki/studio-guide/brain/">
+      
+      
+        <link rel="prev" href="../graph/">
+      
+      
+        <link rel="next" href="../debug/">
+      
+      
+        
+      
+      
+      <link rel="icon" href="../../../mark.svg">
+      <meta name="generator" content="mkdocs-1.6.1, mkdocs-material-9.8.3">
+    
+    
+      
+        <title>Brain 语言 - Embodied FC</title>
+      
+    
+    
+      <link rel="stylesheet" href="../../../assets/stylesheets/main.57a0d79d.min.css">
+      
+        
+        <link rel="stylesheet" href="../../../assets/stylesheets/palette.fb2fffe2.min.css">
+      
+      
+
+
+    
+    
+      
+    
+    
+      
+    
+    
+      <link rel="stylesheet" href="../../../wiki.css">
+    
+    <script>__md_scope=new URL("../../..",location),__md_hash=e=>[...e].reduce((e,_)=>(e<<5)-e+_.charCodeAt(0),0),__md_get=(e,_=localStorage,t=__md_scope)=>JSON.parse(_.getItem(t.pathname+"."+e)),__md_set=(e,_,t=localStorage,a=__md_scope)=>{try{t.setItem(a.pathname+"."+e,JSON.stringify(_))}catch(e){}}</script>
+    
+      
+
+    
+    
+  </head>
+  
+  
+    
+    
+    
+    
+    
+    <body dir="ltr" data-md-color-scheme="default" data-md-color-primary="custom" data-md-color-accent="custom">
+  
+    
+    <input class="md-toggle" data-md-toggle="drawer" type="checkbox" id="__drawer" autocomplete="off">
+    <input class="md-toggle" data-md-toggle="search" type="checkbox" id="__search" autocomplete="off">
+    <label class="md-overlay" for="__drawer"></label>
+    <div data-md-component="skip">
+      
+        
+        <a href="#brain" class="md-skip">
+          跳转至
+        </a>
+      
+    </div>
+    <div data-md-component="announce">
+      
+    </div>
+    
+    
+      
+
+  
+
+<header class="md-header md-header--shadow" data-md-component="header">
+  <nav class="md-header__inner md-grid" aria-label="页眉">
+    <a href="/" title="Embodied FC" class="md-header__button md-logo" aria-label="Embodied FC" data-md-component="logo">
+      
+  <img src="../../../mark.svg" alt="logo">
+
+    </a>
+    <label class="md-header__button md-icon" for="__drawer">
+      
+      <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M3 6h18v2H3zm0 5h18v2H3zm0 5h18v2H3z"/></svg>
+    </label>
+    <div class="md-header__title" data-md-component="header-title">
+      <div class="md-header__ellipsis">
+        <div class="md-header__topic">
+          <span class="md-ellipsis">
+            Embodied FC
+          </span>
+        </div>
+        <div class="md-header__topic" data-md-component="header-topic">
+          <span class="md-ellipsis">
+            
+              Brain 语言
+            
+          </span>
+        </div>
+      </div>
+    </div>
+    
+      
+    
+    
+    
+    
+      
+      
+        <label class="md-header__button md-icon" for="__search">
+          
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M9.5 3A6.5 6.5 0 0 1 16 9.5c0 1.61-.59 3.09-1.56 4.23l.27.27h.79l5 5-1.5 1.5-5-5v-.79l-.27-.27A6.52 6.52 0 0 1 9.5 16 6.5 6.5 0 0 1 3 9.5 6.5 6.5 0 0 1 9.5 3m0 2C7 5 5 7 5 9.5S7 14 9.5 14 14 12 14 9.5 12 5 9.5 5"/></svg>
+        </label>
+        <div class="md-search" data-md-component="search" role="dialog">
+  <label class="md-search__overlay" for="__search"></label>
+  <div class="md-search__inner" role="search">
+    <form class="md-search__form" name="search">
+      <input type="text" class="md-search__input" name="query" aria-label="搜索" placeholder="搜索" autocapitalize="off" autocorrect="off" autocomplete="off" spellcheck="false" data-md-component="search-query" required>
+      <label class="md-search__icon md-icon" for="__search">
+        
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M9.5 3A6.5 6.5 0 0 1 16 9.5c0 1.61-.59 3.09-1.56 4.23l.27.27h.79l5 5-1.5 1.5-5-5v-.79l-.27-.27A6.52 6.52 0 0 1 9.5 16 6.5 6.5 0 0 1 3 9.5 6.5 6.5 0 0 1 9.5 3m0 2C7 5 5 7 5 9.5S7 14 9.5 14 14 12 14 9.5 12 5 9.5 5"/></svg>
+        
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M20 11v2H8l5.5 5.5-1.42 1.42L4.16 12l7.92-7.92L13.5 5.5 8 11z"/></svg>
+      </label>
+      <nav class="md-search__options" aria-label="查找">
+        
+        <button type="reset" class="md-search__icon md-icon" title="清空当前内容" aria-label="清空当前内容" tabindex="-1">
+          
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M19 6.41 17.59 5 12 10.59 6.41 5 5 6.41 10.59 12 5 17.59 6.41 19 12 13.41 17.59 19 19 17.59 13.41 12z"/></svg>
+        </button>
+      </nav>
+      
+        <div class="md-search__suggest" data-md-component="search-suggest"></div>
+      
+    </form>
+    <div class="md-search__output">
+      <div class="md-search__scrollwrap" tabindex="0" data-md-scrollfix>
+        <div class="md-search-result" data-md-component="search-result">
+          <div class="md-search-result__meta">
+            正在初始化搜索引擎
+          </div>
+          <ol class="md-search-result__list" role="presentation"></ol>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+      
+    
+    
+  </nav>
+  
+</header>
+    
+    <div class="md-container" data-md-component="container">
+      
+      
+        
+          
+        
+      
+      <main class="md-main" data-md-component="main">
+        <div class="md-main__inner md-grid">
+          
+            
+              
+              <div class="md-sidebar md-sidebar--primary" data-md-component="sidebar" data-md-type="navigation" >
+                <div class="md-sidebar__scrollwrap">
+                  <div class="md-sidebar__inner">
+                    
+
+
+
+<nav class="md-nav md-nav--primary" aria-label="导航栏" data-md-level="0">
+  <label class="md-nav__title" for="__drawer">
+    <a href="/" title="Embodied FC" class="md-nav__button md-logo" aria-label="Embodied FC" data-md-component="logo">
+      
+  <img src="../../../mark.svg" alt="logo">
+
+    </a>
+    Embodied FC
+  </label>
+  
+  <ul class="md-nav__list" data-md-scrollfix>
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    官网
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    总览
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../quick-start/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    快速开始
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../pipeline/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    系统管线
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    
+    
+    
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_5" >
+        
+          
+          <label class="md-nav__link" for="__nav_5" id="__nav_5_label" tabindex="0">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    EFC Arena
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_5_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_5">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    EFC Arena
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../arena/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    球场与比赛
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../arena-guide/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    手册导航
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../arena-guide/play/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    玩家操作
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../arena-guide/referee/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    裁判台与自动判罚
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../arena-guide/watch/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    观战、热图与录像
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../arena-guide/api/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    开放接口
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../arena-guide/hardware/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    虚拟硬件
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+    
+  
+  
+  
+    
+    
+    
+    
+    
+    <li class="md-nav__item md-nav__item--active md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_6" checked>
+        
+          
+          <label class="md-nav__link" for="__nav_6" id="__nav_6_label" tabindex="0">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    EFC Studio
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_6_label" aria-expanded="true">
+          <label class="md-nav__title" for="__nav_6">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    EFC Studio
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../studio/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    球队开发
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    手册导航
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../graph/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    节点编辑器
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+    
+  
+  
+  
+    <li class="md-nav__item md-nav__item--active">
+      
+      <input class="md-nav__toggle md-toggle" type="checkbox" id="__toc">
+      
+      
+        
+      
+      
+        <label class="md-nav__link md-nav__link--active" for="__toc">
+          
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Brain 语言
+  
+
+    
+  </span>
+  
+  
+
+          <span class="md-nav__icon md-icon"></span>
+        </label>
+      
+      <a href="./" class="md-nav__link md-nav__link--active">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Brain 语言
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+      
+        
+
+<nav class="md-nav md-nav--secondary" aria-label="目录">
+  
+  
+  
+    
+  
+  
+    <label class="md-nav__title" for="__toc">
+      <span class="md-nav__icon md-icon"></span>
+      目录
+    </label>
+    <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
+      
+        <li class="md-nav__item">
+  <a href="#_1" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        声明与名称解析
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#_2" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        类型、字面量与默认值
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#_3" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        图体语法和数据流
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#_4" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        流程节点、角色和标准库
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#_5" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        运行同一个最小图
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="运行同一个最小图">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#_6" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        原生编译
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#_7" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        编辑、轨迹和诊断
+      
+    </span>
+  </a>
+  
+</li>
+      
+    </ul>
+  
+</nav>
+      
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../debug/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Playtest 调试
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../images/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    构建机器人镜像
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../robot-images/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    镜像兼容性
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    
+    
+    
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_7" >
+        
+          
+          <label class="md-nav__link" for="__nav_7" id="__nav_7_label" tabindex="0">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    训练与评估
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_7_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_7">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    训练与评估
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../training/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    五层训练
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../dsl/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Lab 任务 DSL
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../gait/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    自定义步态
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../decision/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    决策模仿
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../team/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    团队协作
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../end-to-end/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    端到端控制
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    
+    
+    
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_8" >
+        
+          
+          <label class="md-nav__link" for="__nav_8" id="__nav_8_label" tabindex="0">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    工程与规划
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_8_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_8">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    工程与规划
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../competition/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    比赛与评测
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../benchmarks/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    性能基准
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../roadmap/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    待实现功能
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../contributing/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    贡献指南
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="/replay/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    射门回放
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+  </ul>
+</nav>
+                  </div>
+                </div>
+              </div>
+            
+            
+              
+              <div class="md-sidebar md-sidebar--secondary" data-md-component="sidebar" data-md-type="toc" >
+                <div class="md-sidebar__scrollwrap">
+                  <div class="md-sidebar__inner">
+                    
+
+<nav class="md-nav md-nav--secondary" aria-label="目录">
+  
+  
+  
+    
+  
+  
+    <label class="md-nav__title" for="__toc">
+      <span class="md-nav__icon md-icon"></span>
+      目录
+    </label>
+    <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
+      
+        <li class="md-nav__item">
+  <a href="#_1" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        声明与名称解析
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#_2" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        类型、字面量与默认值
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#_3" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        图体语法和数据流
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#_4" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        流程节点、角色和标准库
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#_5" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        运行同一个最小图
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="运行同一个最小图">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#_6" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        原生编译
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#_7" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        编辑、轨迹和诊断
+      
+    </span>
+  </a>
+  
+</li>
+      
+    </ul>
+  
+</nav>
+                  </div>
+                </div>
+              </div>
+            
+          
+          
+            <div class="md-content" data-md-component="content">
+              
+              <article class="md-content__inner md-typeset">
+                
+                  
+
+
+
+<h1 id="brain">Brain 图语言参考<a class="headerlink" href="#brain" title="Permanent link">&para;</a></h1>
+<p>Brain 图是用 Python 函数写成的流程。EFC Studio 从 <code>.py</code> 读取调用、分支和返回并投影成蓝图；画布编辑会修改同一份源码。图决定何时读状态、调用技能或发出命令；节点实现计算、状态更新、推理和设备操作。Python 本身能运行的写法比图语言多。</p>
+<table>
+<thead>
+<tr>
+<th>路径</th>
+<th>读取与执行</th>
+<th>成功说明什么</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>静态投影</td>
+<td><code>brain.source.inspect_source</code> 检查 Python 语法、声明、调用和数据流；不导入或执行用户程序</td>
+<td>Studio 能展示这张图，符合相应编辑约束的部分可写回</td>
+</tr>
+<tr>
+<td>Python／Offline</td>
+<td>CPython 执行保存的源码及节点；Offline 先验证手动帧参数，记录实际调用</td>
+<td>给定输入在对应 Python 环境中的执行结果</td>
+</tr>
+<tr>
+<td>C++17 原生图</td>
+<td><code>brain.native</code> 静态生成头文件，由应用编译、链接和调用</td>
+<td>编译通过后可由 C++ 宿主运行；宿主仍负责输入、时钟、状态和设备</td>
+</tr>
+</tbody>
+</table>
+<p>BehaviorTree.CPP 的 XML 是另一种可投影的源文件。XML 可以在宿主的注册节点中调用已编译的 Brain 图；<code>Sequence</code> 等行为树容器的语义来自 BehaviorTree.CPP。参见<a href="https://github.com/embodied-fc/studio/blob/HEAD/docs/source-blueprints.md#3-接入原项目">行为树接入</a>和<a href="https://github.com/embodied-fc/studio/blob/HEAD/docs/native-graphs.md">从源码图到比赛程序</a>。</p>
+<h2 id="_1">声明与名称解析<a class="headerlink" href="#_1" title="Permanent link">&para;</a></h2>
+<p>从 <code>brain</code> 显式导入 SDK，使用下面的装饰器。可写 <code>import brain as br</code>，也可写 <code>from brain import decision_graph as decision</code>。静态分析按模块中出现的导入识别装饰器，不求值包装函数、变量或动态别名。</p>
+<table>
+<thead>
+<tr>
+<th>声明</th>
+<th>用途</th>
+<th>可选关键字</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>@br.behavior_graph</code></td>
+<td>行为入口与组合流程</td>
+<td><code>label</code>、<code>params</code>、旧版 <code>pilot</code></td>
+</tr>
+<tr>
+<td><code>@br.decision_graph</code></td>
+<td>决策、条件和评分选择</td>
+<td>同上</td>
+</tr>
+<tr>
+<td><code>@br.skill_graph</code></td>
+<td>组织技能内部步骤</td>
+<td>同上</td>
+</tr>
+<tr>
+<td><code>@br.node</code></td>
+<td>定义图可调用的节点</td>
+<td><code>label</code>、<code>category</code>、<code>params</code>、<code>role</code></td>
+</tr>
+</tbody>
+</table>
+<p>三类图共用一套控制流。<code>Behavior</code> 不自带 tick；<code>Decision</code> 不自动挑最高分；<code>Skill</code> 不自带执行器。宿主决定何时调用图。图可以在同一文件里调用任何类别的子图，过程与普通 Python 函数调用相同。</p>
+<ul>
+<li>图和节点都是顶层、同步的 <code>def</code>，恰好一个 Brain 装饰器；可写裸装饰器或带关键字的形式。图可以额外叠加普通装饰器以便静态查看和编辑；Offline 与原生编译拒绝这种叠加。节点不支持叠加。</li>
+<li>每个输入和返回值都须标注类型。支持普通参数和 <code>*</code> 后的仅限关键字参数；<code>/</code>、<code>*args</code>、<code>**kwargs</code> 及名为 <code>next</code> 的输入不支持。</li>
+<li><code>label</code> 与 <code>category</code> 必须是字符串；省略标题使用函数名，省略节点分组使用 <code>Node</code>。图类别由装饰器决定。</li>
+<li><code>pilot</code> 只能是布尔字面量。旧图用 <code>pilot=True</code> 时须返回 <code>str</code> 或 <code>dict</code>；该标记仍可读取和离线运行，整图 MuJoCo Pilot 已退役。</li>
+<li>本文件的图和节点、显式导入的共享节点构成调用目录。目录名称不能被模块级声明重绑定，也不能被图的输入或赋值遮蔽。递归与互相递归的静态调用会被拒绝。普通 Python 辅助函数可以写在模块里，并由节点体调用。</li>
+</ul>
+<table>
+<thead>
+<tr>
+<th>节点来源</th>
+<th>写法与约束</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>本文件</td>
+<td>直接用 <code>@br.node</code> 定义；用名字调用</td>
+</tr>
+<tr>
+<td>Brain 标准库</td>
+<td><code>from brain.std import clamp, normalize</code>；按原名导入</td>
+</tr>
+<tr>
+<td>项目共享 Python 节点或 C++ 签名</td>
+<td>在 <code>graph/</code> 下的图中写 <code>from node.scoring import score</code>，查相邻 <code>node/scoring.py</code> 或 <code>node/scoring.pyi</code>；模块名为单层公开 ASCII 标识符</td>
+</tr>
+<tr>
+<td>旧版同目录 C++ 绑定</td>
+<td><code>from football_nodes import can_shoot</code>；模块名以 <code>_nodes</code> 结尾，须由 SDK 生成</td>
+</tr>
+</tbody>
+</table>
+<p>标准和项目节点从模块顶层显式、按原名导入。不支持模块属性调用、导入别名、星号、相对或嵌套节点模块。项目节点模块可有普通 Python 实现与依赖，Brain 声明限 <code>@br.node</code>，不能从另一张图导入子图。静态查看和原生生成优先读取 <code>.pyi</code>；执行需要 <code>.py</code>，C++ 包装还需要当前平台的动态库。Studio 不沿任意 <code>sys.path</code> 查找项目节点；文件加载器每张图最多读取 16 个节点模块，单文件最多 512 KiB，合计最多 2 MiB，拒绝绑定符号链接。C++ 节点的注册与签名生成见<a href="https://github.com/embodied-fc/studio/blob/HEAD/docs/specification/cpp-node-registration.md">节点 ABI</a>。</p>
+<h2 id="_2">类型、字面量与默认值<a class="headerlink" href="#_2" title="Permanent link">&para;</a></h2>
+<p>图端口类型取自 Python AST 转写出的标注文本。接线要求类型同名，唯一的隐式兼容是 <code>int</code> 可接到 <code>float</code>；<code>bool</code> 和 <code>int</code> 保持不同。用端口传递 <code>Pose</code>、<code>dict</code> 等复杂对象时，静态投影只匹配相同标注，不检查字段、继承或对象实际类型。建议直接写 <code>float</code> 等标注，带引号的标注在静态层是另一段文本。</p>
+<table>
+<thead>
+<tr>
+<th>写法</th>
+<th>静态规则</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>True</code>、<code>False</code></td>
+<td><code>bool</code>；不接受整数或字符串来代替</td>
+</tr>
+<tr>
+<td><code>3</code>、<code>-7</code></td>
+<td><code>int</code>；范围为 <code>-(2**53-1)</code> 到 <code>2**53-1</code>，原生 C++ 的整数限制更窄</td>
+</tr>
+<tr>
+<td><code>0.5</code>、<code>1e-3</code></td>
+<td><code>float</code>；须有限，不接受 <code>NaN</code> 或正负无穷</td>
+</tr>
+<tr>
+<td><code>"Chase"</code></td>
+<td><code>str</code></td>
+</tr>
+<tr>
+<td><code>-&gt; None</code></td>
+<td>无数据输出的图可以用裸 <code>return</code>，或走到函数末尾；<code>None</code> 本身不是可编辑字面量</td>
+</tr>
+</tbody>
+</table>
+<p>调用、默认值和图返回支持表中的标量；默认值须有兼容的标注。表达式如 <code>2 * radius</code>、容器字面量如 <code>{"x": 0}</code> 都不属于图中的值；由节点计算或构造，然后沿端口传递。向节点传变量时，静态层检查它的端口类型，不检查变量运行时的值，也不做 Python 数值转换。</p>
+<p><code>params</code> 是以形参名为键的字面字典。值可写 <code>br.param(...)</code> 或等价的字面提示字典：</p>
+<div class="highlight"><pre><span></span><code><span class="kn">import</span><span class="w"> </span><span class="nn">brain</span><span class="w"> </span><span class="k">as</span><span class="w"> </span><span class="nn">br</span>
+
+
+<span class="nd">@br</span><span class="o">.</span><span class="n">decision_graph</span><span class="p">(</span><span class="n">params</span><span class="o">=</span><span class="p">{</span><span class="s2">"radius"</span><span class="p">:</span> <span class="n">br</span><span class="o">.</span><span class="n">param</span><span class="p">(</span><span class="nb">min</span><span class="o">=</span><span class="mf">0.0</span><span class="p">,</span> <span class="nb">max</span><span class="o">=</span><span class="mf">5.0</span><span class="p">,</span> <span class="n">step</span><span class="o">=</span><span class="mf">0.05</span><span class="p">,</span> <span class="n">unit</span><span class="o">=</span><span class="s2">"m"</span><span class="p">)})</span>
+<span class="k">def</span><span class="w"> </span><span class="nf">inside</span><span class="p">(</span><span class="n">distance</span><span class="p">:</span> <span class="nb">float</span><span class="p">,</span> <span class="n">radius</span><span class="p">:</span> <span class="nb">float</span> <span class="o">=</span> <span class="mf">0.65</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="nb">bool</span><span class="p">:</span>
+    <span class="k">if</span> <span class="n">distance</span> <span class="o">&lt;=</span> <span class="n">radius</span><span class="p">:</span>
+        <span class="k">return</span> <span class="kc">True</span>
+    <span class="k">return</span> <span class="kc">False</span>
+</code></pre></div>
+<p><code>label</code>、<code>unit</code> 是字符串；<code>min</code>、<code>max</code>、<code>step</code> 是有限数值，<code>min &lt;= max</code>，<code>step &gt; 0</code>；<code>choices</code> 是非空的标量列表或元组。<code>min</code>、<code>max</code>、<code>choices</code> 用于校验声明默认值、调用里的显式字面量及 Offline 入口值；<code>step</code> 只提示步幅。<code>params</code> 不产生默认值，不做单位换算或舍入，直接在 Python 中调用图或节点也不会因这些提示自动验证动态参数。显式实参优先于默认值；修改定义只影响省略该实参的调用。导入节点的默认值在调用图中只读。参见<a href="https://github.com/embodied-fc/studio/blob/HEAD/docs/sdk/parameter.md">参数</a>。</p>
+<h2 id="_3">图体语法和数据流<a class="headerlink" href="#_3" title="Permanent link">&para;</a></h2>
+<p>下表是可投影图体的语法。缩进、续行和词法跟随 Python；编辑器只有在能安全定位和改写时才提供写回操作。</p>
+<table>
+<thead>
+<tr>
+<th>结构</th>
+<th>形式与语义</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>起始文档字符串</td>
+<td><code>def</code> 下的首条字符串可作说明，投影不生成节点</td>
+</tr>
+<tr>
+<td>调用</td>
+<td><code>action(target)</code>：直接按名字调用目录里的函数。实参只能是当前可用的名字或标量字面量。支持位置参数和关键字参数，省略时读定义的默认值；不能展开实参。每个源码行至多放一次调用</td>
+</tr>
+<tr>
+<td>调用结果</td>
+<td><code>score = compute(distance)</code> 或 <code>score: float = compute(distance)</code>；左侧是单名，数据端口类型来自调用目标的返回标注。赋值只影响后续语句的可用数据源</td>
+</tr>
+<tr>
+<td>条件</td>
+<td><code>if visible:</code>、<code>elif ready(distance):</code> 或 <code>if score &gt;= 0.5:</code>；条件是 <code>bool</code> 变量或字面量、返回 <code>bool</code> 的直接调用，或一次 <code>== != &lt; &lt;= &gt; &gt;=</code> 比较。比较两侧各用一个可用名字或标量字面量；整个条件可加一层 <code>not</code></td>
+</tr>
+<tr>
+<td>分支块</td>
+<td>支持嵌套的 <code>if/elif/else</code>。按 Python 顺序判断，选中后跳过同一分支链的其余分支。没有 <code>else</code> 时，条件为假继续执行下一条语句</td>
+</tr>
+<tr>
+<td>返回</td>
+<td><code>return score</code>、<code>return "Chase"</code>、<code>return choose(distance)</code> 或 <code>-&gt; None</code> 图里的裸 <code>return</code>；非 <code>None</code> 图的所有路径必须返回兼容的值。返回后同一条路径上的不可达语句报错</td>
+</tr>
+<tr>
+<td>空语句</td>
+<td><code>pass</code>；无执行动作，也不产生独立节点</td>
+</tr>
+</tbody>
+</table>
+<p>进入图时可用其形参。每条分支独立跟踪变量对应的赋值；分支合流后，变量必须在<strong>所有还能继续的分支</strong>上来自同一个入口或同一条赋值。以下代码即使在 CPython 能运行，合流处仍报 <code>unknown variable score</code>：</p>
+<div class="highlight"><pre><span></span><code><span class="kn">import</span><span class="w"> </span><span class="nn">brain</span><span class="w"> </span><span class="k">as</span><span class="w"> </span><span class="nn">br</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">brain.std</span><span class="w"> </span><span class="kn">import</span> <span class="n">normalize</span>
+
+
+<span class="nd">@br</span><span class="o">.</span><span class="n">decision_graph</span>
+<span class="k">def</span><span class="w"> </span><span class="nf">choose</span><span class="p">(</span><span class="n">left</span><span class="p">:</span> <span class="nb">bool</span><span class="p">,</span> <span class="n">first</span><span class="p">:</span> <span class="nb">float</span><span class="p">,</span> <span class="n">second</span><span class="p">:</span> <span class="nb">float</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="nb">float</span><span class="p">:</span>
+    <span class="k">if</span> <span class="n">left</span><span class="p">:</span>
+        <span class="n">score</span> <span class="o">=</span> <span class="n">normalize</span><span class="p">(</span><span class="n">first</span><span class="p">)</span>
+    <span class="k">else</span><span class="p">:</span>
+        <span class="n">score</span> <span class="o">=</span> <span class="n">normalize</span><span class="p">(</span><span class="n">second</span><span class="p">)</span>
+    <span class="k">return</span> <span class="n">score</span>
+</code></pre></div>
+<p>可以在两路分别 <code>return normalize(...)</code>，也可提前保留同一个数据源或把选择封装成一个节点。若一路已经返回，只有另一条继续执行的路径参与合流。例如 <code>if not visible: return "Search"</code> 之后仍能使用入口的 <code>distance</code>。</p>
+<p>循环、异常处理、<code>with</code>、<code>match</code>、推导式、链式比较、<code>and/or</code>、算术、属性访问、嵌套调用、动态派发、解包、一般赋值和 <code>raise</code> 都不属于图体。把它们封装进节点；例如先写 <code>distance = distance_2d(x, y)</code> 再比较 <code>distance &lt; 0.65</code>。单次比较的静态投影验证两侧各自可读，不能保证任意类型组合都能在 Python 比较；写可移植的图时用同类型操作数或 <code>int</code>／<code>float</code> 的组合。</p>
+<h2 id="_4">流程节点、角色和标准库<a class="headerlink" href="#_4" title="Permanent link">&para;</a></h2>
+<table>
+<thead>
+<tr>
+<th>画布结构</th>
+<th>来源</th>
+<th>含义</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>Entry</code></td>
+<td>图的签名</td>
+<td>唯一入口，提供参数数据端口和 <code>next</code> 执行出口</td>
+</tr>
+<tr>
+<td><code>Call</code></td>
+<td>调用注册节点</td>
+<td>绑定实参，按执行线调用，返回非 <code>None</code> 时提供 <code>result</code></td>
+</tr>
+<tr>
+<td><code>Graph</code></td>
+<td>调用同文件子图</td>
+<td>运行一个子图，返回后继续外层流程。可进入该图查看细节</td>
+</tr>
+<tr>
+<td><code>Branch</code></td>
+<td><code>if</code> 或 <code>elif</code></td>
+<td>有 <code>true</code> 和 <code>false</code> 执行出口；若条件是一次调用，投影额外产生该调用并连接其结果</td>
+</tr>
+<tr>
+<td><code>Return</code></td>
+<td><code>return</code></td>
+<td>结束当前图，按需提供返回值，不再沿执行线前进</td>
+</tr>
+</tbody>
+</table>
+<p>执行线表示调用、分支和返回所处的路径，数据线表示某一次赋值或入口值。移动节点不改变两者的语义。调用节点 ID 为 <code>call:&lt;行号&gt;</code>，分支和返回分别使用 <code>branch:&lt;行号&gt;</code>、<code>return:&lt;行号&gt;</code>；行号随源码变化，不适合作为长期 ID。</p>
+<p><code>role</code> 描述节点用途，与业务分组 <code>category</code> 独立。<code>function</code>（默认）、<code>pure</code>、<code>condition</code>、<code>scorer</code> 可作为数据线变换候选，仍需首端口和返回类型兼容、其余输入有默认值、无调用环。<code>condition</code> 必须返回 <code>bool</code>；<code>scorer</code> 必须返回 <code>int</code> 或 <code>float</code>。<code>stateful</code>、<code>inference</code>、<code>task</code>、<code>command</code>、<code>debug</code> 需显式编排。角色不会自动实现纯度检查、缓存、调度、状态生命周期或执行隔离。</p>
+<p>下面是 <code>brain.std</code> 的全部节点。表内 <code>f</code> 表示 <code>float</code>，数值输入除特别注明均为 <code>float</code>。节点用显式传入的值计算，可供 Python 和原生图共用。</p>
+<table>
+<thead>
+<tr>
+<th>节点签名</th>
+<th>角色</th>
+<th>语义及边界</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>clamp(value, lower=0.0, upper=1.0) -&gt; f</code></td>
+<td><code>pure</code></td>
+<td>将值限制在闭区间；下界大于上界时报错</td>
+</tr>
+<tr>
+<td><code>lerp(start, end=1.0, amount=0.5) -&gt; f</code></td>
+<td><code>pure</code></td>
+<td>从 <code>start</code> 到 <code>end</code> 线性插值；<code>amount</code> 必须在 <code>[0, 1]</code></td>
+</tr>
+<tr>
+<td><code>normalize(value, lower=0.0, upper=1.0) -&gt; f</code></td>
+<td><code>pure</code></td>
+<td>映射到 <code>[0, 1]</code>，区间外饱和；零跨度返回 <code>0.0</code>，下界大于上界时报错</td>
+</tr>
+<tr>
+<td><code>distance_2d(x, y=0.0, target_x=0.0, target_y=0.0) -&gt; f</code></td>
+<td><code>pure</code></td>
+<td>二维欧氏距离；点和目标须使用同坐标系和单位，距离溢出时报错</td>
+</tr>
+<tr>
+<td><code>interval_elapsed(now, since=0.0, interval=1.0) -&gt; bool</code></td>
+<td><code>condition</code></td>
+<td>使用传入的秒时间戳，<code>now &gt;= since</code> 且间隔已到才返回真；负间隔报错，不读系统时钟</td>
+</tr>
+<tr>
+<td><code>response_curve(value, exponent=2.0) -&gt; f</code></td>
+<td><code>scorer</code></td>
+<td>将输入限制到 <code>[0, 1]</code> 后求幂；指数不能为负，<code>0**0</code> 得 <code>1.0</code></td>
+</tr>
+<tr>
+<td><code>weighted_sum(first, second=0.0, first_weight=1.0, second_weight=1.0) -&gt; f</code></td>
+<td><code>scorer</code></td>
+<td>两项加权之和；权重与分数可为负，非有限结果报错</td>
+</tr>
+<tr>
+<td><code>argmax(first, second=0.0) -&gt; int</code></td>
+<td><code>pure</code></td>
+<td>返回较大分数的下标 <code>0</code> 或 <code>1</code>，平局选 <code>0</code></td>
+</tr>
+</tbody>
+</table>
+<p>标准节点拒绝非有限输入，Python 抛 <code>ValueError</code>，原生端抛 <code>std::invalid_argument</code>。球权、裁判规则、技能和执行器属于项目节点；Brain 核心没有默认的球员策略。</p>
+<h2 id="_5">运行同一个最小图<a class="headerlink" href="#_5" title="Permanent link">&para;</a></h2>
+<p>从 Studio 仓库根目录操作，或先在 Python 3.10+ 环境安装 SDK。把下面的完整文件保存为 <code>lane_policy.py</code>：</p>
+<div class="highlight"><pre><span></span><code><span class="kn">import</span><span class="w"> </span><span class="nn">brain</span><span class="w"> </span><span class="k">as</span><span class="w"> </span><span class="nn">br</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">brain.std</span><span class="w"> </span><span class="kn">import</span> <span class="n">normalize</span><span class="p">,</span> <span class="n">response_curve</span>
+
+
+<span class="nd">@br</span><span class="o">.</span><span class="n">decision_graph</span><span class="p">(</span><span class="n">label</span><span class="o">=</span><span class="s2">"Choose lane action"</span><span class="p">)</span>
+<span class="k">def</span><span class="w"> </span><span class="nf">choose</span><span class="p">(</span><span class="n">clearance</span><span class="p">:</span> <span class="nb">float</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="nb">str</span><span class="p">:</span>
+    <span class="n">space</span> <span class="o">=</span> <span class="n">normalize</span><span class="p">(</span><span class="n">clearance</span><span class="p">,</span> <span class="n">upper</span><span class="o">=</span><span class="mf">2.0</span><span class="p">)</span>
+    <span class="n">score</span><span class="p">:</span> <span class="nb">float</span> <span class="o">=</span> <span class="n">response_curve</span><span class="p">(</span><span class="n">space</span><span class="p">)</span>
+    <span class="k">if</span> <span class="n">score</span> <span class="o">&gt;=</span> <span class="mf">0.25</span><span class="p">:</span>
+        <span class="k">return</span> <span class="s2">"Advance"</span>
+    <span class="k">return</span> <span class="s2">"Wait"</span>
+
+
+<span class="nd">@br</span><span class="o">.</span><span class="n">behavior_graph</span>
+<span class="k">def</span><span class="w"> </span><span class="nf">lane_policy</span><span class="p">(</span><span class="n">clearance</span><span class="p">:</span> <span class="nb">float</span><span class="p">,</span> <span class="o">*</span><span class="p">,</span> <span class="n">visible</span><span class="p">:</span> <span class="nb">bool</span> <span class="o">=</span> <span class="kc">True</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="nb">str</span><span class="p">:</span>
+    <span class="k">if</span> <span class="ow">not</span> <span class="n">visible</span><span class="p">:</span>
+        <span class="k">return</span> <span class="s2">"Search"</span>
+    <span class="k">return</span> <span class="n">choose</span><span class="p">(</span><span class="n">clearance</span><span class="p">)</span>
+
+
+<span class="k">if</span> <span class="vm">__name__</span> <span class="o">==</span> <span class="s2">"__main__"</span><span class="p">:</span>
+    <span class="k">assert</span> <span class="n">lane_policy</span><span class="p">(</span><span class="mf">1.4</span><span class="p">)</span> <span class="o">==</span> <span class="s2">"Advance"</span>
+    <span class="k">assert</span> <span class="n">lane_policy</span><span class="p">(</span><span class="mf">0.2</span><span class="p">)</span> <span class="o">==</span> <span class="s2">"Wait"</span>
+    <span class="k">assert</span> <span class="n">lane_policy</span><span class="p">(</span><span class="mf">1.4</span><span class="p">,</span> <span class="n">visible</span><span class="o">=</span><span class="kc">False</span><span class="p">)</span> <span class="o">==</span> <span class="s2">"Search"</span>
+</code></pre></div>
+<p><code>python3 lane_policy.py</code> 直接执行三个断言。用 SDK 验证同一份源码能投影成两张图：</p>
+<div class="highlight"><pre><span></span><code>python3<span class="w"> </span>-<span class="w"> </span><span class="s">&lt;&lt;'PY'</span>
+<span class="s">from pathlib import Path</span>
+<span class="s">from brain.source import inspect_source</span>
+
+<span class="s">model = inspect_source(Path("lane_policy.py").read_text(encoding="utf-8"))</span>
+<span class="s">assert not model["diagnostics"], model["diagnostics"]</span>
+<span class="s">assert model["entry"] == "lane_policy"</span>
+<span class="s">print([graph["id"] for graph in model["graphs"]])</span>
+<span class="s">PY</span>
+</code></pre></div>
+<p>在 IDE 中打开 <code>lane_policy</code> 的源码蓝图，选择 <strong>Offline</strong> 并给出以下输入。每个对象是一次调用，帧从 0 编号，结果依次为 <code>Advance</code>、<code>Wait</code>、<code>Search</code>。第三帧只走可见性分支，不调用 <code>choose</code>。IDE 的调用事件还会显示应用后的默认实参，如 <code>response_curve</code> 的 <code>exponent=2.0</code>。</p>
+<div class="highlight"><pre><span></span><code><span class="p">[{</span><span class="nt">"clearance"</span><span class="p">:</span><span class="mf">1.4</span><span class="p">},{</span><span class="nt">"clearance"</span><span class="p">:</span><span class="mf">0.2</span><span class="p">},{</span><span class="nt">"clearance"</span><span class="p">:</span><span class="mf">1.4</span><span class="p">,</span><span class="nt">"visible"</span><span class="p">:</span><span class="kc">false</span><span class="p">}]</span>
+</code></pre></div>
+<p>Offline 接受单个对象或 1–1024 个对象的数组，执行第一帧前校验整批入口。缺少必填项、重复字段、多余字段、<code>null</code>、容器和类型不合适的值都报错；整数可转换为浮点输入。IDE 的输入文本上限为 60,000 字节。Offline 会运行用户的模块和装饰节点，应在受信任的本地项目中启动。保存源码不会让已在运行的宿主热更新。</p>
+<h3 id="_6">原生编译<a class="headerlink" href="#_6" title="Permanent link">&para;</a></h3>
+<p>上例使用可编译的标准节点，可以直接生成 C++17 头文件：</p>
+<div class="highlight"><pre><span></span><code>python3<span class="w"> </span>-m<span class="w"> </span>brain.native<span class="w"> </span>lane_policy.py<span class="w"> </span>--output<span class="w"> </span>lane_policy.hpp
+</code></pre></div>
+<p>将下例保存为 <code>lane_demo.cpp</code>，运行 <code>c++ -std=c++17 lane_demo.cpp -o lane_demo &amp;&amp; ./lane_demo</code>。三个断言与 Python 示例相同。</p>
+<div class="highlight"><pre><span></span><code><span class="cp">#include</span><span class="w"> </span><span class="cpf">&lt;cassert&gt;</span>
+<span class="cp">#include</span><span class="w"> </span><span class="cpf">"lane_policy.hpp"</span>
+
+<span class="kt">int</span><span class="w"> </span><span class="nf">main</span><span class="p">()</span><span class="w"> </span><span class="p">{</span>
+<span class="w">    </span><span class="k">using</span><span class="w"> </span><span class="n">brain</span><span class="o">::</span><span class="n">graphs</span><span class="o">::</span><span class="n">lane_policy</span><span class="p">;</span>
+<span class="w">    </span><span class="n">assert</span><span class="p">(</span><span class="n">lane_policy</span><span class="p">(</span><span class="mf">1.4</span><span class="p">)</span><span class="w"> </span><span class="o">==</span><span class="w"> </span><span class="s">"Advance"</span><span class="p">);</span>
+<span class="w">    </span><span class="n">assert</span><span class="p">(</span><span class="n">lane_policy</span><span class="p">(</span><span class="mf">0.2</span><span class="p">)</span><span class="w"> </span><span class="o">==</span><span class="w"> </span><span class="s">"Wait"</span><span class="p">);</span>
+<span class="w">    </span><span class="n">assert</span><span class="p">(</span><span class="n">lane_policy</span><span class="p">(</span><span class="mf">1.4</span><span class="p">,</span><span class="w"> </span><span class="nb">false</span><span class="p">)</span><span class="w"> </span><span class="o">==</span><span class="w"> </span><span class="s">"Search"</span><span class="p">);</span>
+<span class="p">}</span>
+</code></pre></div>
+<p>下面的附加规则适用于原生生成。生成成功后还要实际用 C++ 编译、链接和运行验证。</p>
+<table>
+<thead>
+<tr>
+<th>范围</th>
+<th>原生规则</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>入口和返回值</td>
+<td><code>bool</code> → <code>bool</code>，<code>int</code> → <code>std::int32_t</code>，<code>float</code> → <code>double</code>，<code>str</code> → <code>std::string_view</code>。原生整数字面量须在 int32 范围内，字符串字面量不能含 NUL，宿主负责传入字符串的生存期。不支持 <code>-&gt; None</code>。<code>dict</code> 只能作为下述扁平记录返回</td>
+</tr>
+<tr>
+<td>形参和局部值</td>
+<td>可选参数必须排到必填参数之后。局部值只支持标量，同名赋值须保持类型；比较要求同类型或两侧均为 <code>int</code>／<code>float</code>。生成的 C++ 接口按形参顺序传参，没有 Python 关键字调用语法</td>
+</tr>
+<tr>
+<td>名称</td>
+<td>函数名、参数名、变量名和记录字段名用以 ASCII 字母开头的字母、数字及下划线；避开 <code>__</code>、C++ 保留关键字和生成器的 <code>policy_identity</code> 函数名</td>
+</tr>
+<tr>
+<td>扁平记录</td>
+<td>Python 节点的 <code>-&gt; dict</code> 体可返回单个非空字典，如 <code>return {"action": action, "forced": False}</code>。字段名须唯一，值为标量形参或字面量；生成 <code>struct</code>。返回记录的图在所有路径上直接调用同一构造器或返回同一构造器的子图，不能把记录存入原生局部变量</td>
+</tr>
+<tr>
+<td>Python 范围守卫</td>
+<td>标量 Python 节点体可写固定形态：<code>if not 0.0 &lt;= distance &lt;= 10.0:</code>，分支中只 <code>raise ValueError("distance guard")</code>，随后 <code>return distance</code>。比较用数值形参或字面量；返回同标注的一个形参。一般 Python 节点体不能翻译，须改用已注册的 C++ 函数</td>
+</tr>
+<tr>
+<td>C++ 节点</td>
+<td>编译时读取 SDK 生成的 <code>.pyi</code> 签名；可重复传 <code>--include node/cpp/xxx.h</code> 来提供 <code>brain::graph_nodes</code> 中的实现声明，宿主负责提供定义。C++ 节点 ABI 的端口仅支持 <code>bool</code>、<code>int</code>、<code>float</code>；图本身另支持字符串和扁平记录</td>
+</tr>
+</tbody>
+</table>
+<p>生成器处理本文件的所有 Brain 声明和实际导入的节点，包括未被入口调用的声明。只用于 Python 的节点可以放入另一个不被原生图导入的模块。输出须为 <code>.h</code> 或 <code>.hpp</code>，不会覆盖手写头文件。</p>
+<p>默认模式生成适用的浮点有限性、范围、选项及原生节点浮点返回检查。<code>--native-contract</code> 让既有 C++ 宿主按自己的输入、返回值及哨兵约定调用，省去默认包装检查，不会关闭标准节点和范围守卫本身的检查。<code>--trace-branches</code> 生成到宿主 <code>brain::graph_trace::branch(...)</code> 的调用；选用后须链接实现。生成头文件还记录策略身份，关联图源码、所导入的签名、编译器及生成模式；它不验证完整仿真、依赖与模型的一致性。</p>
+<h2 id="_7">编辑、轨迹和诊断<a class="headerlink" href="#_7" title="Permanent link">&para;</a></h2>
+<ul>
+<li><code>inspect_source(text, bindings=..., project_nodes=...)</code> 返回 <code>graphs</code>、<code>catalog</code>、<code>entry</code> 和 <code>diagnostics</code>。<code>bindings</code> 按导入模块名提供源码或签名，<code>project_nodes</code> 可提供待插入的共享节点。默认入口取第一张 <code>Behavior</code> 图，没有时取第一张图。投影失败时 <code>graphs</code> 和 <code>catalog</code> 为空，应先修正诊断。</li>
+<li><code>edit_source(text, edit, ...)</code> 对那份源码快照应用一次编辑并重新检查，失败抛 <code>ValueError</code>。替换调用必须兼容类别、角色、输入名、类型、顺序及位置参数数目和返回类型；插入、换线还要求数据源在当前位置可用。多行值、共享节点的默认值，以及 <code>if</code> 和 <code>elif</code> 之间的插入等有写回限制。详见<a href="https://github.com/embodied-fc/studio/blob/HEAD/docs/specification/python-graph-subset.md#编辑契约">静态子集的编辑契约</a>。</li>
+<li>Python 使用 <code>with br.trace() as events:</code> 捕获一次或少量调用，再用 <code>br.trace_file(__file__, events, result)</code> 导出，保留原始 <code>events</code> 对象。它记录真正调用的入口、实参、返回值或异常，普通 Python 轨迹不单独记录每个 <code>Branch</code> 和 <code>Return</code>。源码或绑定变更后需重启并重录。见<a href="https://github.com/embodied-fc/studio/blob/HEAD/docs/sdk/trace.md">轨迹格式</a>与<a href="https://github.com/embodied-fc/studio/blob/HEAD/docs/source-runtime.md">各后端运行入口</a>。</li>
+</ul>
+<table>
+<thead>
+<tr>
+<th>现象</th>
+<th>首先检查</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>expected a direct call to a decorated function</code>、<code>unknown call …</code></td>
+<td>把表达式、未注册函数或 <code>obj.method()</code> 迁入节点体；在图里按目录名称调用，并核对导入</td>
+</tr>
+<tr>
+<td><code>missing argument …</code>、<code>unknown or duplicate keyword</code></td>
+<td>核对被调用函数的签名、关键字及默认值；不要用 <code>*args</code> 展开</td>
+</tr>
+<tr>
+<td><code>unknown variable …</code></td>
+<td>检查拼写及分支合流处是否存在唯一可追溯的值</td>
+</tr>
+<tr>
+<td><code>expected …, found …</code>、<code>Expected …</code>、<code>wrong return type</code></td>
+<td>检查端口与标注；需要转换时用节点显式实现</td>
+</tr>
+<tr>
+<td><code>missing return path</code>、<code>unreachable statement</code></td>
+<td>给每个需要值的出口补 <code>return</code>，或清除已返回路径上的后续代码</td>
+</tr>
+<tr>
+<td><code>Recursive Brain calls</code></td>
+<td>拆开循环依赖，交由宿主 tick 或节点内的 Python 逻辑管理重复工作</td>
+</tr>
+<tr>
+<td><code>.pyi</code> 可浏览但 Offline 报绑定缺失或版本不符</td>
+<td>生成本机 <code>.py</code> 与动态库，核对 <code>.pyi</code>，然后重启运行进程</td>
+</tr>
+<tr>
+<td><code>unsupported native …</code> 或生成器提示范围守卫／记录构造</td>
+<td>检查原生层限制；静态投影成功不能让任意 Python 节点变成 C++</td>
+</tr>
+</tbody>
+</table>
+<p>实现入口：<a href="https://github.com/embodied-fc/studio/blob/HEAD/brain/_definitions.py">声明</a>、<a href="https://github.com/embodied-fc/studio/blob/HEAD/brain/_projection.py">投影</a>、<a href="https://github.com/embodied-fc/studio/blob/HEAD/adapters/runtime/inputs.py">离线输入</a>、<a href="https://github.com/embodied-fc/studio/blob/HEAD/brain/native.py">原生生成</a>、<a href="https://github.com/embodied-fc/studio/blob/HEAD/brain/std.py">标准节点</a>。回归检查可在仓库根目录运行 <code>npm run test:source</code>。</p>
+
+
+
+
+
+
+
+
+
+
+
+
+                
+              </article>
+            </div>
+          
+          
+<script>var target=document.getElementById(location.hash.slice(1));target&&target.name&&(target.checked=target.name.startsWith("__tabbed_"))</script>
+        </div>
+        
+          <button type="button" class="md-top md-icon" data-md-component="top" hidden>
+  
+  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M13 20h-2V8l-5.5 5.5-1.42-1.42L12 4.16l7.92 7.92-1.42 1.42L13 8z"/></svg>
+  回到页面顶部
+</button>
+        
+      </main>
+      
+        <footer class="md-footer">
+  
+    
+      
+      <nav class="md-footer__inner md-grid" aria-label="页脚" >
+        
+          
+          <a href="../graph/" class="md-footer__link md-footer__link--prev" aria-label="上一页: 节点编辑器">
+            <div class="md-footer__button md-icon">
+              
+              <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M20 11v2H8l5.5 5.5-1.42 1.42L4.16 12l7.92-7.92L13.5 5.5 8 11z"/></svg>
+            </div>
+            <div class="md-footer__title">
+              <span class="md-footer__direction">
+                上一页
+              </span>
+              <div class="md-ellipsis">
+                节点编辑器
+              </div>
+            </div>
+          </a>
+        
+        
+          
+          <a href="../debug/" class="md-footer__link md-footer__link--next" aria-label="下一页: Playtest 调试">
+            <div class="md-footer__title">
+              <span class="md-footer__direction">
+                下一页
+              </span>
+              <div class="md-ellipsis">
+                Playtest 调试
+              </div>
+            </div>
+            <div class="md-footer__button md-icon">
+              
+              <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M4 11v2h12l-5.5 5.5 1.42 1.42L19.84 12l-7.92-7.92L10.5 5.5 16 11z"/></svg>
+            </div>
+          </a>
+        
+      </nav>
+    
+  
+  <div class="md-footer-meta md-typeset">
+    <div class="md-footer-meta__inner md-grid">
+      <div class="md-copyright">
+  
+  
+    Made with
+    <a href="https://squidfunk.github.io/mkdocs-material/" target="_blank" rel="noopener">
+      Material for MkDocs
+    </a>
+  
+</div>
+      
+    </div>
+  </div>
+</footer>
+      
+    </div>
+    <div class="md-dialog" data-md-component="dialog">
+      <div class="md-dialog__inner md-typeset"></div>
+    </div>
+    
+    
+    
+      
+      
+      <script id="__config" type="application/json">{"annotate": null, "base": "../../..", "features": ["navigation.top", "navigation.footer", "content.code.copy", "search.suggest"], "search": "../../../assets/javascripts/workers/search.a7633da7.min.js", "tags": null, "translations": {"clipboard.copied": "\u5df2\u590d\u5236", "clipboard.copy": "\u590d\u5236", "search.result.more.one": "\u5728\u8be5\u9875\u4e0a\u8fd8\u6709 1 \u4e2a\u7b26\u5408\u6761\u4ef6\u7684\u7ed3\u679c", "search.result.more.other": "\u5728\u8be5\u9875\u4e0a\u8fd8\u6709 # \u4e2a\u7b26\u5408\u6761\u4ef6\u7684\u7ed3\u679c", "search.result.none": "\u6ca1\u6709\u627e\u5230\u7b26\u5408\u6761\u4ef6\u7684\u7ed3\u679c", "search.result.one": "\u627e\u5230 1 \u4e2a\u7b26\u5408\u6761\u4ef6\u7684\u7ed3\u679c", "search.result.other": "# \u4e2a\u7b26\u5408\u6761\u4ef6\u7684\u7ed3\u679c", "search.result.placeholder": "\u952e\u5165\u4ee5\u5f00\u59cb\u641c\u7d22", "search.result.term.missing": "\u7f3a\u5c11", "select.version": "\u9009\u62e9\u5f53\u524d\u7248\u672c"}, "version": null}</script>
+    
+    
+  
+  
+      <script src="../../../assets/javascripts/bundle.a5f9d56c.min.js"></script>
+      
+    
+
+  </body>
+</html>

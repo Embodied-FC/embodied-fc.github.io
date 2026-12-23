@@ -1,0 +1,43 @@
+{
+  "version": 1,
+  "assets": [
+    {
+      "id": "starter-team",
+      "name": "EFC Starter Team",
+      "version": "1.0.0",
+      "author": "Embodied FC",
+      "description": "从一支五人球队开始，调整射门距离，观察策略如何影响比赛。",
+      "details": "## 在 Studio 里改一次射门决策\n\n打开项目根目录，在 efc_starter_team/strategy.py 的源码蓝图中选中 Within shooting range，调整射门距离。用同一开局重跑 Playtest，对照球员是继续带球还是提前出脚。\n\n## 运行条件\n\n本项目只提供球队代码和配置。运行需要另行准备相邻的 Arena、T2 模型及运控环境。封面为 Studio 蓝图界面示例。\n\n1.0.0 是此资产的收录版本。项目自有材料采用 MIT + NO CLAUDE License (MITNC-1.0)，具体适用范围见源码仓库的 README 和 LICENSE。",
+      "repository": "https://github.com/Embodied-FC/starter-team",
+      "revision": "b22ff609953b464821a7fb2c42d1bbc420d61b8a",
+      "path": ".",
+      "kind": "team",
+      "tags": [
+        "arena",
+        "python",
+        "playtest"
+      ],
+      "license": "LicenseRef-MITNC-1.0",
+      "cover": "https://raw.githubusercontent.com/Embodied-FC/starter-team/b22ff609953b464821a7fb2c42d1bbc420d61b8a/.efc/workshop/starter-team/cover.png"
+    },
+    {
+      "id": "walk-starter",
+      "name": "Walk Starter",
+      "version": "1.0.0",
+      "author": "Embodied FC",
+      "description": "用训练任务学习 T2 行走，比较检查点，再把技能装进测试球队。",
+      "details": "## 练习从训练到上场\n\n在 Studio 中打开项目，选择 tasks/walk.py，先用 CPU 做一轮短训练。在训练记录中比较检查点，评估后导出 FirstWalk，再到 Arena 的 walking-test 场景验证。\n\n## 运行条件\n\n需要安装 EFC Lab 和相应的 T2 运行环境。短训练用来检查流程，不能说明步态已经稳定，也不代表可部署到真机。封面为 Studio 训练记录示例。\n\n1.0.0 是此资产的收录版本。项目自有材料采用 MIT + NO CLAUDE License (MITNC-1.0)，具体适用范围见源码仓库的 README 和 LICENSE。",
+      "repository": "https://github.com/Embodied-FC/Walk-Starter",
+      "revision": "64f3d040dcaa654be9a0c4b41ef9ffb78381c621",
+      "path": ".",
+      "kind": "motion",
+      "tags": [
+        "lab",
+        "locomotion",
+        "t2"
+      ],
+      "license": "LicenseRef-MITNC-1.0",
+      "cover": "https://raw.githubusercontent.com/Embodied-FC/Walk-Starter/64f3d040dcaa654be9a0c4b41ef9ffb78381c621/.efc/workshop/walk-starter/cover.png"
+    }
+  ]
+}
