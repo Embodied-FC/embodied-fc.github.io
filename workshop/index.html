@@ -2,17 +2,15 @@
 <html lang="zh-CN"><head>
 <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <title>创意工坊 · Embodied FC</title><link rel="icon" href="mark.svg">
-<link rel="stylesheet" href="style.css?v=practice1"><script type="module" src="app.js?v=2"></script></head>
+<script>if (new URLSearchParams(location.search).get('embed') === '1') document.documentElement.dataset.embed = '';</script>
+<link rel="stylesheet" href="style.css?v=7"><script type="module" src="app.js?v=7"></script></head>
 <body><header><nav><a href="../"><img src="mark.svg" width="32" alt="">Embodied FC</a><a href="../">首页</a><a href="./" aria-current="page">创意工坊</a><a href="../wiki/">文档</a><a href="https://github.com/Embodied-FC/workshop">GitHub ↗</a></nav></header>
-<main><section class="hero"><b>EMBODIED FC</b><h1>创意工坊</h1><p>发现社区球队、机器人动作和训练项目。</p></section>
-<section class="practice-entry" aria-labelledby="practice-entry-title">
-<div><h2 id="practice-entry-title">浏览器 1v1 练习机</h2><p>直接与内置 AI 踢一场，无需安装或下载社区作品。</p></div>
-<a class="button" href="../practice/">开始练习 <span aria-hidden="true">→</span></a>
-</section>
+<main><section class="hero"><b class="workshop-brand">EMBODIED FC</b><b class="workshop-chapter">03　/　EFC WORKSHOP</b><h1>创意工坊</h1><p>发现社区球队、机器人动作和训练项目。</p></section>
 <div class="bar" id="catalog"><button id="browse" aria-pressed="true">浏览作品</button><button id="saved" aria-pressed="false">☆ 我的收藏</button><input id="search" type="search" aria-label="搜索作品" placeholder="搜索作品、作者或标签"></div>
 <div class="layout"><section><div class="line"><h2 id="title">全部作品</h2><small id="result-label" role="status">正在读取目录…</small></div>
-<div id="detail" hidden></div><div id="projects" aria-live="polite"></div><div id="empty" hidden></div></section>
+<article id="detail" hidden></article><div id="projects" aria-live="polite"></div><div id="empty" hidden></div></section>
 <aside><section><h3>按类型浏览</h3><div id="filters"></div></section>
 <section class="guide"><h3>创作者中心</h3><p>将作品介绍和封面放在自己的 GitHub 仓库，通过 PR 提交索引。</p><a class="button" href="https://github.com/Embodied-FC/workshop/blob/main/CONTRIBUTING.md">＋ 提交作品 ↗</a></section>
-<section class="guide"><h3>如何使用作品</h3><p>在 Studio 的 Workshop 中按作品 ID 查找并获取源码。提供兼容策略镜像的球队也可在 Arena 快速比赛中选为对手。</p></section></aside></div></main>
+<section class="guide"><h3>先踢一场</h3><p>浏览器练习可以直接和 AI 打 1 对 1。想在本机用 MuJoCo 开机器人比赛，可从 Arena 启动器创建一场 T2 5 对 5，再为各席接入控制器。</p><a class="guide-link" href="../practice/">浏览器练习 →</a> · <a class="guide-link" href="../wiki/quick-start/#arena">Arena 本地比赛 →</a></section>
+<section class="guide"><h3>如何使用作品</h3><p>在作品详情页下载固定版本源码，按作品介绍准备依赖。使用支持 Workshop 的 Studio 预览版，还可以按名称检出作品或安装项目节点。浏览器练习可直接玩。</p></section></aside></div></main>
 <div id="toast" role="status" hidden></div></body></html>

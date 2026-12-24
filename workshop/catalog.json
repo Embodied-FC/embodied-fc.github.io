@@ -21,6 +21,38 @@
       "cover": "https://raw.githubusercontent.com/Embodied-FC/starter-team/b22ff609953b464821a7fb2c42d1bbc420d61b8a/.efc/workshop/starter-team/cover.png"
     },
     {
+      "id": "t2-motion",
+      "name": "T2 Motion",
+      "version": "1.2.0",
+      "author": "Embodied FC",
+      "description": "使用本地 Booster T2 固件驱动仿真机器人，支持步行与跑动、传射、双向起身、舞蹈、跑酷、庆祝及上肢控制。附 5 个 Studio 蓝图节点（预览）。需自行获取固件。",
+      "details": "## 14 个全身动作\n\n预览来自 EFC Arena 的仿真回放。除了步行、跑动和传射，还可以把下列编号直接传给 `motion.step()`。\n\n| 编号 | 动作 | 编号 | 动作 |\n| ---: | --- | ---: | --- |\n| 1 | 挥手 | 8 | 躺下 |\n| 2 | 抬手致意并保持 | 9 | 托马斯 |\n| 3 | 放下手臂 | 10 | 腾空翻转 |\n| 4 | 拉弓庆祝 | 11 | Take 064 |\n| 5 | 舞蹈 | 12 | Take 101 |\n| 6 | 仰卧起身 | 13 | 鲤鱼打挺 |\n| 7 | 俯卧起身 | 14 | SIU 庆祝 |\n\n机器人倒地并稳定后，传入 `get_up` 即可根据姿态自动选择起身方向。\n\n## 安装与校验\n\n1. 下载并解压源码，进入源码目录，切换到球员程序的 **Python 3.11+** 环境。直接调用 `Motion.step()` 无需安装 Studio 或 SDK。\n2. 安装 `zstd`，从 [Booster 固件升级页](https://docs.booster.tech/zh-CN/docs/product-manual/t2/firmware-version/software-upgrade/) 获取 T2 **v1.9.0.6（05368，Ubuntu 24.04 AArch64）** 原始 OTA。资产不含固件和模型权重。\n3. 把下面的 `/path/to/firmware.run` 换成实际路径，选择一个尚不存在的提取目录。旧版只有六份文件的目录需重新提取到新位置。\n\n```sh\npython -m pip install .\nexport EFC_T2_FIRMWARE_DIR=\"$HOME/.efc/t2-05368\"\npython -m efc_t2_motion --extract /path/to/firmware.run \"$EFC_T2_FIRMWARE_DIR\"\n```\n\n提取程序先校验整包，再读取配置和模型，不执行固件安装器。已有完整解包目录时，直接把 `EFC_T2_FIRMWARE_DIR` 指向包含 `booster/` 的目录，跳过提取命令。\n\n```sh\npython -m efc_t2_motion --verify-all\npython -m efc_t2_motion --list\n```\n\n第一条命令应通过 **43 份模型与轨迹**的校验，并输出 31 个关节目标。第二条可独立列出动作。\n\n## 接入球员程序\n\n每台机器人创建一个 `Motion(Firmware())`。每 20 ms 把最新传感器状态 `p` 传入 `motion.step(p, 动作)`，将返回的关节目标发送给仿真器。连续传入同一编号推进动作，根据 `finished`、`holding` 和 `failure_reason` 决定何时切换。\n\n步态、传射、头部和手臂的调用方式见[源码示例](../../../README.md)。代码采用 [MITNC-1.0](../../../LICENSE)，固件与模型遵循厂商条款。\n\n## Studio 蓝图节点（预览）\n\n需要带有「浏览 Workshop 资产 → 安装到项目节点库」功能的 Studio 预览版，以及已安装 `efc-sdk>=0.12.0` 的球员 Python 环境。SDK 尚未在 PyPI 发布。满足这两个条件后，在源码目录运行 `python -m pip install '.[nodes]'`，完成上述固件校验，再将 T2 Motion 安装到已信任的项目节点库。\n\n将同一台机器人的 `Motion` 实例和每一帧的本体反馈接入节点，每 20 ms 只执行一个动作节点。**T2 Full-body Action** 提供 1–14 号下拉选项；也可以选择 **T2 Walk**、**T2 Get Up**、**T2 Visual Kick** 或 **T2 CTS Shot**。两个踢球节点的球和目标坐标使用机器人水平坐标系（前、左，单位为米）。漏检时令 `ball_visible=False`；一帧检测供多个控制周期共用时，重复传入该帧的 `ball_stamp_ns`。CTS 需在看见球时开始。",
+      "repository": "https://github.com/Embodied-FC/t2-motion",
+      "revision": "c155b8794d4ee31f98223e34a7542dd112816eee",
+      "path": ".",
+      "kind": "motion",
+      "tags": [
+        "t2",
+        "walk",
+        "run",
+        "shoot",
+        "cts",
+        "get-up",
+        "dance",
+        "parkour",
+        "gestures"
+      ],
+      "license": "LicenseRef-MITNC-1.0",
+      "cover": "https://raw.githubusercontent.com/Embodied-FC/t2-motion/c155b8794d4ee31f98223e34a7542dd112816eee/.efc/workshop/t2-motion/cover.webp",
+      "gallery": [
+        "https://raw.githubusercontent.com/Embodied-FC/t2-motion/c155b8794d4ee31f98223e34a7542dd112816eee/.efc/workshop/t2-motion/showcase.mp4",
+        "https://raw.githubusercontent.com/Embodied-FC/t2-motion/c155b8794d4ee31f98223e34a7542dd112816eee/.efc/workshop/t2-motion/flip.webp",
+        "https://raw.githubusercontent.com/Embodied-FC/t2-motion/c155b8794d4ee31f98223e34a7542dd112816eee/.efc/workshop/t2-motion/recovery.webp",
+        "https://raw.githubusercontent.com/Embodied-FC/t2-motion/c155b8794d4ee31f98223e34a7542dd112816eee/.efc/workshop/t2-motion/dance.webp"
+      ],
+      "nodes": "efc_t2_nodes.py"
+    },
+    {
       "id": "walk-starter",
       "name": "Walk Starter",
       "version": "1.0.0",
