@@ -103,7 +103,7 @@ function mesh(parent, geometry, material, x = 0, y = 0, z = 0) {
   return m;
 }
 
-// Match the five rows and seat pattern in scripts/generate_pitch_art.py.
+// Match the five rows and seat pattern in Arena's tools/generate_pitch_art.py.
 // The long sides fill the corners; the short sides stop at the adjoining step.
 function terrace(edge, length, geometry, material, overlap) {
   const deep = 0x104456, teal = 0x237787, lime = 0xbdda62, white = 0xd5e2de;

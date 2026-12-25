@@ -1,0 +1,19 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>同场 Arena 3D 回放</title>
+  <link rel="icon" href="../mark.svg">
+  <link rel="stylesheet" href="./viewer.css">
+  <script>
+    // Accept the parent's seek even while the modules and model are loading.
+    window.showFrame = (seconds, seat) => { window.showFrame.pending = [seconds, seat]; };
+  </script>
+  <script type="module" src="./viewer.js?v=starter2"></script>
+</head>
+<body>
+  <main id="pitch" aria-label="同场 Playtest 球场"></main>
+  <output id="caption" role="status">正在加载同场录像…</output>
+</body>
+</html>

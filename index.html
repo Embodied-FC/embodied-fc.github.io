@@ -3,158 +3,292 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width,initial-scale=1">
-  <title>Embodied FC · 造一支球队，带它上场</title>
-  <meta name="description" content="Embodied FC 是机器人足球的开放球场。用 EFC Studio 编排球队策略，在 EFC Arena 的物理球场上比赛、观战和复盘。">
+  <title>Embodied FC · 人形机器人足球</title>
+  <meta name="description" content="和 AI 踢一场 60 秒的 1v1 练习，观看 EFC Arena 的机器人比赛回放，或用 EFC Studio 编写自己的球队战术。">
   <meta name="theme-color" content="#0b1512">
   <link rel="icon" href="mark.svg">
-  <link rel="stylesheet" href="home.css?v=start1">
-  <script defer src="home-film.js"></script>
-  <script type="module" src="home-pitch.js?v=motion1"></script>
+  <link rel="stylesheet" href="home.css?v=starter2">
+  <link rel="stylesheet" href="match-story.css?v=kickoff3">
+  <link rel="stylesheet" href="workshop-show.css">
+  <link rel="stylesheet" href="league-show.css">
+  <link rel="stylesheet" href="system-story.css">
+  <link rel="stylesheet" href="joint-meter.css">
+  <script defer src="home-film.js?v=frontdoor2"></script>
+  <script defer src="workshop-show.js"></script>
+  <script type="module" src="home-pitch.js?v=starter2"></script>
+  <script type="module" src="league-scroll.js?v=starter2"></script>
 </head>
-<body>
+<body class="home-page">
 <a class="skip-link" href="#content">跳到正文</a>
 <header class="site-header">
   <div class="wrap bar">
     <a class="brand" href="./"><img src="mark.svg" alt="" width="34" height="34"><span>Embodied FC</span></a>
     <nav aria-label="主导航">
-      <a class="nav-start" href="start/">开始</a>
-      <a href="#platform">产品</a>
-      <a href="workshop/">创意工坊</a>
-      <a href="#credits">Credits</a>
-      <a class="nav-docs" href="wiki/">文档 <span aria-hidden="true">↗</span></a>
+      <a href="start/">入门指南</a>
+      <button id="menu" type="button" aria-controls="products" aria-expanded="false" aria-label="产品导航" hidden>
+        <svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true"><path d="M3 8h18M3 16h18"/></svg>
+      </button>
+      <div id="products">
+        <a href="#observation">Arena</a>
+        <a href="#platform">Studio</a>
+        <a href="workshop/">创意工坊</a>
+        <a href="#league-summary">联赛</a>
+      </div>
+      <a class="nav-docs" href="wiki/">
+        <svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><path d="M12 6C9 4 6 4 2 4v15c4 0 7 0 10 2 3-2 6-2 10-2V4c-4 0-7 0-10 2v15"/></svg>文档
+      </a>
     </nav>
   </div>
 </header>
 
-<main id="content">
-  <section id="stage" aria-label="T2 仿真射门练习回放">
-    <div id="field"></div>
-    <canvas id="radar" role="img" aria-label="球员与足球位置小地图"></canvas>
-    <div id="deck">
-      <div class="deck-row">
-        <strong id="feed" role="status">正在加载射门回放…</strong>
-        <output id="scoreline" aria-live="off"></output>
-        <button id="map" aria-pressed="true" aria-controls="radar">小地图</button>
-        <button id="watch">切换 5v5</button>
-        <button id="fold" aria-expanded="true" aria-controls="detail" aria-label="收起面板">⌄</button>
-      </div>
-      <div id="detail">
-        <div class="deck-row" id="tools">
-          <select id="heat" aria-label="草坪战术热图"><option value="off">热图关闭</option><option value="activity">全场活动</option><option value="control">场控</option><option value="receive">接应</option><option value="lane">传球线路</option><option value="transition">球权转移</option><option value="threat">射门威胁</option><option value="opportunity">无球机会</option></select>
-          <select id="side" aria-label="进攻方" hidden><option value="both" hidden>双方</option><option value="blue">蓝队</option><option value="red">红队</option></select>
-          <input id="opacity" type="range" aria-label="热图透明度" min="0" max="100" value="78" hidden>
-          <button id="reset-camera">重置视角</button>
-        </div>
-        <div class="deck-row" id="replay-controls" hidden>
-          <button id="pause" aria-label="暂停">Ⅱ</button>
-          <button id="restart" aria-label="从头播放">↺</button>
-          <input id="seek" type="range" min="0" max="1" step="0.02" value="0" aria-label="回放时间">
-          <select id="rate" aria-label="播放倍速"><option value="0.25">0.25×</option><option value="0.5">0.5×</option><option value="1">1×</option><option value="2">2×</option><option value="4">4×</option><option value="8">8×</option></select>
-          <select id="goals" aria-label="回看进球"><option value="">进球</option></select>
-        </div>
-      </div>
-      <button id="retry" hidden>重新加载 3D</button>
-    </div>
-  </section>
-
-  <section class="products-section" id="platform" aria-labelledby="hero-title">
-    <div class="wrap">
-      <div class="section-heading">
-        <div>
-          <p class="eyebrow">01 <span aria-hidden="true">/</span> BUILD &amp; PLAY</p>
-          <h1 id="hero-title">造一支球队。带它上场。</h1>
-        </div>
-        <div><p>打开浏览器就能踢一场。也可以在 Studio 设计球队，在 Arena 检验战术。</p>
-<div class="hero-actions">
-        <a class="button button-primary" href="start/">踢第一场 <span aria-hidden="true">→</span></a>
-        <a class="button button-quiet" href="start/#studio">创建球队</a>
-        <a class="button button-quiet" id="film-open" href="assets/efc-film.mp4"><svg aria-hidden="true" viewBox="0 0 16 16" width="14" height="14" fill="none"><path d="m5 2.5 8 5.5-8 5.5z" fill="currentColor"/></svg>观看宣传片</a>
-      </div>
-    </div>
-      </div>
-      <div class="products">
-        <article class="product" id="arena">
-          <a class="product-link" href="wiki/arena/">
-            <div class="product-art pitch-art" aria-hidden="true">
-              <span class="art-label">01 <span></span> THE PITCH</span>
-              <svg viewBox="0 0 460 192" fill="none">
-                <defs><pattern id="pitch-grid" width="23" height="24" patternUnits="userSpaceOnUse"><path d="M23 0H0v24" fill="none" stroke="currentColor" opacity=".1"/></pattern></defs>
-                <rect x="55" y="20" width="350" height="152" fill="#1a4332"/>
-                <rect x="55" y="20" width="350" height="152" fill="url(#pitch-grid)"/>
-                <g class="pitch-lines"><rect x="55" y="20" width="350" height="152"/><path d="M230 20v152M55 58h57v76H55m350-76h-57v76h57M55 78h23v36H55m350-36h-23v36h23M55 85H43v22h12m350-22h12v22h-12"/><circle cx="230" cy="96" r="29"/></g>
-                <path d="M139 116q41-49 91-31t99 14" stroke="#daf879" stroke-width="1.5" stroke-dasharray="4 4"/>
-                <g class="pitch-player home"><circle cx="139" cy="116" r="9"/><circle cx="177" cy="65" r="8"/><circle cx="229" cy="143" r="8"/></g>
-                <g class="pitch-player away"><circle cx="280" cy="57" r="8"/><circle cx="289" cy="117" r="8"/><circle cx="369" cy="104" r="8"/></g>
-                <circle cx="329" cy="99" r="5" fill="#ecf9cc"/>
-              </svg>
-            </div>
-            <div class="product-body">
-              <div>
-                <h3>EFC Arena</h3>
-                <p>搭好球场，接入球队。在同一场物理仿真里比赛、观战，回看跑位与热力图。</p>
-              </div>
-              <span class="product-arrow" aria-hidden="true">↗</span>
-            </div>
+<main id="content" tabindex="-1">
+  <div id="match-story">
+  <div id="arena" class="story-stops" aria-hidden="true">
+    <div id="observation"></div><div id="joints"></div><div id="world"></div><div id="analysis"></div>
+  </div>
+  <section id="stage" aria-label="比赛回放">
+    <div id="field" data-intro></div>
+    <div class="hero">
+      <div class="wrap">
+        <h1>你写战术，<br>机器人上场。</h1>
+        <p class="hero-lead">和 AI 踢一局 60 秒的网页练习。<br>也可以打开蓝图，决定前锋何时起脚。</p>
+        <div class="hero-paths">
+          <a class="button button-primary" href="practice/">
+            <svg viewBox="0 0 24 24" width="23" height="23" aria-hidden="true"><path d="M8 5h8c3 0 4 2 5 6l1 5c.5 3-2 4-4 2l-3-3H9l-3 3c-2 2-4.5 1-4-2l1-5c1-4 2-6 5-6Z"/><path d="M6 10h4m-2-2v4m7-1h.1M18 9h.1"/></svg>
+            1v1 练习
           </a>
+          <a class="button button-quiet" id="try-blueprint" href="./studio-live/?v=starter2" aria-controls="studio-editor" aria-haspopup="dialog">
+            <svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><rect x="2" y="9" width="6" height="6" rx="1"/><rect x="16" y="3" width="6" height="6" rx="1"/><rect x="16" y="15" width="6" height="6" rx="1"/><path d="M8 12h2q2 0 2-2V8q0-2 2-2h2m-6 6q2 0 2 2v2q0 2 2 2h2"/></svg>
+            试用战术蓝图
+          </a>
+        </div>
+        <a id="film-open" href="assets/efc-shot-call.mp4?v=b2b960303dde" aria-label="观看宣传片《让决策可以被看见，被追溯》，2 分钟">
+          <svg viewBox="0 0 20 20" width="20" height="20" aria-hidden="true"><circle cx="10" cy="10" r="9" fill="none" stroke="currentColor" stroke-width="1.5"/><path d="M8 5.9 14 10l-6 4.1Z" fill="currentColor"/></svg>
+          观看宣传片 <span>02:00</span>
+        </a>
+      </div>
+    </div>
+    <div id="chapters" hidden>
+      <div class="story-top">
+        <a href="#content">↑　返回回放</a>
+        <a class="arena-doc" href="wiki/arena-guide/">Arena 手册</a>
+        <button id="story-retry" hidden>球场加载失败 · 重试</button>
+        <button id="story-play" type="button">暂停</button>
+      </div>
+      <div id="system-story" hidden></div>
+      <div class="story-copy">
+        <article>
+          <p>01　/　球员视野</p>
+          <h2>它还看得见<br>那颗球吗？</h2>
+          <p>你能看到全场，球员只能收到本席的观测。看看球滚到对手身后时，机器人的视野里还剩下什么。</p>
+          <div class="reading"><b id="story-player"></b>青色为视锥投影，深色为遮挡 · 根据回放姿态重建</div>
         </article>
-
-        <article class="product" id="studio">
-          <a class="product-link" href="wiki/studio/">
-            <div class="product-art studio-art" aria-hidden="true">
-              <span class="art-label">02 <span></span> THE TOOLKIT</span>
-              <svg viewBox="0 0 460 192" fill="none">
-                <defs><pattern id="studio-grid" width="15" height="15" patternUnits="userSpaceOnUse"><circle cx="2" cy="2" r="1" fill="#839894" opacity=".37"/></pattern></defs>
-                <rect width="460" height="192" fill="url(#studio-grid)"/>
-                <path d="M167 73h20c12 0 18-6 18-14s7-13 17-13h22m-77 27h19c16 0 19 9 19 22v12c0 12 8 16 18 16h21" stroke="#a8c2a8" stroke-opacity=".48" stroke-width="1.5"/>
-                <rect x="52" y="46" width="116" height="54" rx="5" fill="#293b38" stroke="#829d94"/>
-                <rect x="243" y="19" width="157" height="54" rx="5" fill="#2f4635" stroke="#b5dc7d"/>
-                <rect x="243" y="96" width="157" height="54" rx="5" fill="#293b38" stroke="#829d94"/>
-                <circle cx="167" cy="73" r="3.5" fill="#cde98d"/>
-                <circle cx="244" cy="46" r="3.5" fill="#cde98d"/>
-                <circle cx="244" cy="123" r="3.5" fill="#a8c2a8"/>
-                <g class="graph-label">
-                  <text x="69" y="68">感知</text><text x="69" y="86" lang="en">Sense ball</text>
-                  <text x="260" y="41">有球</text><text x="260" y="59" lang="en">Strike</text>
-                  <text x="260" y="118">无球</text><text x="260" y="136" lang="en">Hold zone</text>
-                </g>
-              </svg>
-            </div>
-            <div class="product-body">
-              <div>
-                <h3>EFC Studio</h3>
-                <p>用蓝图编排球员的判断与动作，在 VS Code 调试逻辑，构建可部署的球队应用。</p>
-              </div>
-              <span class="product-arrow" aria-hidden="true">↗</span>
-            </div>
-          </a>
+        <article hidden>
+          <p>02　/　关节运动</p>
+          <h2>跑一步，<br>膝盖弯多少？</h2>
+          <p>回放记录了 T2 的 31 个关节角。暂停在脚掌蹬地的瞬间，比较左右膝的弯曲角度。</p>
+          <div id="joint-meter"></div>
+        </article>
+        <article hidden>
+          <p>03　/　虚拟硬件</p>
+          <h2>传感器读数<br>去了哪里？</h2>
+          <p>Arena 把传感器读数发给每台机器人的控制程序。程序算出下一步的关节目标，交给仿真中的电机执行。</p>
+          <div class="reading"><b id="system-count"></b>整机容器部署示意</div>
+        </article>
+        <article hidden>
+          <p>04　/　战术分析</p>
+          <h2>下一脚，<br>传到哪里？</h2>
+          <p id="layer-copy">红蓝两色标出各队预计能先到的区域。试着在传球前暂停，看看你选的空当会被谁先抢到。</p>
+          <div class="story-modes" role="group" aria-label="分析图层">
+            <button data-layer="control" aria-pressed="true">场控</button>
+            <button data-layer="activity" aria-pressed="false">全场活动</button>
+            <button data-layer="off" aria-pressed="false">原画</button>
+          </div>
         </article>
       </div>
+      <nav class="story-nav" aria-label="比赛特写">
+        <a href="#observation">球员视野</a><a href="#joints">关节运动</a>
+        <a href="#world">虚拟硬件</a><a href="#analysis">战术分析</a>
+        <a href="#platform">进入 Studio ↓</a>
+      </nav>
+    </div>
+    <canvas id="radar" role="img" aria-label="球员与足球位置小地图" hidden></canvas>
+    <div id="deck" class="wrap">
+      <div class="pitch-caption">
+        <a id="explore" href="#observation">
+          <svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><path d="M12 3v17m-7-7 7 7 7-7"/></svg>
+          探索 EFC Arena
+        </a>
+        <span id="match-teams" hidden><b>蓝</b> Starter Team　<span>vs</span>　<b>红</b> Chase Ball</span>
+        <button id="focus-view" type="button" aria-pressed="false" hidden>
+          <svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><path d="M3 9V4h6m6 0h6v5M3 15v5h6m6 0h6v-5"/></svg>
+          <span>专注观赛</span>
+        </button>
+      </div>
+      <div class="transport" role="group" aria-label="比赛回放控制">
+        <div class="match-label">
+          <strong id="feed" role="status">加载回放…</strong>
+          <output id="scoreline" aria-live="off" hidden></output>
+          <button id="retry" hidden>重新加载 3D</button>
+        </div>
+        <div id="replay-controls" hidden>
+          <button id="pause" aria-label="暂停">
+            <svg viewBox="0 0 20 20" width="20" height="20" aria-hidden="true"><path class="pause-icon" d="M5 3h3.5v14H5zM11.5 3H15v14h-3.5z"/><path class="play-icon" d="M5 2.5v15L17 10z"/></svg>
+          </button>
+          <span id="elapsed">00:00</span>
+          <input id="seek" type="range" min="0" max="900" step="0.1" value="0" aria-label="比赛时间">
+          <span id="duration"></span>
+        </div>
+        <div class="replay-actions">
+          <select id="goals" aria-label="回看进球" hidden><option value="">进球</option></select>
+          <button id="watch" type="button">切换 5v5</button>
+          <button id="fold" type="button" aria-expanded="false" aria-controls="detail" aria-label="回放设置" title="回放设置" hidden>
+            <svg viewBox="0 0 24 24" width="21" height="21" aria-hidden="true"><path d="M3 7h3m6 0h9M3 17h9m6 0h3"/><circle cx="9" cy="7" r="3"/><circle cx="15" cy="17" r="3"/></svg>
+          </button>
+          <div id="detail" role="group" aria-label="回放设置" hidden>
+            <div class="deck-row">
+              <label for="rate">播放倍速</label>
+              <select id="rate"><option value="0.5">0.5×</option><option value="1">1×</option><option value="2">2×</option><option value="4">4×</option><option value="8">8×</option></select>
+              <button id="restart">从头回放</button>
+            </div>
+            <div class="deck-row">
+              <label for="heat">战术热图</label>
+              <select id="heat"><option value="off">关闭</option><option value="activity">全场活动</option><option value="control">场控</option><option value="receive">接应</option><option value="lane">传球线路</option><option value="transition">球转移权重</option><option value="threat">射门威胁</option><option value="opportunity">无球机会</option></select>
+              <select id="side" aria-label="进攻方" hidden><option value="both">双方</option><option value="blue" selected>蓝队</option><option value="red">红队</option></select>
+            </div>
+            <input id="opacity" type="range" aria-label="热图强度" min="40" max="100" value="78" hidden>
+            <div class="deck-row">
+              <button id="map" aria-pressed="false" aria-controls="radar">小地图</button>
+              <button id="reset-camera">重置视角</button>
+              <a href="wiki/arena-guide/watch/">观战指南</a>
+            </div>
+          </div>
+        </div>
+      </div>
+      <noscript>启用 JavaScript 后即可播放三维比赛回放。</noscript>
     </div>
   </section>
+  </div>
 
-  <section class="match-section" aria-labelledby="match-title">
-    <div class="wrap match-layout">
-      <div>
-        <p class="eyebrow">02 <span aria-hidden="true">/</span> DRILL REPLAY</p>
-        <h2 id="match-title">回看 2v2 与 5v5 射门练习</h2>
-        <p class="match-intro">两段回放在 MuJoCo 中预先录制：T2 用官方固件的 Walk 和 VisualKick Shoot（Kick）走近足球、起脚射门。队员按预设路线跑位，球由脚部碰撞踢出。切换 2v2 或 5v5，打开「回看 → 触球慢放」看球离脚的瞬间。</p>
-        <a class="text-link" href="?demo=5v5#stage">打开 5v5 回放 <span aria-hidden="true">↗</span></a>
+  <div id="platform">
+    <section id="studio" class="showcase" aria-labelledby="hero-title">
+      <div class="wrap studio-intro">
+        <p class="eyebrow">EFC Studio</p>
+        <h2 id="hero-title">射门，还是再往前一步？</h2>
+        <p class="lead">跟着蓝队 2 号回看这一刻。在 Arena 里看它怎么走，在决策轨迹里看它为什么这么走。切到「蓝图与源码」，试着改写 Starter Team 的射门条件。</p>
       </div>
-      <a href="?demo=5v5#stage" class="scoreboard" aria-label="查看 5v5 射门练习回放">
-        <div class="score-meta"><span>DEMO <span aria-hidden="true">/</span> 5V5</span><span id="match-end">加载中</span></div>
-        <div class="score" aria-hidden="true"><span class="score-team blue">蓝队</span><span class="score-value" id="match-score">— <small>:</small> —</span><span class="score-team red">红队</span></div>
-        <div class="score-timeline" id="match-timeline" aria-hidden="true"></div>
-        <div class="score-meta score-ends" aria-hidden="true"><span>00:00</span><span id="match-duration">—</span></div>
-      </a>
+      <div id="studio-preview">
+        <nav class="studio-modes" aria-label="Studio 体验">
+          <a href="./studio-live/?v=starter2" data-studio-mode="blueprint">蓝图与源码</a>
+          <a href="./studio-debug/?v=starter2" data-studio-mode="debug" aria-current="true">Arena 调试</a>
+        </nav>
+        <div id="studio-dock">
+          <dialog open id="studio-editor" aria-labelledby="studio-editor-title">
+            <div class="studio-editor-bar">
+              <span id="studio-editor-title">沿时间泳道逐步回放</span>
+              <div class="studio-editor-actions">
+                <button id="studio-interact" type="button" aria-controls="studio-frames" aria-pressed="false" hidden>开始操作</button>
+                <a id="studio-expand" href="./studio-debug/?v=starter2" aria-controls="studio-editor" aria-haspopup="dialog">展开大屏 <span aria-hidden="true">↗</span></a>
+                <button id="studio-close" type="button" autofocus hidden>退出大屏 <span aria-hidden="true">×</span></button>
+              </div>
+            </div>
+            <div id="studio-frames">
+              <iframe title="EFC Studio · Arena 调试" src="./studio-debug/?v=starter2" loading="lazy" inert></iframe>
+            </div>
+          </dialog>
+        </div>
+        <div class="studio-foot">
+          <p id="studio-tip">点「查看射门距离」：球距门 11.02 米，超过 6 米射程。蓝队 2 号选择蹚球（push），请求行走（walk）。</p>
+          <div class="hero-actions">
+            <a href="wiki/learn/blueprint/">跟着教程改射程 <span aria-hidden="true">↗</span></a>
+            <a href="wiki/quick-start/#studio">安装 Studio <span aria-hidden="true">↗</span></a>
+          </div>
+        </div>
+      </div>
+      <section class="wrap" id="motion" aria-labelledby="motion-title">
+        <div><strong>虚拟硬件</strong><h2 id="motion-title">连走路的方式，<br>也由你决定。</h2></div>
+        <div><p>先用两台测试机验通观测和关节指令，再把自己的机体和运控接到 Arena，观察它如何迈出第一步。</p>
+          <a href="wiki/arena-guide/quickstart/">运行双席实验</a><a href="wiki/arena-guide/hardware/">查虚拟硬件接口</a>
+        </div>
+      </section>
+    </section>
+    <section id="workshop" aria-label="EFC Workshop 创意工坊">
+      <div class="wrap">
+        <iframe id="workshop-frame" src="workshop/?embed=1" title="创意工坊 · 浏览作品" loading="lazy"></iframe>
+        <div class="workshop-actions">
+          <a href="https://github.com/Embodied-FC/workshop/blob/main/CONTRIBUTING.md">分享作品 <span aria-hidden="true">↗</span></a>
+          <a href="workshop/">打开完整工坊 <span aria-hidden="true">↗</span></a>
+        </div>
+      </div>
+    </section>
+  </div>
+  <section id="league" class="league-show" aria-labelledby="league-title">
+    <div class="league-scroll-stage">
+      <div class="league-scroll-canvas" aria-hidden="true"></div>
+      <a class="league-scroll-skip" href="#league-summary" hidden>跳至联赛 <span aria-hidden="true">↓</span></a>
+    </div>
+    <div id="league-summary" class="wrap league-summary">
+      <div class="league-intro">
+        <p class="eyebrow">EFC League</p>
+        <h2 id="league-title" tabindex="-1">办一场自己的联赛。</h2>
+        <p>注册球队，排好赛程。多场比赛并行运行，完赛后自动汇总积分。服务器无需图形界面。</p>
+      </div>
+      <figure class="league-diagram">
+        <figcaption>联赛运行示意 <span>·</span> 示例数据</figcaption>
+        <div class="league-cluster">
+          <div class="league-projection">
+            <div id="league-viewport" aria-hidden="true">
+              <img src="league-scene/pitch.webp?v=starter2" width="1110" height="600" loading="lazy" decoding="async" alt="">
+            </div>
+            <svg class="league-projectors" viewBox="0 0 560 202" aria-hidden="true">
+              <defs>
+                <linearGradient id="league-projection-fade" x2="0" y2="1" gradientUnits="objectBoundingBox">
+                  <stop stop-color="#a9d3af" stop-opacity=".62"/>
+                  <stop offset=".62" stop-color="#88a77f" stop-opacity=".3"/>
+                  <stop offset="1" stop-color="#c5e49a" stop-opacity=".65"/>
+                </linearGradient>
+              </defs>
+              <path d="M122 6v88l55 33v70M279 27v129M426 45v49l-45 28v74"/>
+            </svg>
+          </div>
+          <img src="league-cluster.svg" width="560" height="380" loading="lazy" alt="">
+          <p>比赛服务器集群 <span>·</span> 无头评测</p>
+        </div>
+        <svg class="league-trace" viewBox="0 0 100 100" preserveAspectRatio="none" aria-hidden="true">
+          <path d="M0 72.2H38Q46 72.2 46 69V36Q46 33 54 33H100 M46 64Q46 67 54 67H100"/>
+        </svg>
+        <div class="league-panels">
+          <div class="league-panel">
+            <h3>进行中的比赛</h3>
+            <ul class="league-fixtures">
+              <li><span>青鸟 <i>vs</i> 北辰</span><span>5v5</span></li>
+              <li><span>白鹭 <i>vs</i> 海风</span><span>5v5</span></li>
+            </ul>
+          </div>
+          <div class="league-panel">
+            <h3>示例排行榜</h3>
+            <table class="league-ranks" aria-label="示例排行榜">
+              <thead><tr><th scope="col">排名</th><th scope="col">球队</th><th scope="col">积分</th></tr></thead>
+              <tbody>
+                <tr><td>01</td><th scope="row">青鸟</th><td>12</td></tr>
+                <tr><td>02</td><th scope="row">北辰</th><td>9</td></tr>
+                <tr><td>03</td><th scope="row">白鹭</th><td>7</td></tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+      </figure>
+      <a class="league-source" href="https://github.com/Embodied-FC/league">League 服务端源码与部署指南 <span aria-hidden="true">↗</span></a>
     </div>
   </section>
   <section id="credits" aria-labelledby="credits-title">
     <div class="wrap">
-      <p class="eyebrow">03　/　CREDITS</p>
       <h2 id="credits-title">技术致谢</h2>
       <div class="stack">
         <a href="https://mujoco.org/"><span><img loading="lazy" src="credits/mujoco.svg" alt="MuJoCo"></span><small>物理仿真</small></a>
         <a href="https://www.booster.tech/"><span><img loading="lazy" src="credits/booster-robotics.svg" alt="">Booster Robotics</span><small>T2 人形机器人</small></a>
+        <a href="https://threejs.org/"><span><img loading="lazy" src="credits/threejs.svg" alt="">Three.js</span><small>球场与机器人 3D 渲染</small></a>
+        <a href="https://www.python.org/"><span><img loading="lazy" src="credits/python.svg" alt="">Python</span><small>仿真与球队策略开发</small></a>
         <a href="https://code.visualstudio.com/"><span><img loading="lazy" src="credits/vscode.svg" alt="">VS Code</span><small>Studio 扩展宿主</small></a>
         <a href="https://www.docker.com/"><span><img loading="lazy" src="credits/docker.svg" alt="Docker"></span><small>机器人镜像构建</small></a>
         <a href="https://www.ros.org/"><span><img loading="lazy" src="credits/ros.svg" alt="ROS"></span><small>机器人通信与集成</small></a>
@@ -168,20 +302,26 @@
   <div class="wrap bar">
     <a class="brand" href="./"><img src="mark.svg" alt="" width="27" height="27"><span>Embodied FC</span></a>
     <nav aria-label="页脚导航">
-      <a href="start/">首场比赛</a>
+      <a href="start/">入门指南</a>
+      <a href="wiki/learn/blueprint/">跟着教程改射程</a>
       <a href="wiki/">工程文档</a>
       <a href="wiki/roadmap/">路线图</a>
+      <a href="https://github.com/Embodied-FC">GitHub</a>
     </nav>
   </div>
-<a href="credits/booster-assets.txt">T2 模型许可</a></footer>
+  <div class="wrap footer-meta">
+    <a href="assets/efc-shot-call-15s.mp4?v=756279787578">《让决策可以被看见，被追溯》15 秒预告</a>
+    <a href="credits/booster-assets.txt">T2 模型许可</a>
+  </div>
+</footer>
 
 <dialog id="film-dialog" aria-labelledby="film-title">
   <div class="film-header">
-    <h2 id="film-title">Embodied FC <span aria-hidden="true">/</span> 宣传片</h2>
-    <form method="dialog"><button class="film-close" aria-label="关闭宣传片" autofocus>×</button></form>
+    <h2 id="film-title">让决策可以被看见，被追溯</h2>
+    <form method="dialog"><button class="film-close" aria-label="关闭影片" autofocus>×</button></form>
   </div>
-  <video id="film-player" controls playsinline preload="none" poster="pitch.webp" aria-label="Embodied FC 宣传片"></video>
-  <p id="film-message" role="status" hidden>暂时无法播放宣传片，请稍后重试。</p>
+  <video id="film-player" controls playsinline preload="none" poster="assets/efc-shot-call.jpg?v=8fceb899fd1e" aria-labelledby="film-title"></video>
+  <p id="film-message" role="status" hidden>影片未能在播放器中打开。<a id="film-direct">直接打开影片</a></p>
 </dialog>
 </body>
 </html>

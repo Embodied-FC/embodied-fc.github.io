@@ -2,118 +2,134 @@
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
     <url>
          <loc>https://embodied-fc.github.io/credits/SOURCES/</loc>
-         <lastmod>2026-12-21</lastmod>
+         <lastmod>2026-12-25</lastmod>
     </url>
     <url>
          <loc>https://embodied-fc.github.io/wiki/</loc>
-         <lastmod>2026-12-21</lastmod>
+         <lastmod>2026-12-25</lastmod>
     </url>
     <url>
          <loc>https://embodied-fc.github.io/wiki/arena/</loc>
-         <lastmod>2026-12-21</lastmod>
+         <lastmod>2026-12-25</lastmod>
     </url>
     <url>
          <loc>https://embodied-fc.github.io/wiki/benchmarks/</loc>
-         <lastmod>2026-12-21</lastmod>
+         <lastmod>2026-12-25</lastmod>
     </url>
     <url>
          <loc>https://embodied-fc.github.io/wiki/brain-studio/</loc>
-         <lastmod>2026-12-21</lastmod>
+         <lastmod>2026-12-25</lastmod>
     </url>
     <url>
          <loc>https://embodied-fc.github.io/wiki/competition/</loc>
-         <lastmod>2026-12-21</lastmod>
+         <lastmod>2026-12-25</lastmod>
     </url>
     <url>
          <loc>https://embodied-fc.github.io/wiki/contributing/</loc>
-         <lastmod>2026-12-21</lastmod>
+         <lastmod>2026-12-25</lastmod>
     </url>
     <url>
          <loc>https://embodied-fc.github.io/wiki/pipeline/</loc>
-         <lastmod>2026-12-21</lastmod>
+         <lastmod>2026-12-25</lastmod>
     </url>
     <url>
          <loc>https://embodied-fc.github.io/wiki/quick-start/</loc>
-         <lastmod>2026-12-21</lastmod>
+         <lastmod>2026-12-25</lastmod>
     </url>
     <url>
          <loc>https://embodied-fc.github.io/wiki/roadmap/</loc>
-         <lastmod>2026-12-21</lastmod>
+         <lastmod>2026-12-25</lastmod>
     </url>
     <url>
          <loc>https://embodied-fc.github.io/wiki/robot-images/</loc>
-         <lastmod>2026-12-21</lastmod>
+         <lastmod>2026-12-25</lastmod>
     </url>
     <url>
          <loc>https://embodied-fc.github.io/wiki/studio/</loc>
-         <lastmod>2026-12-21</lastmod>
+         <lastmod>2026-12-25</lastmod>
     </url>
     <url>
          <loc>https://embodied-fc.github.io/wiki/arena-guide/</loc>
-         <lastmod>2026-12-21</lastmod>
+         <lastmod>2026-12-25</lastmod>
     </url>
     <url>
          <loc>https://embodied-fc.github.io/wiki/arena-guide/api/</loc>
-         <lastmod>2026-12-21</lastmod>
+         <lastmod>2026-12-25</lastmod>
+    </url>
+    <url>
+         <loc>https://embodied-fc.github.io/wiki/arena-guide/contracts/</loc>
+         <lastmod>2026-12-25</lastmod>
     </url>
     <url>
          <loc>https://embodied-fc.github.io/wiki/arena-guide/hardware/</loc>
-         <lastmod>2026-12-21</lastmod>
+         <lastmod>2026-12-25</lastmod>
+    </url>
+    <url>
+         <loc>https://embodied-fc.github.io/wiki/arena-guide/match/</loc>
+         <lastmod>2026-12-25</lastmod>
     </url>
     <url>
          <loc>https://embodied-fc.github.io/wiki/arena-guide/play/</loc>
-         <lastmod>2026-12-21</lastmod>
+         <lastmod>2026-12-25</lastmod>
+    </url>
+    <url>
+         <loc>https://embodied-fc.github.io/wiki/arena-guide/quickstart/</loc>
+         <lastmod>2026-12-25</lastmod>
     </url>
     <url>
          <loc>https://embodied-fc.github.io/wiki/arena-guide/referee/</loc>
-         <lastmod>2026-12-21</lastmod>
+         <lastmod>2026-12-25</lastmod>
     </url>
     <url>
          <loc>https://embodied-fc.github.io/wiki/arena-guide/watch/</loc>
-         <lastmod>2026-12-21</lastmod>
+         <lastmod>2026-12-25</lastmod>
+    </url>
+    <url>
+         <loc>https://embodied-fc.github.io/wiki/learn/</loc>
+         <lastmod>2026-12-25</lastmod>
+    </url>
+    <url>
+         <loc>https://embodied-fc.github.io/wiki/learn/agent/</loc>
+         <lastmod>2026-12-25</lastmod>
+    </url>
+    <url>
+         <loc>https://embodied-fc.github.io/wiki/learn/analysis/</loc>
+         <lastmod>2026-12-25</lastmod>
+    </url>
+    <url>
+         <loc>https://embodied-fc.github.io/wiki/learn/blueprint/</loc>
+         <lastmod>2026-12-25</lastmod>
+    </url>
+    <url>
+         <loc>https://embodied-fc.github.io/wiki/learn/motion/</loc>
+         <lastmod>2026-12-25</lastmod>
+    </url>
+    <url>
+         <loc>https://embodied-fc.github.io/wiki/learn/package/</loc>
+         <lastmod>2026-12-25</lastmod>
+    </url>
+    <url>
+         <loc>https://embodied-fc.github.io/wiki/learn/trace/</loc>
+         <lastmod>2026-12-25</lastmod>
     </url>
     <url>
          <loc>https://embodied-fc.github.io/wiki/studio-guide/</loc>
-         <lastmod>2026-12-21</lastmod>
+         <lastmod>2026-12-25</lastmod>
     </url>
     <url>
          <loc>https://embodied-fc.github.io/wiki/studio-guide/brain/</loc>
-         <lastmod>2026-12-21</lastmod>
+         <lastmod>2026-12-25</lastmod>
     </url>
     <url>
          <loc>https://embodied-fc.github.io/wiki/studio-guide/debug/</loc>
-         <lastmod>2026-12-21</lastmod>
-    </url>
-    <url>
-         <loc>https://embodied-fc.github.io/wiki/studio-guide/decision/</loc>
-         <lastmod>2026-12-21</lastmod>
-    </url>
-    <url>
-         <loc>https://embodied-fc.github.io/wiki/studio-guide/dsl/</loc>
-         <lastmod>2026-12-21</lastmod>
-    </url>
-    <url>
-         <loc>https://embodied-fc.github.io/wiki/studio-guide/end-to-end/</loc>
-         <lastmod>2026-12-21</lastmod>
-    </url>
-    <url>
-         <loc>https://embodied-fc.github.io/wiki/studio-guide/gait/</loc>
-         <lastmod>2026-12-21</lastmod>
+         <lastmod>2026-12-25</lastmod>
     </url>
     <url>
          <loc>https://embodied-fc.github.io/wiki/studio-guide/graph/</loc>
-         <lastmod>2026-12-21</lastmod>
+         <lastmod>2026-12-25</lastmod>
     </url>
     <url>
          <loc>https://embodied-fc.github.io/wiki/studio-guide/images/</loc>
-         <lastmod>2026-12-21</lastmod>
-    </url>
-    <url>
-         <loc>https://embodied-fc.github.io/wiki/studio-guide/team/</loc>
-         <lastmod>2026-12-21</lastmod>
-    </url>
-    <url>
-         <loc>https://embodied-fc.github.io/wiki/studio-guide/training/</loc>
-         <lastmod>2026-12-21</lastmod>
+         <lastmod>2026-12-25</lastmod>
     </url>
 </urlset>

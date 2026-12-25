@@ -1,9 +1,31 @@
-// The modules under tactics/ are copied from Arena's workbench/tactics
-// (4e470fd), with no browser or server dependency on the Arena checkout.
-import { createHeatClient } from "./tactics/client.js";
-import { replayOrientation } from "./tactics/field.js";
-import { HEAT_MODES } from "./tactics/model.js";
-import { frameAtPose, metadata, withPrevious } from "./tactics/sources/common.js";
+import { createLayerClient } from "./layers/client.js";
+import { replayOrientation } from "./layers/field.js";
+import { frameAtPose, metadata, withPrevious } from "./layers/sources/common.js";
+
+let pluginRequest;
+
+function loadPlugin() {
+  async function get(path) {
+    const url = new URL(`./layers/football-analytics/${path}`, import.meta.url);
+    const response = await fetch(url, {mode: "same-origin", redirect: "error", cache: "no-cache"});
+    if (!response.ok) throw Error("Football Analytics is unavailable");
+    return response;
+  }
+  // The public replay only runs the bundled official example. Match data and
+  // URL parameters cannot select a model or supply its parameters or profiles.
+  return pluginRequest ??= (async () => {
+    const [manifest, model] = await Promise.all([
+      get("analysis.json").then(response => response.json()),
+      get("model.js").then(response => response.arrayBuffer()),
+    ]);
+    if (manifest?.schema_version !== 1 || manifest.id !== "football-analytics" ||
+        !Array.isArray(manifest.layers) || model.byteLength > 128 * 1024) return null;
+    const digest = await crypto.subtle.digest("SHA-256", model);
+    const sha = Array.from(new Uint8Array(digest), byte => byte.toString(16).padStart(2, "0")).join("");
+    if (sha !== manifest.model_sha256) return null;
+    return {manifest, source: new TextDecoder("utf-8", {fatal: true}).decode(model)};
+  })().catch(() => null);
+}
 
 function upright(robot, q) {
   if (typeof robot.upright === "boolean") return robot.upright;
@@ -28,8 +50,9 @@ function frameSnapshot(meta, frame) {
 
 export function createOverlay(arena) {
   let disposed = false, config, meta, context, last, history = [];
+  let requestedPlugin = false, plugin;
   let opacity = 0, shown, shownOpacity, activeMode, activityData, activitySide, activitySurface;
-  const client = createHeatClient(present);
+  const client = createLayerClient(present);
 
   function present(surface) {
     if (activeMode === "activity" && surface !== activitySurface && surface !== null) return;
@@ -70,7 +93,8 @@ export function createOverlay(arena) {
         const canvas = document.createElement("canvas");
         canvas.width = heatmap.cols; canvas.height = heatmap.rows;
         const ctx = canvas.getContext("2d"), image = ctx.createImageData(canvas.width, canvas.height);
-        const max = Math.max(1, ...heatmap.blue, ...heatmap.red);
+        const max = Math.max(1, ...(side === "red" ? [] : heatmap.blue),
+          ...(side === "blue" ? [] : heatmap.red));
         for (let i = 0; i < heatmap.blue.length; i++) {
           const b = side === "red" ? 0 : Math.sqrt(heatmap.blue[i] / max);
           const r = side === "blue" ? 0 : Math.sqrt(heatmap.red[i] / max);
@@ -79,7 +103,8 @@ export function createOverlay(arena) {
           image.data[j] = (60*b + 245*r) / total;
           image.data[j+1] = (150*b + 70*r) / total;
           image.data[j+2] = (250*b + 85*r) / total;
-          image.data[j+3] = 220 * Math.min(1, total);
+          // Keep short runs visible alongside a stationary player's peak.
+          image.data[j+3] = 255 * Math.sqrt(Math.min(1, total));
         }
         ctx.putImageData(image, 0, 0);
         activitySurface = {canvas};
@@ -87,12 +112,23 @@ export function createOverlay(arena) {
       present(activitySurface);
       return;
     }
+    if (mode === "off") return;
+    if (!requestedPlugin) {
+      requestedPlugin = true;
+      loadPlugin().then(asset => {
+        if (disposed) return;
+        plugin = asset;
+        if (asset) arena.playback?.invalidate?.();
+      });
+    }
+    if (!plugin?.manifest.layers.some(layer => layer?.id === mode &&
+        (layer.input ?? "match") === "match" && (layer.output ?? "heatmap") === "heatmap")) return;
     if (config !== arena.config) {
       clear();
       config = arena.config;
       meta = metadata(config);
     }
-    if (!frame || !meta || !HEAT_MODES.includes(mode)) {
+    if (!frame || !meta) {
       clear();
       return;
     }
@@ -114,9 +150,8 @@ export function createOverlay(arena) {
     while (history.length > 1 && sample.t - history[0].t > .16 + 1e-8) history.shift();
     const previous = history.findLast(old => sample.t - old.t >= .04 - 1e-8);
     const snapshot = withPrevious({ ...meta, ...orientation, frame: sample }, previous);
-    opacity = Number.isFinite(alpha) ? Math.max(0, Math.min(1, alpha)) : 1;
     const surface = client.render(snapshot, side === "red" ? 2 : 1, mode, {
-      context, key: JSON.stringify([sample, snapshot.previous]),
+      plugin, context, key: JSON.stringify([sample, snapshot.previous]),
     });
     present(surface);
   }

@@ -106,7 +106,8 @@ export class Arena {
     canvas.className = "arena-canvas";
     this.host.append(canvas);
     try {
-      this.renderer = new T.WebGLRenderer({ canvas, antialias: this.settings.quality !== "lite", alpha: false });
+      this.renderer = new T.WebGLRenderer({ canvas, antialias: this.settings.quality !== "lite",
+        alpha: false, stencil: Boolean(this.settings.storyVision) });
       canvas.addEventListener("webglcontextlost", e => {
         e.preventDefault();
         this.fail("graphics context lost");
@@ -206,7 +207,7 @@ export class Arena {
   }
 
   // Cull once per robot, then pack each link across all visible robots.
-  drawRobots() {
+  drawRobots(solo) {
     this.camera.updateMatrixWorld();
     this.frustum.setFromProjectionMatrix(this.viewProjection.multiplyMatrices(
       this.camera.projectionMatrix, this.camera.matrixWorldInverse));
@@ -217,17 +218,19 @@ export class Arena {
       this.trim = new T.Color(kit.secondaryColor);
     }
     for (const batch of this.batches) batch.count = 0;
-    for (const { root, links, color, feet, team } of this.units.values()) {
+    for (const [seat, { root, links, color, feet, team, shadow }] of this.units) {
+      const show = root.visible && (!solo || seat === solo);
+      shadow.visible = show;
       for (const { body, shade } of feet) {
-        shade.visible = root.visible;
-        if (!root.visible) continue;
+        shade.visible = show;
+        if (!show) continue;
         const p = shade.position.set(.04, 0, -.055).applyMatrix4(body.matrixWorld);
         shade.material.opacity = .9 * Math.exp(-Math.max(p.z, 0) * 15);
         const m = body.matrixWorld.elements;
         shade.rotation.z = Math.atan2(m[1], m[0]);
         p.z = .008;
       }
-      if (!root.visible) continue;
+      if (!show) continue;
       this.bounds.center.copy(root.position);
       if (!this.frustum.intersectsSphere(this.bounds)) continue;
       for (let i = 0; i < links.length; i++) {
@@ -318,7 +321,7 @@ export class Arena {
       this.playback?.invalidate();
     }, { signal });
     c.addEventListener("wheel", e => {
-      if (this.mode !== "free") return;
+      if (this.mode !== "free" || (this.settings.scrollPage && !e.altKey)) return;
       e.preventDefault();
       const limit = Math.max(32, 1.5*this.config.field.length);
       this.free.distance = clamp(this.free.distance * Math.exp(e.deltaY * .001), 1.4, limit);
@@ -326,10 +329,10 @@ export class Arena {
     }, { passive: false, signal });
   }
 
-  setCamera(mode) {
+  setCamera(mode, snap = true) {
     this.mode = mode;
     if (this.canvas) this.canvas.style.cursor = mode === "free" ? "grab" : "";
-    this.snap = true;
+    if (snap) this.snap = true;
   }
 
   setTacticalSurface(surface, options) {
@@ -355,7 +358,7 @@ export class Arena {
     const follow = mode === "follow" && self;
     const top = mode === "top";
     const wide = top || mode === "broadcast";
-    const orbit = mode === "free";
+    const orbit = mode === "free" || mode === "story";
     const alpha = cameraSmoothingAlpha(dt, settings.smoothing, this.snap || settings.reduced);
     this.snap = false;
     camera.aspect = this.w / this.h;
@@ -409,7 +412,7 @@ export class Arena {
         // Keep the chasing player in frame during long kicks.
         const players = Object.values(frame.robots);
         const gap = r => Math.hypot(r.x-focus.x, r.y-focus.y);
-        const nearest = frame.robots[this.free.focusSeat] ?? players.sort((a,b) => gap(a)-gap(b))[0];
+        const nearest = players.sort((a,b) => gap(a)-gap(b))[0];
         if (nearest) {
           const separation = gap(nearest);
           focus.lerp(vec(nearest.x, nearest.y, .78), .42);
@@ -481,12 +484,18 @@ export class Arena {
       ballShadow.material.opacity = clamp(1.15 - q[2], .12, 1);
     }
     this.frame = { ...source, robots, ball: point(q), shadows: this.sightShadows(source) };
+    const snap = this.snap;
+    if (this.exhibitionCamera && this.camera.view?.enabled) this.camera.clearViewOffset();
     this.frameCamera(dt);
+    const wideStory = this.exhibitionCamera?.apply(this, dt, snap);
+    const solo = this.exhibitionCamera?.solo;
+    if (solo) ball.visible = ballShadow.visible = false;
     this.ground.updateStands(this.camera.position);
-    this.drawRobots();
+    this.drawRobots(solo);
     this.turfOverlay.advance(now, settings.reduced);
     renderer.info.reset();
-    const focus = settings.standFocus && settings.quality !== "lite" && this.mode !== "top" && this.mode !== "broadcast";
+    const focus = settings.standFocus && settings.quality !== "lite" && this.mode !== "top" &&
+      this.mode !== "broadcast" && !wideStory;
     this.ground.focus.prepare(renderer, this.camera, focus);
     renderer.render(this.world, this.camera);
     this.status = "ready";

@@ -104,10 +104,14 @@ h1 { margin-top: 6px; font-size: clamp(33px, 5vw, 54px); font-weight: 780; line-
 .resume:hover, .shoot:not(:disabled):hover { background: #e6ff98; }
 
 .match-deck { display: grid; grid-template-columns: minmax(0, 1fr) auto auto; align-items: center; gap: clamp(12px, 3vw, 27px); padding: 10px clamp(12px, 3vw, 28px); border-top: 1px solid var(--rule); }
-.desktop-keys { display: flex; align-items: center; gap: 7px 21px; flex-wrap: wrap; color: var(--muted); }
-.desktop-keys > span { display: inline-flex; align-items: center; gap: 5px; font-size: 12px; }
+.desktop-keys, .pad-keys { display: grid; gap: 5px; color: var(--ink); }
+.pad-keys, .arena[data-input="gamepad"] .desktop-keys { display: none; }
+.arena[data-input="gamepad"] .pad-keys { display: grid; }
+.key-row { display: flex; align-items: center; flex-wrap: wrap; gap: 4px 14px; }
+.key-row > span { display: inline-flex; align-items: center; gap: 5px; font-size: 12px; }
+.key-row-secondary { color: var(--muted); }
 kbd { padding: 3px 5px; border: 1px solid #4b6052; border-bottom-width: 2px; border-radius: 3px; color: var(--ink); font: 700 11px/1 var(--mono); white-space: nowrap; }
-.joystick { display: none; }
+.joystick, .compact-pad { display: none; }
 .shot-controls { display: flex; align-items: center; justify-content: center; gap: 12px; min-width: 0; }
 .power { display: grid; gap: 6px; color: var(--muted); font-size: 11px; line-height: 1; }
 .power-track { display: block; width: clamp(48px, 7vw, 82px); height: 6px; overflow: hidden; border-radius: 2px; background: #34483b; }
@@ -125,7 +129,8 @@ kbd { padding: 3px 5px; border: 1px solid #4b6052; border-bottom-width: 2px; bor
 
 @media (pointer: coarse), (max-width: 640px) {
   .match-deck { grid-template-columns: minmax(73px, 1fr) auto auto; gap: 10px; }
-  .desktop-keys, .extra-controls { display: none; }
+  .desktop-keys, .extra-controls, .arena[data-input="gamepad"] .pad-keys { display: none; }
+  .arena[data-input="gamepad"] + .arena-footer .compact-pad { display: inline; }
   .joystick {
     display: grid; place-items: center; position: relative; width: 74px; height: 74px;
     border: 1px solid #4e6959; border-radius: 50%; background: #20362a; touch-action: none; user-select: none;

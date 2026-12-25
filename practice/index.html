@@ -7,8 +7,8 @@
   <meta name="description" content="在浏览器里操控蓝方机器人，和 Arena 电脑队踢一场 60 秒的比赛。">
   <title>练习场 · EFC Arena</title>
   <link rel="icon" href="../mark.svg">
-  <link rel="stylesheet" href="./style.css">
-  <script type="module" src="./play.js"></script>
+  <link rel="stylesheet" href="./style.css?v=05368">
+  <script type="module" src="./play.js?v=05368"></script>
 </head>
 <body>
   <header class="site-header">
@@ -16,7 +16,7 @@
       <a class="brand" href="../"><img src="../mark.svg" alt="" width="33" height="33">Embodied FC</a>
       <a class="back-link" href="../start/">
         <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="m12 5-7 7 7 7M5 12h14"/></svg>
-        返回开球入口
+        返回入门指南
       </a>
     </div>
   </header>
@@ -42,7 +42,7 @@
       </div>
 
       <div class="stage">
-        <canvas id="pitch" tabindex="-1" role="img" aria-label="练习比赛俯视球场，蓝方进攻右边球门" aria-describedby="controls-copy"></canvas>
+        <canvas id="pitch" tabindex="0" role="img" aria-label="练习球场，蓝方进攻右边球门" aria-describedby="controls-copy"></canvas>
         <div class="match-note" id="match-note" role="status">正在布置球场…</div>
         <div class="match-overlay" id="match-overlay" hidden>
           <div class="overlay-card">
@@ -58,11 +58,28 @@
       <div class="match-deck">
         <div class="control-help">
           <div class="desktop-keys">
-            <span><kbd>WASD</kbd> <span>或</span> <kbd aria-label="方向键">↑↓←→</kbd> 移动</span>
-            <span><kbd>Space</kbd> 按住蓄力，松开射门</span>
+            <div class="key-row">
+              <span><kbd>右键</kbd> 点地移动</span>
+              <span><kbd>左键</kbd> 指向球门，按住蓄力，松开射门</span>
+            </div>
+            <div class="key-row key-row-secondary">
+              <span><kbd>WASD</kbd> 或 <kbd aria-label="方向键">↑↓←→</kbd> 移动</span>
+              <span><kbd>空格</kbd> 蓄力射门</span>
+            </div>
+          </div>
+          <div class="pad-keys">
+            <div class="key-row">
+              <span><kbd>左杆</kbd> 移动</span>
+              <span><kbd>右杆</kbd> 瞄准</span>
+              <span><kbd>RT</kbd> 或 <kbd>A</kbd> 蓄力射门</span>
+            </div>
+            <div class="key-row key-row-secondary">
+              <span><kbd>START</kbd> 开球 / 暂停 / 继续</span>
+              <span><kbd>Y</kbd> 重开</span>
+            </div>
           </div>
           <div class="joystick" id="joystick" aria-hidden="true"><span class="stick-range"></span><span class="stick-knob"></span></div>
-          <p class="sr-only" id="controls-copy">用 WASD 或方向键移动，空格键蓄力并松开射门；也可用鼠标点球场或用触屏摇杆移动。</p>
+          <p class="sr-only" id="controls-copy">鼠标右键点地移动，按住可跟随指针；移动指针瞄准，按住左键蓄力，松开射门。键盘可用 WASD 或方向键移动，空格蓄力射门，Esc 暂停。触屏可用摇杆移动，按住射门按钮蓄力。标准手柄左杆移动，右杆瞄准，RT 或 A 蓄力射门，Start 开球或暂停，Y 重开。</p>
         </div>
         <div class="shot-controls">
           <div class="power" aria-hidden="true">
@@ -90,7 +107,8 @@
 
     <footer class="arena-footer">
       <span class="mode-caption"><span class="mode-dot" aria-hidden="true"></span>浏览器练习 · 1 对 1</span>
-      <span class="extra-controls">也可以点击球场移动，用 <kbd>Esc</kbd> 暂停。</span>
+      <span class="extra-controls">支持标准手柄 <span aria-hidden="true">·</span> <kbd>Esc</kbd> 暂停</span>
+      <span class="compact-pad">左杆移动 · 右杆瞄准 · RT / A 蓄力射门 · Start 暂停 · Y 重开</span>
     </footer>
   </main>
 </body>

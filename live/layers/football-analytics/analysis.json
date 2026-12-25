@@ -1,0 +1,92 @@
+{
+  "schema_version": 1,
+  "id": "football-analytics",
+  "version": "1.0.0",
+  "name": "Football Analytics",
+  "model_sha256": "7d09f89963dc8e1af345e4264dde47c2bccc7b462a90468154db73e4c30e77b0",
+  "layers": [
+    {
+      "id": "control",
+      "label": "场控时间差",
+      "unit": "秒",
+      "side": false,
+      "min": -1.33,
+      "max": 1.33,
+      "palette": "signed",
+      "explanation": "比较双方最快球员的预计到达时间。正值蓝方先到，负值红方先到。未标定席位使用参考跑速；结果不代表实测用时。"
+    },
+    {
+      "id": "receive",
+      "label": "接应到位",
+      "unit": "分",
+      "side": true,
+      "min": 0,
+      "max": 1,
+      "palette": "linear",
+      "explanation": "假设进攻方最靠近球的球员传出，比较其他队友、对手和球到达落点的时间。分数不代表成功概率。"
+    },
+    {
+      "id": "lane",
+      "label": "线路安全",
+      "unit": "分",
+      "side": true,
+      "min": 0,
+      "max": 1,
+      "palette": "linear",
+      "explanation": "比较出脚附近的防守压力，以及滚地传球经过线路四分之一、二分之一和四分之三处的拦截时机。分数不代表成功概率。"
+    },
+    {
+      "id": "transition",
+      "label": "球转移权重",
+      "unit": "分",
+      "side": false,
+      "min": 0,
+      "max": 1,
+      "palette": "linear",
+      "explanation": "当前球位权重最高，随落点距离按高斯曲线衰减；不考虑球员。"
+    },
+    {
+      "id": "threat",
+      "label": "射门威胁",
+      "unit": "分",
+      "side": true,
+      "min": 0,
+      "max": 1,
+      "palette": "sqrt",
+      "explanation": "按落点看向对方球门的开口角和距离估算，不计守门员、封堵或实际起脚能力。"
+    },
+    {
+      "id": "opportunity",
+      "label": "无球机会",
+      "unit": "分",
+      "side": true,
+      "min": 0,
+      "max": 0.05,
+      "palette": "log",
+      "explanation": "接应到位 × 线路安全 × 球转移权重 × 射门威胁。对数色阶放大小分差异；各因子并非独立概率。"
+    },
+    {
+      "id": "seen_lines",
+      "label": "所见场地线",
+      "input": "observation",
+      "output": "draw",
+      "explanation": "将所选机器人这帧观测到的场地线段投到球场上；没有观测时不绘制。"
+    }
+  ],
+  "parameters": {
+    "pace": {"label": "参考跑速 (m/s)", "min": 0.1, "max": 10, "default": 1.55},
+    "control_turn_s_per_rad": {"label": "场控参考转向时间 (s/rad)", "min": 0, "max": 2, "default": 0.32},
+    "pass_turn_s_per_rad": {"label": "传球参考转向时间 (s/rad)", "min": 0, "max": 2, "default": 0.21},
+    "pass_turn_cap_s": {"label": "传球参考转向时间上限 (s)", "min": 0, "max": 5, "default": 0.55},
+    "projection_s": {"label": "落点接应和拦截的速度外推时长 (s)", "min": 0, "max": 1, "default": 0.32},
+    "reaction_s": {"label": "传球接应和拦截反应延迟 (s)", "min": 0, "max": 3, "default": 0.28},
+    "launch_delay_s": {"label": "传球起脚延迟 (s)", "min": 0, "max": 3, "default": 0.65},
+    "contact_radius_m": {"label": "起脚附近的防守压力范围 (m)", "min": 0.1, "max": 3, "default": 0.9},
+    "receive_grace_s": {"label": "允许接应晚于球到位的时间 (s)", "min": 0.01, "max": 3, "default": 0.45},
+    "receive_margin_s": {"label": "接应争抢的时间平滑尺度 (s)", "min": 0.01, "max": 3, "default": 0.48},
+    "lane_buffer_s": {"label": "传球线路的安全时间差 (s)", "min": 0, "max": 3, "default": 0.08},
+    "lane_margin_s": {"label": "线路安全的时间平滑尺度 (s)", "min": 0.01, "max": 3, "default": 0.42},
+    "transition_sigma_m": {"label": "球转移权重的衰减尺度 (m)", "min": 0.1, "max": 100, "default": 4},
+    "threat_distance_m": {"label": "射门威胁的距离衰减尺度 (m)", "min": 0.1, "max": 100, "default": 14}
+  }
+}

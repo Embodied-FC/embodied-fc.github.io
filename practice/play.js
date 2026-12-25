@@ -1,5 +1,5 @@
-import { FIELD, cancelShot, createGame, resetGame, step } from './engine.js';
-import { render, screenToWorld } from './render.js';
+import { FIELD, cancelShot, createGame, resetGame, step } from './engine.js?v=05368';
+import { render, screenToWorld } from './render.js?v=05368';
 
 const arena = document.querySelector('.arena');
 const pitch = document.querySelector('#pitch');
@@ -26,14 +26,28 @@ const touchLayout = matchMedia('(pointer: coarse), (max-width: 640px)');
 const game = createGame();
 const keys = new Set();
 const shooters = new Set();
+const idleStick = Object.freeze([0, 0]);
 let matchState = 'ready';
+let controlMode = touchLayout.matches ? 'touch' : 'mouse';
 let joyPointer = null;
 let pitchPointer = null;
 let shootPointer = null;
 let joyX = 0;
 let joyY = 0;
+let mouseMoving = false;
+let mouseAiming = false;
+let mouseAim = null;
 let destination = null;
+let shotDevice = null;
 let shootPulse = false;
+let suspended = false;
+let padIndex = null;
+let padMove = idleStick;
+let padAim = null;
+let padMoveArmed = false;
+let padAimArmed = false;
+let padShotArmed = false;
+let padMenu = { start: false, restart: false };
 let previousFrame = null;
 let accumulator = 0;
 let previousScore = '';
@@ -51,21 +65,40 @@ const directions = new Map([
 ]);
 
 function canPlay() {
-  return matchState !== 'paused' && game.phase !== 'finished';
+  return !suspended && !document.hidden && matchState !== 'paused' && game.phase !== 'finished';
 }
 
 function kickoff() {
   if (matchState === 'ready') matchState = 'active';
 }
 
-function setShooter(source, down) {
+function selectControls(mode) {
+  if (mode === controlMode) return;
+  controlMode = mode;
+  arena.dataset.input = mode;
+  syncNote();
+}
+
+function setShooter(source, down, device = source) {
   if (down) {
     if (!canPlay()) return;
-    if (!shooters.size) shootPulse = true;
+    if (!shooters.size) {
+      shotDevice = device;
+      shootPulse = true;
+    }
     shooters.add(source);
     kickoff();
   } else {
     shooters.delete(source);
+  }
+}
+
+function cancelShooter(source) {
+  shooters.delete(source);
+  if (!shooters.size) {
+    shotDevice = null;
+    shootPulse = false;
+    cancelShot(game);
   }
 }
 
@@ -84,12 +117,19 @@ function clearControls() {
   }
   keys.clear();
   shooters.clear();
+  shotDevice = null;
   shootPulse = false;
   cancelShot(game);
+  game.player.vx = game.player.vy = 0;
   setJoystick(0, 0);
   joystick.removeAttribute('data-held');
+  mouseMoving = mouseAiming = false;
+  mouseAim = padAim = null;
+  padMove = idleStick;
+  padMoveArmed = padAimArmed = padShotArmed = false;
   destination = null;
   accumulator = 0;
+  needsPaint = true;
 }
 
 function togglePause() {
@@ -111,7 +151,10 @@ function restartMatch() {
 function syncNote() {
   const mode = arena.dataset.mode;
   if (mode === 'ready') {
-    note.textContent = touchLayout.matches ? '推动摇杆开球 · 长按射门键蓄力' : '移动即开球 · 接近足球即可带球';
+    note.textContent = padIndex !== null ? '左杆或 START 开球' :
+      controlMode === 'touch' ? '推动摇杆开球 · 长按射门键蓄力' :
+        controlMode === 'keyboard' ? 'WASD 移动开球 · 空格蓄力射门' :
+          '右键点地开球 · 左键蓄力射门';
   } else if (mode === 'goal') {
     note.textContent = game.lastGoal === 'player' ? '你进球了！' : 'Arena 电脑队进球';
   }
@@ -190,9 +233,14 @@ document.addEventListener('keydown', (event) => {
   const onControl = event.target instanceof Element && event.target.closest('a, button, input, select, textarea, [contenteditable]');
   if (event.code === 'Space' && (!onControl || shoot.contains(event.target))) {
     event.preventDefault();
-    if (!event.repeat) setShooter('keyboard', true);
-  } else if (directions.has(event.code)) {
+    if (!event.repeat) {
+      selectControls('keyboard');
+      setShooter('keyboard', true);
+    }
+  } else if (!onControl && directions.has(event.code)) {
     event.preventDefault();
+    if (event.repeat) return;
+    selectControls('keyboard');
     keys.add(event.code);
     destination = null;
     kickoff();
@@ -219,6 +267,7 @@ function moveJoystick(event) {
 joystick.addEventListener('pointerdown', (event) => {
   if (!canPlay() || joyPointer !== null || event.button !== 0) return;
   event.preventDefault();
+  selectControls('touch');
   joyPointer = event.pointerId;
   joystick.setPointerCapture(event.pointerId);
   joystick.setAttribute('data-held', '');
@@ -236,17 +285,65 @@ for (const type of ['pointerup', 'pointercancel', 'lostpointercapture']) {
 }
 
 function setDestination(event) {
-  destination = screenToWorld(pitch, event.clientX, event.clientY);
-  if (!destination) return;
+  const point = screenToWorld(pitch, event.clientX, event.clientY);
+  if (!point) return;
   const maxX = FIELD.halfLength - game.player.radius;
   const maxY = FIELD.halfWidth - game.player.radius;
-  destination.x = Math.min(maxX, Math.max(-maxX, destination.x));
-  destination.y = Math.min(maxY, Math.max(-maxY, destination.y));
+  destination = {
+    x: Math.min(maxX, Math.max(-maxX, point.x)),
+    y: Math.min(maxY, Math.max(-maxY, point.y)),
+  };
   kickoff();
 }
 
+function aimMouse(event) {
+  const point = screenToWorld(pitch, event.clientX, event.clientY);
+  if (point) mouseAim = point;
+}
+
+// Mouse events are separate from touch pointers: pressing both mouse buttons
+// must work, and pointerdown only fires for the first button of a mouse chord.
+pitch.addEventListener('mousedown', (event) => {
+  if (!canPlay() || event.sourceCapabilities?.firesTouchEvents || (event.button !== 0 && event.button !== 2)) return;
+  event.preventDefault();
+  pitch.focus({ preventScroll: true });
+  selectControls('mouse');
+  if (event.button === 2) {
+    mouseMoving = true;
+    setDestination(event);
+  } else {
+    mouseAiming = true;
+    aimMouse(event);
+    setShooter('mouse', true);
+  }
+});
+window.addEventListener('mousemove', (event) => {
+  if (!canPlay() || event.sourceCapabilities?.firesTouchEvents) return;
+  if (mouseMoving && !(event.buttons & 2)) mouseMoving = false;
+  if (mouseAiming && !(event.buttons & 1)) {
+    mouseAiming = false;
+    cancelShooter('mouse');
+  }
+  if (event.target === pitch || mouseMoving || mouseAiming) {
+    selectControls('mouse');
+    aimMouse(event);
+    if (mouseMoving) setDestination(event);
+  }
+});
+window.addEventListener('mouseup', (event) => {
+  if (event.button === 2) mouseMoving = false;
+  if (event.button === 0 && mouseAiming) {
+    if (event.target === pitch) aimMouse(event);
+    mouseAiming = false;
+    setShooter('mouse', false);
+  }
+});
+pitch.addEventListener('contextmenu', (event) => event.preventDefault());
+
 pitch.addEventListener('pointerdown', (event) => {
-  if (!canPlay() || pitchPointer !== null || event.button !== 0) return;
+  if (!canPlay() || pitchPointer !== null || event.pointerType === 'mouse' || event.button !== 0) return;
+  event.preventDefault();
+  selectControls('touch');
   pitchPointer = event.pointerId;
   pitch.setPointerCapture(event.pointerId);
   setDestination(event);
@@ -264,17 +361,15 @@ shoot.addEventListener('pointerdown', (event) => {
   if (!canPlay() || shootPointer !== null || event.button !== 0) return;
   shootPointer = event.pointerId;
   shoot.setPointerCapture(event.pointerId);
-  setShooter('button', true);
+  if (event.pointerType !== 'mouse') selectControls('touch');
+  setShooter('button', true, controlMode);
 });
 for (const type of ['pointerup', 'pointercancel', 'lostpointercapture']) {
   shoot.addEventListener(type, (event) => {
     if (event.pointerId !== shootPointer) return;
     shootPointer = null;
-    setShooter('button', false);
-    if (type !== 'pointerup' && !shooters.size) {
-      shootPulse = false;
-      cancelShot(game);
-    }
+    if (type === 'pointerup') setShooter('button', false);
+    else cancelShooter('button');
   });
 }
 shoot.addEventListener('click', (event) => {
@@ -294,41 +389,141 @@ function holdMatch() {
   else clearControls();
 }
 
-window.addEventListener('blur', holdMatch);
+function thumbstick(x = 0, y = 0, deadzone) {
+  const distance = Math.hypot(x, y);
+  if (distance <= deadzone) return idleStick;
+  const factor = Math.min(1, (distance - deadzone) / (1 - deadzone)) / distance;
+  return [x * factor, y * factor];
+}
+
+function disconnectPad() {
+  padIndex = null;
+  padMenu = { start: false, restart: false };
+  holdMatch();
+  if (controlMode === 'gamepad') selectControls(touchLayout.matches ? 'touch' : 'mouse');
+  syncNote();
+}
+
+function pollGamepad() {
+  if (suspended || document.hidden || typeof navigator.getGamepads !== 'function') return;
+  let pads;
+  try {
+    pads = navigator.getGamepads();
+  } catch {
+    // Embedded or unsupported contexts may deny access to gamepads.
+    return;
+  }
+  const standard = (pad) => pad?.connected && pad.mapping === 'standard';
+  if (padIndex !== null && !standard(pads[padIndex])) {
+    disconnectPad();
+    return;
+  }
+  const pad = padIndex === null ? Array.from(pads).find(standard) : pads[padIndex];
+  if (!pad) return;
+  if (padIndex === null) {
+    padIndex = pad.index;
+    syncNote();
+  }
+  const menu = { start: Boolean(pad.buttons[9]?.pressed), restart: Boolean(pad.buttons[3]?.pressed) };
+  const start = menu.start && padMenu && !padMenu.start;
+  const restart = menu.restart && padMenu && !padMenu.restart;
+  padMenu = menu;
+  if (start || restart) {
+    selectControls('gamepad');
+    if (restart || game.phase === 'finished') restartMatch();
+    else if (matchState === 'ready') kickoff();
+    else togglePause();
+    return;
+  }
+  if (!canPlay()) return;
+
+  const move = thumbstick(pad.axes[0], pad.axes[1], .19);
+  if (move === idleStick) padMoveArmed = true;
+  padMove = padMoveArmed ? move : idleStick;
+  if (padMove !== idleStick) {
+    selectControls('gamepad');
+    destination = null;
+    kickoff();
+  }
+
+  const aim = thumbstick(pad.axes[2], pad.axes[3], .24);
+  if (aim === idleStick) padAimArmed = true;
+  else if (padAimArmed) {
+    selectControls('gamepad');
+    padAim = aim;
+  }
+
+  const trigger = pad.buttons[7];
+  const wasShooting = shooters.has('gamepad');
+  const down = Boolean(pad.buttons[0]?.pressed || trigger?.pressed ||
+    trigger?.value > (wasShooting ? .2 : .35));
+  if (!down) padShotArmed = true;
+  if (padShotArmed && down !== wasShooting) {
+    if (down) selectControls('gamepad');
+    setShooter('gamepad', down);
+  }
+}
+
+window.addEventListener('gamepaddisconnected', (event) => {
+  if (event.gamepad.index === padIndex) disconnectPad();
+});
+window.addEventListener('blur', () => {
+  suspended = true;
+  padMenu = null;
+  holdMatch();
+});
+window.addEventListener('focus', () => { suspended = false; });
 window.addEventListener('resize', () => { needsPaint = true; });
-document.addEventListener('visibilitychange', () => { if (document.hidden) holdMatch(); });
-touchLayout.addEventListener('change', syncNote);
+document.addEventListener('visibilitychange', () => {
+  if (document.hidden) {
+    padMenu = null;
+    holdMatch();
+  }
+});
+touchLayout.addEventListener('change', () => {
+  if (controlMode === 'mouse' || controlMode === 'touch') selectControls(touchLayout.matches ? 'touch' : 'mouse');
+});
 new ResizeObserver(() => { needsPaint = true; }).observe(pitch);
 
 function readInput() {
-  let x = joyX;
-  let y = joyY;
+  let x = joyX + padMove[0];
+  let y = joyY + padMove[1];
   for (const key of keys) {
     const [dx, dy] = directions.get(key);
     x += dx;
     y += dy;
   }
-  if (!joystick.hasAttribute('data-held') && !keys.size && destination) {
+  if (joyPointer === null && !keys.size && padMove === idleStick && destination) {
     const dx = destination.x - game.player.x;
     const dy = destination.y - game.player.y;
     const distance = Math.hypot(dx, dy);
-    if (distance > .3) {
-      const scale = Math.max(.65, distance);
+    if (distance > .19) {
+      const scale = Math.max(.85, distance);
       x = dx / scale;
       y = dy / scale;
-    } else {
+    } else if (!mouseMoving) {
       destination = null;
     }
   }
   const magnitude = Math.max(1, Math.hypot(x, y));
-  const input = { x: x / magnitude, y: y / magnitude, shoot: shooters.size > 0 || shootPulse };
+  const device = shotDevice || controlMode;
+  const aim = device === 'mouse' ? mouseAim : device === 'gamepad' && padAim ? {
+    x: game.player.x + padAim[0] * 20 / Math.hypot(...padAim),
+    y: game.player.y + padAim[1] * 20 / Math.hypot(...padAim),
+  } : null;
+  const input = {
+    x: x / magnitude, y: y / magnitude, shoot: shooters.size > 0 || shootPulse,
+    aimX: aim?.x, aimY: aim?.y,
+  };
   shootPulse = false;
+  if (!input.shoot) shotDevice = null;
   return input;
 }
 
 function frame(timestamp) {
   const elapsed = previousFrame === null ? 0 : Math.min((timestamp - previousFrame) / 1000, .075);
   previousFrame = timestamp;
+  pollGamepad();
   if (matchState === 'active' && game.phase !== 'finished') {
     accumulator += elapsed;
     while (accumulator >= tick && game.phase !== 'finished') {
@@ -343,10 +538,11 @@ function frame(timestamp) {
   syncHud();
   if (needsPaint) {
     needsPaint = false;
-    render(pitch, game, game.elapsed);
+    render(pitch, game, game.elapsed, destination);
   }
   requestAnimationFrame(frame);
 }
 
+arena.dataset.input = controlMode;
 syncHud();
 requestAnimationFrame(frame);

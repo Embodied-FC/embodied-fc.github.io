@@ -1,8 +1,46 @@
 import { Arena } from './static/arena.js';
+import { atTime } from './static/timeline.js';
+import { activityGrid } from './activity.js';
+import { createStoryCamera } from './story-camera.js?v=kickoff3';
 
-// The static demo owns playback; the caller provides the recorded drill.
-export async function startMatch(container, {signal, onFrame, onError, onScene, source, playback}) {
-  let arena, request, last, paintedTime, started = false, closed = false;
+async function shortReplay(signal) {
+  const response = await fetch(new URL('./static/game.json?v=starter2', import.meta.url), {signal});
+  if (!response.ok) throw Error('Missing exhibition replay');
+  const {config, frames} = await response.json();
+  const first = frames[0].sim_time;
+  return {
+    config, duration:frames.at(-1).sim_time - first, at:t => atTime(frames, first + t),
+    heatmap:activityGrid(frames, config),
+  };
+}
+
+class ExhibitionArena extends Arena {
+  frameCamera(dt) {
+    const portrait = Math.max(0, Math.min(1, (.95 - this.w / this.h) / .50));
+    if (this.mode !== 'free' || !portrait) {
+      return super.frameCamera(dt);
+    }
+    // Look further along the pitch so the ball and chasing players share
+    // the narrow frame. Keep these offsets separate from the user's orbit.
+    const orbit = this.free;
+    this.free = {
+      yaw: orbit.yaw - .67 * portrait,
+      pitch: Math.min(1.54, orbit.pitch + .30 * portrait),
+      distance: orbit.distance + 1.2 * portrait,
+    };
+    try {
+      return super.frameCamera(dt);
+    } finally {
+      this.free = orbit;
+    }
+  }
+}
+
+// Static Pages owns the playback clock; it never subscribes to a local match.
+export async function startMatch(container, {signal, onFrame, onError, onScene, full, playback}) {
+  let source, arena, request, last, paintedTime, waitingTime, started = false, closed = false;
+  const director = createStoryCamera();
+  playback.buffering = Boolean(full);
   const clamp = time => Math.max(0, Math.min(source.duration, time));
 
   function dispose() {
@@ -10,7 +48,9 @@ export async function startMatch(container, {signal, onFrame, onError, onScene, 
     closed = true;
     cancelAnimationFrame(request);
     signal.removeEventListener('abort', dispose);
+    source?.close?.();
     arena?.detach();
+    playback.buffering = false;
   }
   function fail(error) {
     if (closed) return;
@@ -19,11 +59,14 @@ export async function startMatch(container, {signal, onFrame, onError, onScene, 
   }
   function reset() {
     if (closed) return;
-    const portrait = container.clientWidth < .85 * container.clientHeight;
-    arena.free = portrait ? {yaw:-1.11, pitch:.47, distance:7.2}
-                          : {yaw:-.34, pitch:.31, distance:5.9};
-    arena.free.focusSeat = 'blue1';
+    arena.free = {yaw:-.55, pitch:.26, distance:full ? 9 : container.clientWidth < 650 ? 7 : 5.6};
     arena.setCamera('free');
+  }
+
+  function story(chapter, progress) {
+    if (closed) return;
+    director.select(chapter, progress);
+    arena.setCamera(Number.isInteger(chapter) && chapter >= 0 && chapter < 4 ? 'story' : 'free', false);
   }
 
   function draw(now) {
@@ -34,19 +77,25 @@ export async function startMatch(container, {signal, onFrame, onError, onScene, 
     last = now;
     try {
       const seek = playback.time !== paintedTime;
-      const advance = !seek && playback.running;
-      const next = playback.time + (advance ? elapsed * playback.rate : 0);
-      // Loop short drills, but scrubbing to the end should hold the final pose.
-      const time = advance ? next % source.duration : clamp(next);
-      const frame = source.at(time);
-      if (seek || time < paintedTime || frame.generation !== arena.replay?.generation) arena.snap = true;
-      playback.time = paintedTime = time;
-      if (time >= source.duration) playback.running = false;
-      arena.latest = arena.replay = frame;
+      let time = clamp(playback.time);
+      if (!seek && playback.running) time = waitingTime ?? time + elapsed * playback.rate;
+      const looped = !full && !seek && playback.running && time >= source.duration;
+      time = looped ? time % source.duration : clamp(time);
+      const frame = source.at(time, Math.max(2, playback.rate * 2));
+      playback.buffering = !frame;
+      waitingTime = !frame && !seek ? time : undefined;
+      if (frame) {
+        playback.time = paintedTime = time;
+        if (full && time >= source.duration) playback.running = false;
+        if (seek || looped) arena.snap = true;
+        arena.latest = arena.replay = frame;
+      }
+      // Keep the last picture responsive while a seek or the next chunk loads.
+      if (!arena.replay) return;
       arena.render(now);
-      onScene?.(arena);
-      const {score:[blue, red], clock} = frame;
-      onFrame?.({blue, red, seconds:Math.floor(clock)});
+      if (arena.frame) onScene?.(arena, director.telemetry(arena, paintedTime));
+      const {score:[blue, red]} = arena.replay;
+      onFrame?.({blue, red, paintedTime});
     } catch (error) {
       if (!started) throw error;
       fail(error);
@@ -56,19 +105,28 @@ export async function startMatch(container, {signal, onFrame, onError, onScene, 
   signal.addEventListener('abort', dispose, {once:true});
   try {
     signal.throwIfAborted();
+    source = full ? await (await import('./five.js?v=starter2')).five(signal) : await shortReplay(signal);
+    signal.throwIfAborted();
+    playback.manifest = source.manifest;
+    playback.heatmap = source.heatmap ?? source.manifest?.heatmap;
+    playback.duration = source.duration;
     playback.time = clamp(playback.time);
-    arena = new Arena(container, null, () => {
+    const ReplayArena = full ? Arena : ExhibitionArena;
+    arena = new ReplayArena(container, null, () => {
       if (started && arena.status === 'error') queueMicrotask(() => fail(Error(arena.detail || 'WebGL unavailable')));
-    }, {quality:'auto', fps:30, finish:'pearl', shadows:true, smoothing:125, standFocus:true});
-    await arena.attach(null, null, source.config, {
-      readRig: () => fetch(new URL('./static/t2.json', import.meta.url)), invalidate() {},
-    });
+    }, {quality:'auto', fps:30, finish:'pearl', shadows:true, smoothing:125,
+      standFocus:true, scrollPage:true, storyVision:true});
+    await Promise.all([
+      source.preload?.(playback.time),
+      arena.attach(null, null, source.config, {readRig: () => fetch(new URL('./static/t2.json', import.meta.url), {signal}), invalidate() {}}),
+    ]);
     signal.throwIfAborted();
     if (!arena.rig || !arena.renderer) throw Error(arena.detail || 'WebGL unavailable');
     Object.assign(arena.canvas.style, {display:'block', width:'100%', height:'100%', touchAction:'pan-y'});
+    arena.exhibitionCamera = director;
     reset();
     draw(performance.now());
     started = true;
-    return {reset};
+    return {reset, dispose, story};
   } catch (error) { dispose(); throw error; }
 }

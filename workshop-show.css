@@ -1,0 +1,46 @@
+#workshop {
+  padding-block: clamp(36px, 7vw, 104px);
+  background: #0b1512;
+}
+
+#workshop-frame {
+  display: block;
+  width: 100%;
+  height: 640px;
+  border: 1px solid var(--dark-rule);
+  border-radius: clamp(10px, 1.4vw, 20px);
+  background: var(--night);
+}
+
+#workshop .workshop-actions {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: flex-end;
+  gap: 6px clamp(14px, 2vw, 24px);
+  margin-top: 6px;
+  color: var(--lime);
+  font-size: 14px;
+  font-weight: 650;
+}
+
+#workshop .workshop-actions a {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  min-height: 44px;
+}
+
+#workshop :focus-visible {
+  outline-color: var(--lime);
+}
+
+#workshop .workshop-actions a:hover {
+  text-decoration: underline;
+  text-underline-offset: 4px;
+}
+
+@media (max-width: 660px) {
+  #workshop > .wrap {
+    width: calc(100% - 24px);
+  }
+}

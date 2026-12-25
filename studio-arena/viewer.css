@@ -1,0 +1,33 @@
+html, body {
+  width: 100%;
+  height: 100%;
+  margin: 0;
+  overflow: hidden;
+  background: #102123;
+  color: #eff9f6;
+  font: 12px system-ui, sans-serif;
+}
+
+#pitch {
+  position: absolute;
+  inset: 0;
+}
+
+.arena-canvas {
+  display: block;
+  width: 100%;
+  height: 100%;
+}
+
+#caption {
+  position: absolute;
+  bottom: .6rem;
+  left: .6rem;
+  max-width: calc(100% - 2.3rem);
+  padding: .28rem .54rem;
+  border: 1px solid #e2fae82e;
+  border-radius: .3rem;
+  background: #102123e6;
+  font-variant-numeric: tabular-nums;
+  pointer-events: none;
+}

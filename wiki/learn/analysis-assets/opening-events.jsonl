@@ -1,0 +1,15 @@
+{"sim_s":0.0,"kind":"state","seat":"blue_2","intent":"press","executing":"walk"}
+{"sim_s":1.0,"kind":"snapshot","ball":[0.0,0.0,0.11]}
+{"sim_s":1.0,"kind":"state","seat":"blue_2","intent":"push","executing":"walk"}
+{"sim_s":1.0,"kind":"command","seat":"blue_2","seq":11,"skill":"walk","accepted":true}
+{"sim_s":1.7,"kind":"command","seat":"blue_2","seq":18,"skill":"walk","accepted":true}
+{"sim_s":1.712,"kind":"touch","seat":"blue_2"}
+{"sim_s":1.992,"kind":"touch","seat":"blue_2"}
+{"sim_s":2.0,"kind":"snapshot","ball":[0.253,0.144,0.112]}
+{"sim_s":3.72,"kind":"state","seat":"red_5","intent":"push","executing":"walk"}
+{"sim_s":4.0,"kind":"snapshot","ball":[3.538,1.709,0.11]}
+{"sim_s":4.371,"kind":"touch","seat":"red_5"}
+{"sim_s":5.993,"kind":"touch","seat":"blue_2"}
+{"sim_s":7.333,"kind":"touch","seat":"red_5"}
+{"sim_s":12.0,"kind":"snapshot","ball":[2.888,1.103,0.11]}
+{"sim_s":12.0,"kind":"score","score":[0,0]}

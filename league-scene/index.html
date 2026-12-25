@@ -1,0 +1,39 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>EFC League 球场投影导出</title>
+  <link rel="icon" href="data:,">
+  <style>
+    body { background: #12231d; color: white; font: 16px system-ui; }
+    button { padding: 8px 16px; }
+  </style>
+</head>
+<body>
+  <button type="button" disabled>下载透明 WebP</button>
+  <output>正在读取 Arena 姿态和 T2 模型…</output>
+  <div id="pitch"></div>
+  <script type="module">
+    import { renderLeaguePitch } from "../league-scene.js?v=starter2";
+    const button = document.querySelector("button");
+    const output = document.querySelector("output");
+    try {
+      const shot = await renderLeaguePitch(document.querySelector("#pitch"));
+      output.textContent = `Arena 记录 ${shot.frameTime.toFixed(2)} s · ${shot.playerCount} 名球员`;
+      button.disabled = false;
+      button.addEventListener("click", async () => {
+        const image = await shot.getBlob("image/webp", 1);
+        if (image.type !== "image/webp") throw Error("This browser cannot encode WebP");
+        const url = URL.createObjectURL(image);
+        const link = Object.assign(document.createElement("a"), { href: url, download: "pitch.webp" });
+        link.click();
+        setTimeout(() => URL.revokeObjectURL(url), 1000);
+      });
+    } catch (error) {
+      output.textContent = error.message;
+      console.error(error);
+    }
+  </script>
+</body>
+</html>

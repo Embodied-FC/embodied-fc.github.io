@@ -1,0 +1,82 @@
+{
+  "source": "Booster T2 1.9.0.6 build 05368 official Walk and VisualKick in Arena MuJoCo",
+  "body_id": "t2/v1p2-games-2026",
+  "mujoco": "4.2.0",
+  "physics_timestep_s": 0.001,
+  "control_period_s": 0.02,
+  "parameters": {
+    "walkTauS": 0.71,
+    "walkGain": 1.280856,
+    "shotSpeedMps": [
+      3.32346,
+      4.575007,
+      5.29451
+    ],
+    "rollAmplitude": 0.316,
+    "rollExponent": 0.43,
+    "rollSpeedEpsilonMps": 0.05
+  },
+  "walk": {
+    "train_episodes": 4,
+    "held_out_episodes": 2,
+    "horizon_s": 0.6,
+    "held_out_forward_speed_rmse_mps": 0.17820916257415978,
+    "held_out_immediate_command_rmse_mps": 0.5393294120010098,
+    "held_out_terminal_forward_speed_rmse_mps": 0.21155413546261762
+  },
+  "shot": {
+    "passing": {
+      "fit_attempts": 5,
+      "held_out_attempts": 3,
+      "fit_accepted": 5,
+      "held_out_accepted": 3,
+      "fit_median_launch_speed_mps": 3.32346,
+      "held_out_launch_speed_rmse_mps": 1.3866051798686843,
+      "held_out_game_curve_rmse_mps": 1.3866051798686843
+    },
+    "low": {
+      "fit_attempts": 5,
+      "held_out_attempts": 3,
+      "fit_accepted": 5,
+      "held_out_accepted": 3,
+      "fit_median_launch_speed_mps": 4.575007,
+      "held_out_launch_speed_rmse_mps": 0.514358901043814,
+      "held_out_game_curve_rmse_mps": 0.514358901043814
+    },
+    "middle": {
+      "fit_attempts": 5,
+      "held_out_attempts": 3,
+      "fit_accepted": 4,
+      "held_out_accepted": 3,
+      "fit_median_launch_speed_mps": 5.483416999999999,
+      "held_out_launch_speed_rmse_mps": 0.18652744199000193,
+      "held_out_game_curve_rmse_mps": 0.36080396622034716
+    },
+    "high": {
+      "fit_attempts": 5,
+      "held_out_attempts": 3,
+      "fit_accepted": 5,
+      "held_out_accepted": 3,
+      "fit_median_launch_speed_mps": 5.105603,
+      "held_out_launch_speed_rmse_mps": 1.0336573410489245,
+      "held_out_game_curve_rmse_mps": 0.89299478744466
+    }
+  },
+  "free_roll": {
+    "train_windows": 258,
+    "held_out_windows": 140,
+    "horizon_s": 0.12,
+    "held_out_start_speed_min_mps": 0.33196872317175286,
+    "held_out_start_speed_max_mps": 4.775843631558738,
+    "held_out_end_speed_rmse_mps": 0.008006177563990972,
+    "held_out_no_drag_rmse_mps": 0.037260973965932365
+  },
+  "scope": [
+    "Walk fit is a planar forward response. Game sidestepping and sprint scaling are gameplay choices.",
+    "VisualKick used geometric ball/goal observations, the untouched MuJoCo ball, a 50 Hz policy, and distinct approaches per split.",
+    "Shot uses peak horizontal speed within 80 ms of the first actual foot contact, conditional on a completed upright run.",
+    "The game interpolates the fitted speeds for charging and flattens loft. It does not predict kick contact, heading errors or success rate.",
+    "Roll describes unobstructed grounded phases; fitted values extrapolate outside the recorded speed range.",
+    "Possession and steals are geometric game rules; no dribble policy or physical robot measurements are involved."
+  ]
+}

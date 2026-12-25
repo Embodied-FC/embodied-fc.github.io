@@ -1,17 +1,26 @@
+import { T2_MOTION } from "./motion-fit.js?v=05368";
+
 export const FIELD = Object.freeze({ halfLength: 12, halfWidth: 7, goalHalfWidth: 2 });
 export const MATCH_SECONDS = 60;
 
 const { halfLength, halfWidth, goalHalfWidth } = FIELD;
+// Practice covers a scaled pitch and plays at a faster pace than the MuJoCo trials.
+const FIELD_UNITS_PER_METRE = 2;
+const SIM_SECONDS_PER_GAME_SECOND = 2.5;
+const GAME_SPEED_SCALE = FIELD_UNITS_PER_METRE * SIM_SECONDS_PER_GAME_SECOND;
+const WALK_COMMAND_MPS = 1.05;
 const PLAYER_RADIUS = 0.53;
 const BALL_RADIUS = 0.21;
-const GRAB_RANGE = PLAYER_RADIUS + BALL_RADIUS + 0.17;
+const CARRY_OFFSET = PLAYER_RADIUS + BALL_RADIUS + 0.14;
+const GRAB_RANGE = CARRY_OFFSET + 0.03;
+const CARRY_EFFORT = 0.8;
+const SHOT_SPEEDS = T2_MOTION.shotSpeedMps;
 const CHARGE_SECONDS = 0.85;
 const GOAL_PAUSE = 1.35;
 const MAX_STEP = 1 / 120;
 const EPSILON = 1e-7;
 
 const clamp = (value, min, max) => Math.min(max, Math.max(min, value));
-const approach = (value, target, delta) => value + clamp(target - value, -delta, delta);
 const distance = (a, b) => Math.hypot(a.x - b.x, a.y - b.y);
 
 function robot(x, y, angle) {
@@ -76,19 +85,20 @@ function bounds(body) {
   }
 }
 
-function drive(body, dx, dy, speed, acceleration, dt) {
+function drive(body, dx, dy, carrying, effort, dt) {
+  const targetSpeed = WALK_COMMAND_MPS * T2_MOTION.walkGain * (carrying ? CARRY_EFFORT : 1);
   const magnitude = Math.hypot(dx, dy);
-  const scale = magnitude > 1 ? speed / magnitude : speed;
-  const changeX = dx * scale - body.vx;
-  const changeY = dy * scale - body.vy;
-  const change = Math.hypot(changeX, changeY);
-  if (change > EPSILON) {
-    const blend = Math.min(1, acceleration * dt / change);
-    body.vx += changeX * blend;
-    body.vy += changeY * blend;
+  const scale = targetSpeed * GAME_SPEED_SCALE * effort / Math.max(1, magnitude);
+  const oldVx = body.vx;
+  const oldVy = body.vy;
+  const blend = -Math.expm1(-dt * SIM_SECONDS_PER_GAME_SECOND / T2_MOTION.walkTauS);
+  body.vx += (dx * scale - body.vx) * blend;
+  body.vy += (dy * scale - body.vy) * blend;
+  if (magnitude === 0 && Math.hypot(body.vx, body.vy) < .025) {
+    body.vx = body.vy = 0;
   }
-  body.x += body.vx * dt;
-  body.y += body.vy * dt;
+  body.x += (oldVx + body.vx) * dt / 2;
+  body.y += (oldVy + body.vy) * dt / 2;
   bounds(body);
 }
 
@@ -126,16 +136,19 @@ function carry(game) {
   const ball = game.ball;
   const carrier = game[ball.owner];
   const angle = ball.owner === "player" ? game.moveAngle : carrier.angle;
-  const offset = carrier.radius + ball.radius + 0.06;
-  ball.x = carrier.x + Math.cos(angle) * offset;
-  ball.y = carrier.y + Math.sin(angle) * offset;
+  ball.x = carrier.x + Math.cos(angle) * CARRY_OFFSET;
+  ball.y = carrier.y + Math.sin(angle) * CARRY_OFFSET;
   ball.vx = carrier.vx;
   ball.vy = carrier.vy;
 }
 
 function kick(game, by, angle, power) {
   const ball = game.ball;
-  const speed = 8.5 + 12 * power;
+  // Charging interpolates the official VisualKick launch-speed samples on the flat pitch.
+  const index = clamp(power, 0, 1) * (SHOT_SPEEDS.length - 1);
+  const lower = Math.floor(index);
+  const upper = Math.min(lower + 1, SHOT_SPEEDS.length - 1);
+  const speed = GAME_SPEED_SCALE * (SHOT_SPEEDS[lower] + (index - lower) * (SHOT_SPEEDS[upper] - SHOT_SPEEDS[lower]));
   ball.owner = null;
   ball.ownerTime = 0;
   ball.lock = 0.23;
@@ -155,26 +168,26 @@ function opponentDrive(game, dt) {
   const { opponent, player, ball } = game;
   let x;
   let y;
-  let speed;
+  let effort;
   if (ball.owner === "opponent") {
     const gap = opponent.x - player.x;
     const blocked = gap > -0.3 && gap < 4.4 && Math.abs(player.y - opponent.y) < 1.85;
     x = blocked ? opponent.x - 0.85 : -halfLength;
     y = blocked ? player.y + 2.65 * opponent.lane : clamp(player.y * -0.35, -1.2, 1.2);
-    speed = 4.25;
+    effort = .9;
   } else if (ball.owner === "player") {
     // Open the path to goal less than a pure chase would, then close down the ball.
     x = ball.x + Math.min(0.85, Math.max(0, opponent.x - ball.x) * 0.45);
     y = ball.y + clamp(player.vy * 0.14, -0.65, 0.65);
-    speed = 4.15;
+    effort = .74;
   } else {
     x = ball.x + ball.vx * 0.14;
     y = ball.y + ball.vy * 0.14;
-    speed = 4.6;
+    effort = .83;
   }
   const [dx, dy] = fromTarget(opponent, x, y, 0.38);
   if (Math.hypot(dx, dy) > 0.04) opponent.angle = Math.atan2(dy, dx);
-  drive(opponent, dx, dy, speed, 15, dt);
+  drive(opponent, dx, dy, ball.owner === "opponent", effort, dt);
 }
 
 function bumpBall(ball, body, dt) {
@@ -208,10 +221,17 @@ function challenge(game) {
 
 function looseBall(game, dt) {
   const { ball, player, opponent } = game;
-  ball.x += ball.vx * dt;
-  ball.y += ball.vy * dt;
-  ball.vx = approach(ball.vx * Math.exp(-0.44 * dt), 0, 0.13 * dt);
-  ball.vy = approach(ball.vy * Math.exp(-0.44 * dt), 0, 0.13 * dt);
+  const speed = Math.hypot(ball.vx, ball.vy) / GAME_SPEED_SCALE;
+  if (speed > EPSILON) {
+    const deceleration = T2_MOTION.rollAmplitude /
+      (speed + T2_MOTION.rollSpeedEpsilonMps) ** T2_MOTION.rollExponent;
+    const nextSpeed = Math.max(0, speed - dt * SIM_SECONDS_PER_GAME_SECOND * deceleration);
+    const ratio = nextSpeed / speed;
+    ball.x += ball.vx * dt * (1 + ratio) / 2;
+    ball.y += ball.vy * dt * (1 + ratio) / 2;
+    ball.vx *= ratio;
+    ball.vy *= ratio;
+  }
   ball.lock = Math.max(0, ball.lock - dt);
 
   const playerDistance = distance(ball, player);
@@ -279,8 +299,7 @@ function play(game, input, dt) {
     game.aimAngle = game.moveAngle;
   }
   player.angle = hasAim && (input.shoot || !hasMove) ? game.aimAngle : game.moveAngle;
-  const speed = ball.owner === "player" ? 5.25 : 6.05;
-  drive(player, dx, dy, speed * (input.sprint ? 1.22 : 1), hasMove ? 25 : 35, dt);
+  drive(player, hasMove ? dx : 0, hasMove ? dy : 0, ball.owner === "player", input.sprint ? 1.22 : 1, dt);
   opponentDrive(game, dt);
   separateRobots(player, opponent);
 

@@ -1,0 +1,34 @@
+#joint-meter {
+  --jm-lime: var(--lime, #d6f570);
+  box-sizing: border-box;
+  width: min(100%, 284px);
+  margin-top: clamp(8px, 2.2vh, 24px);
+  padding: 7px 10px;
+  border: 1px solid #475748;
+  border-radius: 9px;
+  background: #09130f;
+  color: #cad5ce;
+  font: 600 11px/14px var(--mono, monospace);
+}
+
+#joint-meter:empty { display: none; }
+#joint-meter .jm-caption { letter-spacing: .06em; }
+#joint-meter .jm-caption span { color: #92a398; }
+#joint-meter .jm-gauges { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px; margin-top: 4px; }
+#joint-meter .jm-gauge { display: flex; align-items: center; gap: 5px; min-width: 0; }
+#joint-meter .jm-gauge + .jm-gauge { padding-left: 7px; border-left: 1px solid #304239; }
+#joint-meter svg { width: 32px; height: 32px; flex: 0 0 32px; fill: none; stroke-linecap: round; }
+#joint-meter .jm-track { stroke: #405348; }
+#joint-meter .jm-neutral { stroke: #84968a; stroke-dasharray: 1 3; }
+#joint-meter .jm-pivot { fill: #84968a; }
+#joint-meter :is(.jm-sweep, .jm-needle) { visibility: hidden; stroke: var(--jm-lime); stroke-width: 1.5; }
+#joint-meter .jm-sweep { opacity: .65; }
+#joint-meter .jm-measured :is(.jm-sweep, .jm-needle) { visibility: visible; }
+#joint-meter .jm-measured .jm-pivot { fill: var(--jm-lime); }
+#joint-meter .jm-gauge span { display: grid; }
+#joint-meter .jm-gauge b {
+  color: #f4f6f4;
+  font: 650 14px/16px var(--mono, monospace);
+  font-variant-numeric: tabular-nums;
+  white-space: nowrap;
+}

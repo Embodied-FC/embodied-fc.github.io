@@ -1,0 +1,11 @@
+#system-story,#system-story svg { position:absolute; inset:0; width:100%; height:100%; pointer-events:none; }
+#system-story { --input:#8df4ff; visibility:hidden; }
+#system-story g { color:var(--input); }
+#system-story g[data-part=knee] { color:var(--lime); }
+#system-story path { stroke:currentColor; stroke-width:1.5; fill:none; filter:drop-shadow(0 1px 2px #000); }
+#system-story circle { fill:currentColor; stroke:#061618; stroke-width:2; }
+#system-story div { position:absolute; transform:translate(-100%,-50%); background:#071413ed; padding:9px 15px; border-radius:12px; color:var(--input); font-size:clamp(12px,1vw,16px); white-space:nowrap; line-height:1.5; }
+#system-story .torso { transform:translateY(-50%); }
+#system-story .knee { color:var(--lime); }
+#system-story strong { display:block; color:white; font-size:1.18em; }
+@media(max-width:760px),(max-aspect-ratio:9/10){#system-story div { font-size:clamp(10px,2.8vw,14px); padding:6px 9px; border-radius:9px; }}

@@ -11,7 +11,7 @@ nav a:last-child,.favorite,#search{margin-left:auto}
 nav a:last-child,small,p{color:var(--light-muted)}
 a:hover,nav [aria-current],.metadata a,.detail-back{color:var(--lime)}
 main{padding:22px 0 64px}
-.hero{padding:36px;background:linear-gradient(90deg,var(--night) 2%,#0b1512db 26%,transparent 76%),url(pitch.webp) center 23%/cover}
+.hero{padding:36px;background:linear-gradient(90deg,var(--night) 2%,#0b1512db 26%,transparent 76%),url(../pitch.webp?v=starter2) center 23%/cover}
 .hero b{color:var(--lime);font-size:13px;letter-spacing:3px}
 h1,h2,h3,p{margin:0}
 h1{font-size:42px;letter-spacing:2px}
@@ -29,7 +29,7 @@ h2{font-size:21px;font-weight:550}
 .card,aside section,#empty{background:#17251f;box-shadow:0 4px 12px #0002;overflow-wrap:anywhere}
 .card{display:flex;flex-direction:column;border:1px solid #34443b;transition:.18s}
 .card:hover{border-color:var(--lime);transform:translateY(-2px);background:#1d3027}
-.cover{display:grid;place-items:center;position:relative;aspect-ratio:16/9;background:linear-gradient(120deg,#12241fba,#0b1512d6),url(pitch.webp) center/cover;overflow:hidden}
+.cover{display:grid;place-items:center;position:relative;aspect-ratio:16/9;background:linear-gradient(120deg,#12241fba,#0b1512d6),url(../pitch.webp?v=starter2) center/cover;overflow:hidden}
 .cover-name{font-size:clamp(17px,2.1vw,30px);font-weight:750;letter-spacing:-.03em;text-align:center;padding:10%;line-height:1.12}
 .card-cover{position:absolute;inset:0}
 .cover:has(.card-cover) .cover-name{display:none}

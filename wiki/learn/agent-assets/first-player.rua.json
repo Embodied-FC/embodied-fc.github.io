@@ -1,0 +1,17 @@
+{
+  "schema": "efc.rua.workflow",
+  "version": 1,
+  "pilot": {
+    "model": "local-model",
+    "base_url": "http://127.0.0.1:8000/v1",
+    "api_key_env": "",
+    "timeout_s": 12,
+    "interval_s": 1.5
+  },
+  "expert": null,
+  "reflexes": [
+    { "signal": "fallen", "skill": "get_up" },
+    { "signal": "ball_lost", "skill": "scan" }
+  ],
+  "skills": ["wait", "chase", "shoot", "scan", "get_up"]
+}

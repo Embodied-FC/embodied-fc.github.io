@@ -51,25 +51,6 @@
         "https://raw.githubusercontent.com/Embodied-FC/t2-motion/c155b8794d4ee31f98223e34a7542dd112816eee/.efc/workshop/t2-motion/dance.webp"
       ],
       "nodes": "efc_t2_nodes.py"
-    },
-    {
-      "id": "walk-starter",
-      "name": "Walk Starter",
-      "version": "1.0.0",
-      "author": "Embodied FC",
-      "description": "用训练任务学习 T2 行走，比较检查点，再把技能装进测试球队。",
-      "details": "## 练习从训练到上场\n\n在 Studio 中打开项目，选择 tasks/walk.py，先用 CPU 做一轮短训练。在训练记录中比较检查点，评估后导出 FirstWalk，再到 Arena 的 walking-test 场景验证。\n\n## 运行条件\n\n需要安装 EFC Lab 和相应的 T2 运行环境。短训练用来检查流程，不能说明步态已经稳定，也不代表可部署到真机。封面为 Studio 训练记录示例。\n\n1.0.0 是此资产的收录版本。项目自有材料采用 MIT + NO CLAUDE License (MITNC-1.0)，具体适用范围见源码仓库的 README 和 LICENSE。",
-      "repository": "https://github.com/Embodied-FC/Walk-Starter",
-      "revision": "64f3d040dcaa654be9a0c4b41ef9ffb78381c621",
-      "path": ".",
-      "kind": "motion",
-      "tags": [
-        "lab",
-        "locomotion",
-        "t2"
-      ],
-      "license": "LicenseRef-MITNC-1.0",
-      "cover": "https://raw.githubusercontent.com/Embodied-FC/Walk-Starter/64f3d040dcaa654be9a0c4b41ef9ffb78381c621/.efc/workshop/walk-starter/cover.png"
     }
   ]
 }

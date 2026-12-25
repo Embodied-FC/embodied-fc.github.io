@@ -2,7 +2,7 @@ import { renderMarkdown } from './markdown.js';
 
 const $ = selector => document.querySelector(selector);
 const catalogTitle = document.title;
-const labels = { opponent:'内置对手', project:'项目', team:'球队', tactic:'战术', skill:'技能', motion:'动作', model:'模型', scenario:'场景', stadium:'球场', robot:'机器人', replay:'回放', dataset:'数据集', tool:'工具', other:'其他' };
+const labels = { opponent:'内置对手', project:'项目', team:'球队', tactic:'战术', skill:'技能', motion:'动作', model:'模型', analysis:'分析插件', profile:'标定数据', scenario:'场景', stadium:'球场', robot:'机器人', replay:'回放', dataset:'数据集', tool:'工具', other:'其他' };
 const catalogUrl = 'https://raw.githubusercontent.com/Embodied-FC/workshop/main/catalog.json';
 const embedded = document.documentElement.hasAttribute('data-embed');
 const toast = $('#toast');
@@ -64,7 +64,8 @@ function card(asset) {
   if (asset !== practice) {
     const picture = asset.cover || asset.gallery?.find(url => !isVideo(url));
     cover.append(el('span', 'cover-name', asset.name));
-    if (picture) cover.append(imageNode(picture, '', 'card-cover'));
+    // Snapshot browsing must not depend on the same remote host that just failed.
+    if (picture && !usingSnapshot) cover.append(imageNode(picture, '', 'card-cover'));
     if (asset.gallery?.some(isVideo)) cover.append(el('span', 'video-flag', '▶  视频'));
   }
   cover.append(el('span','kind',labels[asset.kind]));
@@ -110,10 +111,6 @@ function usagePanel(asset) {
         el('p', 'detail-text', '获取球队源码后，准备本机 Arena 和 T2 运控，在 Studio 中按 F5 启动 Playtest。'),
         guideLink('查看 Playtest 配置与操作', '../wiki/studio-guide/debug/'));
     }
-  } else if (asset.repository.toLowerCase() === 'https://github.com/embodied-fc/walk-starter' && asset.id === 'walk-starter' && asset.path === '.') {
-    panel.append(el('h4', 'detail-title', '开始行走训练'),
-      el('p', 'detail-text', '准备 EFC Lab 和 T2 环境，在 Studio 训练中心选择 tasks/walk.py。训练后可评估检查点，导出技能并本地试跑。'),
-      guideLink('查看行走训练与试跑步骤', '../wiki/studio-guide/gait/'));
   }
   return panel;
 }
